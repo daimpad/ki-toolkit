@@ -97,6 +97,33 @@ Mehr Informationen: [ki-toolkit.de/workshop/](https://ki-toolkit.de/workshop/)
 
 ---
 
+## Website veröffentlichen
+
+| Wo | Wofür | Woher |
+|----|-------|-------|
+| eigener Server | ki-toolkit.de | Zweig `live` |
+| [GitHub Pages](https://daimpad.github.io/ki-toolkit/) | Vorschau für die Entwicklung | `main` |
+
+Jeder Stand auf `main` wird geprüft und danach in den Zweig `live` geschrieben. Dort liegen nur die fertigen Dateien.
+
+```bash
+# einmalig: Zweig in den leeren Docroot holen
+git clone --branch live --single-branch https://github.com/daimpad/ki-toolkit.git <docroot>
+
+# jede Aktualisierung (der Zweig hat keinen Verlauf, deshalb kein git pull)
+git fetch origin live && git reset --hard origin/live
+```
+
+Weiterleitungen und Fehlerseite stehen in `site/.htaccess` und setzen Apache mit `AllowOverride` voraus. Eine Webhook-Adresse des Servers kann als Secret `DEPLOY_WEBHOOK` hinterlegt werden.
+
+Lokal bauen und prüfen:
+
+```bash
+bash scripts/bauen.sh _build && python3 scripts/pruefen.py _build
+```
+
+---
+
 ## Herkunft
 
 Das KI-Toolkit baut auf den [Tiles-Karten](https://www.tilestoolkit.io/) auf, einem Kartenset für das Internet der Dinge, das an der NTNU in Trondheim entstand. Beschrieben ist es in: Mora, Gianni und Divitini, [Tiles: A Card-based Ideation Toolkit for the Internet of Things](https://doi.org/10.1145/3064663.3064699), DIS 2017. Tiles steht unter der [MIT-Lizenz](site/lizenz-tiles.txt), Copyright (c) 2019 Tiles Technologies AS.
