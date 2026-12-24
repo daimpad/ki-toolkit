@@ -394,52 +394,52 @@ const kartenData = [
     "beschreibung": "Die KI steuert eine simple Roboter-Aktion. (z.B. Ein Greifarm, der von der KI erkannte Objekte vom Band sortiert)."
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Fairness & Bias (Verzerrung)",
     "beschreibung": "Diskussion: Wen bevorzugt unsere KI-Lösung? Wen könnte sie benachteiligen? Basieren unsere Trainingsdaten auf historischen Vorurteilen?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Erklärbarkeit (XAI)",
     "beschreibung": "Diskussion: Können wir (oder der Nutzer) nachvollziehen, warum die KI zu einem bestimmten Ergebnis kommt? Oder ist es eine \"Black Box\"?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Datenschutz (DSGVO)",
     "beschreibung": "Diskussion: Welche Daten sammeln wir, insbesondere personenbezogene? Haben wir die Einwilligung? Sind die Daten sicher gespeichert?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Verantwortung & Haftung",
     "beschreibung": "Diskussion: Wer ist verantwortlich, wenn die KI einen Fehler macht, der Schaden verursacht? Der Entwickler, der Betreiber oder der Nutzer?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Sicherheit & Robustheit",
     "beschreibung": "Diskussion: Wie leicht kann unser System ausgetrickst oder manipuliert werden? Was passiert im Falle eines Systemausfalls?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Menschliche Aufsicht (Human-in-the-Loop)",
     "beschreibung": "Diskussion: Wo und wann muss ein Mensch die finale Entscheidung treffen oder die KI überstimmen können?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Transparenz (Für Nutzer)",
     "beschreibung": "Diskussion: Machen wir deutlich, dass der Nutzer gerade mit einer KI interagiert? Oder erwecken wir den Eindruck, es sei ein Mensch?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Ökologischer Fußabdruck",
     "beschreibung": "Diskussion: Wie viel Energie verbraucht unsere KI (im Training und im Betrieb)? Steht der Nutzen in einem gesunden Verhältnis zum Aufwand?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Gesellschaftliche Auswirkungen",
     "beschreibung": "Diskussion: Welche menschlichen Fähigkeiten oder Arbeitsplätze könnte unsere KI ersetzen? Dient sie der Unterstützung oder der reinen Automatisierung?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Datensouveränität",
     "beschreibung": "Diskussion: Wem \"gehören\" die Daten, die die KI nutzt? Wem \"gehören\" die Ergebnisse, die sie produziert? Haben Nutzer:innen die Kontrolle?"
   },
@@ -534,17 +534,17 @@ const kartenData = [
     "beschreibung": "Die KI erstellt ein Design, das direkt an einen Drucker gesendet wird. (z.B. Ein generiertes 3D-Modell wird gedruckt; ein Bericht wird automatisch ausgedruckt)."
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Mentale Gesundheit (Suchtpotenzial)",
     "beschreibung": "Diskussion: Wie wirkt sich die KI auf das Wohlbefinden des Nutzers aus? Fördert sie Suchtverhalten (z.B. 'Doomscrolling') oder unnötigen Stress?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Dual Use (Missbrauchspotenzial)",
     "beschreibung": "Diskussion: Könnte unsere KI-Lösung (oder ihre Technologie) leicht für schädliche oder manipulative Zwecke missbraucht werden?"
   },
   {
-    "set": "Ethik-Reflexion",
+    "set": "Reflexion",
     "titel": "Barrierefreiheit (Accessibility)",
     "beschreibung": "Diskussion: Ist unsere KI-Lösung für Menschen mit körperlichen oder kognitiven Einschränkungen (z.B. Sehstörungen, motorische Einschränkungen) bedienbar?"
   }
