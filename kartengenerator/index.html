@@ -95,6 +95,14 @@
           </div>
         </div>
         <p id="queue-text"></p>
+        <fieldset class="rueck-wahl" id="rueck-wahl" hidden>
+          <legend>Rückseiten</legend>
+          <label><input type="radio" name="rueck" value="" checked><span class="rueck-leer"></span>Ohne</label>
+          <label><input type="radio" name="rueck" value="vollfarbe"><span class="rueck-bild"></span>Farbig</label>
+          <label><input type="radio" name="rueck" value="farbschonend"><span class="rueck-bild"></span>Weiß (spart Farbe)</label>
+        </fieldset>
+        <p class="rueck-hinweis" id="rueck-hinweis" role="status"></p>
+        <p class="fehler" id="druck-fehler" role="alert"></p>
         <ul class="liste-karten" id="queue-grid" role="list" hidden></ul>
       </div>
     </section>
@@ -167,7 +175,7 @@
 (function () {
   'use strict';
 
-  // scripts/kartensatz.mjs liest diese Farben aus dieser Datei.
+  // scripts/kartensatz.mjs liest SET_COLORS und RUECKSEITEN aus dieser Datei.
   // Die Farben von gedrucktem Spielbrett und Kartenrückseiten. Die Vorderseiten
   // der ersten Auflage zeigen digital und physisch vertauscht.
   const SET_COLORS = {
@@ -179,6 +187,18 @@
     'Interaktion (Digital)':  '#E49BC4',
     'Interaktion (Physisch)': '#63BAE9',
     'Reflexion':              '#818282',
+  };
+
+  // Zeichnungen der Rückseiten in svg/Zeichenflaeche-<Nummer>.svg
+  const RUECKSEITEN = {
+    vollfarbe: {
+      'Szenario': 11, 'Persona': 10, 'Mission': 12, 'Datenquelle': 13, 'KI-Lernziel': 17,
+      'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, 'Reflexion': 15,
+    },
+    farbschonend: {
+      'Szenario': 5, 'Persona': 2, 'Mission': 4, 'Datenquelle': 3, 'KI-Lernziel': 9,
+      'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, 'Reflexion': 8,
+    },
   };
 
   // Kontrast einer Farbe zu Weiß nach WCAG. Ab 4,5 bleibt Schrift lesbar.
@@ -218,6 +238,11 @@
       <div class="karte-typ" style="color:${typFarbe(c)}">${esc(k.set)}</div>
       <div class="karte-text">${fest(k.beschreibung)}</div>
     </div>`;
+  }
+
+  function rueckHTML(set, art, stil = '') {
+    const farbe = art === 'vollfarbe' ? SET_COLORS[set] : '#fff';
+    return `<div class="rueck" style="--r:${farbe};${stil}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
   }
 
   // --- Formular und Vorschau ---
@@ -301,30 +326,54 @@
   // --- Druckliste ---
   const JE_BLATT = 9;
   const liste = [];
+  const rueckArt = () => $('rueck-wahl').querySelector('input:checked').value;
 
   function zeichneListe() {
     const n = liste.length;
-    const blaetter = Math.ceil(n / JE_BLATT);
     $('liste-titel').textContent = n ? `Druckliste (${n})` : 'Druckliste';
     $('liste-knoepfe').hidden = !n;
     $('queue-grid').hidden = !n;
-    $('queue-text').textContent = n
-      ? `Das ergibt ${blaetter} ${blaetter === 1 ? 'Blatt' : 'Blätter'} A4. Drucken Sie in Originalgröße (100 Prozent), dann sind Ihre Karten so groß wie die fertigen: 63 × 88 mm.`
-      : 'Noch keine Karten in der Druckliste.';
+    $('rueck-wahl').hidden = !n;
     $('queue-grid').innerHTML = liste.map((k, i) => `<li>
       ${karteHTML(k)}
       <button class="btn btn-sm btn-outline" type="button" data-i="${i}" aria-label="${esc(k.titel)} entfernen">Entfernen</button>
     </li>`).join('');
 
-    // Anordnung wie im fertigen Kartensatz (scripts/kartensatz.mjs)
+    // Die Auswahl zeigt die Rückseite der ersten Karte.
+    if (n) $('rueck-wahl').querySelectorAll('.rueck-bild').forEach(b => {
+      b.innerHTML = rueckHTML(liste[0].set, b.previousElementSibling.value);
+    });
+    zeichneDruck();
+  }
+
+  // Anordnung wie im fertigen Kartensatz (scripts/kartensatz.mjs)
+  function zeichneDruck() {
+    const n = liste.length;
+    const art = rueckArt();
+    const blaetter = Math.ceil(n / JE_BLATT);
+    $('druck-fehler').textContent = '';
+    $('queue-text').textContent = n
+      ? `Das ergibt ${blaetter} ${blaetter === 1 ? 'Blatt' : 'Blätter'} A4. Drucken Sie in Originalgröße (100 Prozent), dann sind Ihre Karten so groß wie die fertigen: 63 × 88 mm.`
+      : 'Noch keine Karten in der Druckliste.';
+    const hinweis = n && art ? 'Wählen Sie im Druckdialog beidseitigen Druck, über die lange Kante gespiegelt.' : '';
+    if ($('rueck-hinweis').textContent !== hinweis) $('rueck-hinweis').textContent = hinweis;
+
+    const blatt = teile => `<div class="blatt">${teile.join('')}</div>`;
     let html = '';
     for (let b = 0; b < blaetter; b++) {
-      html += `<div class="blatt">${liste.slice(b * JE_BLATT, (b + 1) * JE_BLATT).map((k, i) =>
-        karteHTML(k, `left:${4.8 + (i % 3) * 68.6}mm;top:${4.2 + Math.floor(i / 3) * 92.3}mm`)).join('')}</div>`;
+      const karten = liste.slice(b * JE_BLATT, (b + 1) * JE_BLATT);
+      html += blatt(karten.map((k, i) =>
+        karteHTML(k, `left:${4.8 + (i % 3) * 68.6}mm;top:${4.2 + Math.floor(i / 3) * 92.3}mm`)));
+      // Von hinten gesehen sind die Spalten vertauscht. Die Farbe läuft 1,5 mm
+      // über die Schnittkante hinaus.
+      if (art) html += blatt(karten.map((k, i) =>
+        rueckHTML(k.set, art, `left:${3.3 + (2 - i % 3) * 68.6}mm;top:${2.7 + Math.floor(i / 3) * 92.3}mm`)));
     }
     $('print-layout').innerHTML = html;
     document.body.classList.toggle('druckbereit', n > 0);
   }
+
+  $('rueck-wahl').addEventListener('change', zeichneDruck);
 
   $('queue-grid').addEventListener('click', e => {
     const knopf = e.target.closest('button[data-i]');
@@ -338,7 +387,19 @@
     (rest[Math.min(i, rest.length - 1)] || $('liste-titel')).focus();
   });
 
-  $('print-btn').addEventListener('click', () => window.print());
+  $('print-btn').addEventListener('click', async () => {
+    // Nach einem Ladefehler die Bilder neu anfordern.
+    if ($('druck-fehler').textContent) zeichneDruck();
+    // Erst drucken, wenn alle Rückseiten geladen sind, sonst blieben sie leer.
+    const bilder = [...$('print-layout').querySelectorAll('img')];
+    try {
+      await Promise.all(bilder.map(b => b.decode()));
+    } catch {
+      $('druck-fehler').textContent = 'Die Rückseiten ließen sich nicht laden. Bitte versuchen Sie es noch einmal oder drucken Sie ohne Rückseiten.';
+      return;
+    }
+    window.print();
+  });
 
   $('clear-btn').addEventListener('click', () => {
     const n = liste.length;
