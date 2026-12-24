@@ -130,7 +130,7 @@ const kartenData = [
   },
   {
     "set": "Persona",
-    "titel": "Die Ältere Person (Senior:in)",
+    "titel": "Die ältere Person (Senior:in)",
     "beschreibung": "Möchte so lange wie möglich selbstständig leben. Sucht nach unauffälliger technischer Unterstützung, die Sicherheit gibt, ohne zu bevormunden."
   },
   {
@@ -266,7 +266,7 @@ const kartenData = [
   {
     "set": "KI-Lernziel",
     "titel": "Empfehlung (Passendes vorschlagen)",
-    "beschreibung": "Die KI lernt, basierend auf vergangenem Verhalten passende Vorschläge zu machen. (z.B. 'Welchen Film' solltest du als nächstes sehen?)."
+    "beschreibung": "Die KI lernt, basierend auf vergangenem Verhalten passende Vorschläge zu machen. (z.B. 'Welchen Film' solltest du als Nächstes sehen?)."
   },
   {
     "set": "KI-Lernziel",
@@ -446,7 +446,7 @@ const kartenData = [
   {
     "set": "Szenario",
     "titel": "Recht & Justiz",
-    "beschreibung": "Der Bereich der Rechtssprechung und -beratung. (z.B. KI-gestützte Vertragsanalyse, Recherche in Falldatenbanken, Betrugserkennung)."
+    "beschreibung": "Der Bereich der Rechtsprechung und -beratung. (z.B. KI-gestützte Vertragsanalyse, Recherche in Falldatenbanken, Betrugserkennung)."
   },
   {
     "set": "Szenario",
@@ -455,7 +455,7 @@ const kartenData = [
   },
   {
     "set": "Szenario",
-    "titel": "Cyber- & Physische Sicherheit",
+    "titel": "Cyber- & physische Sicherheit",
     "beschreibung": "Schutz von digitalen und realen Systemen. (z.B. Eindringlingserkennung in Netzwerken, Auswertung von Sicherheitskamera-Streams, Phishing-Erkennung)."
   },
   {
@@ -515,7 +515,7 @@ const kartenData = [
   },
   {
     "set": "Interaktion (Digital)",
-    "titel": "Augmented Reality (AR) Einblendung",
+    "titel": "Augmented-Reality-Einblendung (AR)",
     "beschreibung": "Die KI blendet kontextbezogene Infos über ein Live-Bild (z.B. via Smartphone-Kamera oder AR-Brille). (z.B. Wartungsanleitung an einer Maschine)."
   },
   {
