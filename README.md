@@ -2,7 +2,7 @@
 
 **Gemeinsam KI-Ideen entwickeln – für alle, nicht nur für Technik-Expert:innen.**
 
-Das KI-Toolkit ist eine partizipative Workshop-Methode, die es Menschen ohne technische Vorkenntnisse ermöglicht, aktiv an der Gestaltung von KI-Anwendungen mitzuwirken. In 90 Minuten bis 3 Stunden entwickeln gemischte Gruppen konkrete KI-Ideen – kreativ, strukturiert und ethisch reflektiert.
+Das KI-Toolkit ist eine partizipative Workshop-Methode, die es Menschen ohne technische Vorkenntnisse ermöglicht, aktiv an der Gestaltung von KI-Anwendungen mitzuwirken. In 90 Minuten bis 4 Stunden entwickeln gemischte Gruppen konkrete KI-Ideen – kreativ, strukturiert und ethisch reflektiert.
 
 ---
 
