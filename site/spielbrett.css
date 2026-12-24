@@ -1,8 +1,9 @@
-/* Digitales Spielbrett (ki-toolkit-online/index.html)
+/* Digitales Karten-Board (ki-toolkit-online/index.html)
  *
  * Das Brett hat feste Maße. Karten liegen frei darauf, ihre Lage wird in
  * Pixeln gespeichert. Mit festen Maßen liegen sie im PDF genau dort, wo sie
  * am Bildschirm liegen. 1160 x 1638 entspricht dem Seitenverhältnis von A0.
+ * Auf schmalen Bildschirmen schaltet spielbrett.js auf .schmal um.
  */
 
 /* Das Menü schwebt auf den anderen Seiten mit. Hier würde es Karten verdecken. */
@@ -20,7 +21,7 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   padding: 24px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: 410px minmax(0, 1fr) minmax(0, 1.25fr) 250px;
+  grid-template-rows: 410px minmax(0, 1.15fr) minmax(0, 1fr) 250px;
   gap: 28px 18px;
   color: #333;
   font-size: 14px;
@@ -64,7 +65,7 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
 
 /* Lage der Felder */
 .brett-kontext    { grid-column: 1 / 4; grid-row: 1; }
-.brett-generator  { grid-column: 4 / 6; grid-row: 1; }
+.brett-vorrat     { grid-column: 4 / 6; grid-row: 1; }
 .brett-ablauf     { grid-column: 1 / 3; grid-row: 2 / 4; }
 .brett-storyboard { grid-column: 3 / 5; grid-row: 2 / 4; }
 .brett-reflexion  { grid-column: 5; grid-row: 2; }
@@ -92,6 +93,7 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   width: 112px;
   height: 157px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 6px;
@@ -102,9 +104,27 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   font-weight: 700;
   line-height: 1.25;
   color: #333;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.brett-platz:hover { background: #fff7d6; }
+.brett-platz:focus-visible { outline: 3px solid #020000; outline-offset: 2px; }
+.brett-platz::before {
+  content: '+';
+  content: '+' / '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #020000;
+  color: #fff;
+  font-size: 20px;
+  line-height: 24px;
 }
 
-/* Die Farben entsprechen dem gedruckten Spielbrett. */
+/* Die Farben entsprechen dem gedruckten Karten-Board. */
 .k-szenario  { --k: #4b4697; --s: #fff; }
 .k-persona   { --k: #fcc145; --s: #111; }
 .k-mission   { --k: #e52525; --s: #fff; }
@@ -131,10 +151,18 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   user-select: none;
   -webkit-user-select: none;
 }
-.brett-karte:focus-visible { outline: 3px solid #020000; outline-offset: 2px; }
+.brett-karte:has(.brett-karte-titel:focus-visible) { outline: 3px solid #020000; outline-offset: 2px; }
+@supports not selector(:has(*)) { .brett-karte:focus-within { outline: 3px solid #020000; outline-offset: 2px; } }
 .brett-karte.gezogen { opacity: .85; cursor: grabbing; }
 .brett-karte-titel {
+  display: block;
+  width: 100%;
   padding: 4px 16px 4px 6px;
+  border: 0;
+  outline: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: inherit;
   background: var(--k);
   color: var(--s);
   font-size: 11.5px;
@@ -177,26 +205,30 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   cursor: pointer;
 }
 
-/* Generator */
-.brett-generator label { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
-.brett-generator select,
-.brett-generator input,
-.brett-generator textarea,
+/* Feld „Karten“ */
+.brett-kategorien { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.brett-kategorien button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--k);
+  color: var(--s);
+  font: 700 14px/1.4 'Albert Sans', Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.brett-kategorien button:hover { box-shadow: 0 0 0 3px #fec144; }
+.brett-kategorien button:focus-visible { outline: 3px solid #020000; outline-offset: 2px; }
+.brett-knoepfe { display: grid; gap: 8px; }
+.brett-knoepfe .btn { padding: 5px 10px; font-size: 15px; }
 .brett-feld > textarea {
   width: 100%;
   padding: 7px 9px;
-  border: 1px solid #8a8a8a;
   border-radius: 6px;
   background: #fff;
   color: #111;
   font: 15px/1.35 'Albert Sans', Helvetica, Arial, sans-serif;
 }
-.brett-generator p { margin-bottom: 6px; }
-.brett-generator select, .brett-generator input { margin-bottom: 6px; height: 34px; }
-.brett-generator textarea { height: 52px; margin-bottom: 8px; resize: none; }
-.brett-knoepfe { display: grid; gap: 8px; }
-.brett-knoepfe .btn { padding: 8px 10px; font-family: inherit; font-size: 14px; font-weight: 700; text-transform: uppercase; }
-.brett-meldung { min-height: 20px; margin: 6px 0 0 !important; font-size: 13px !important; font-weight: 600; }
 
 /* Storyboard */
 .brett-storyfelder {
@@ -206,22 +238,165 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.brett-storyfelder span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed #a9a6a2;
-  border-radius: 6px;
-  color: #666;
-  font-weight: 700;
-}
+.brett-storyfelder .brett-platz { width: auto; height: auto; border-color: #a9a6a2; color: #666; font-size: 14px; }
 
 /* Redesign und Pitch */
 .brett-redesign > textarea, .brett-pitch textarea { flex: 1; min-height: 0; border: 2px dashed #818282; resize: none; }
 .brett-pitch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .brett-vorlage { flex: 1; padding: 10px 12px; border-radius: 6px; background: #f4f2ef; font-size: 14px; line-height: 1.5; }
-.brett-hinweis { max-width: 1160px; margin: 8px auto 0; padding: 0 24px; }
-.brett-hinweis p { max-width: 800px; font-size: 16px; }
+.brett-start, .brett-hinweis { max-width: 1160px; margin: 0 auto; padding: 0 24px; font-size: 16px; }
+.brett-start { margin-bottom: 24px; }
+.brett-hinweis { margin-top: 8px; }
+.brett-hinweis p { max-width: 800px; }
+
+/* Meldung am unteren Rand */
+.brett-leiste {
+  position: fixed;
+  z-index: 1100;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #020000;
+  color: #fff;
+  font-size: 16px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.brett-leiste.sichtbar { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+.brett-leiste button {
+  flex-shrink: 0;
+  min-height: 28px;
+  border: 0;
+  background: none;
+  color: #fec144;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.brett-leiste button:focus-visible { outline: 3px solid #fec144; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .brett-leiste { transition: none; } }
+
+/* Dialog: Karte wählen, schreiben, lesen */
+.brett-dialog {
+  width: min(980px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 3px solid #020000;
+  border-radius: 16px;
+  background: #fff;
+  color: #262626;
+}
+.brett-dialog.klein { width: min(600px, calc(100vw - 32px)); }
+.brett-dialog::backdrop { background: rgba(2, 0, 0, .55); }
+.dialog-innen { padding: 0 24px 24px; }
+.dialog-kopf {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -24px;
+  padding: 16px 24px 10px;
+  background: #fff;
+}
+.dialog-kopf h2 { font-size: 28px; }
+.dialog-zu {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #020000;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialog-zu:hover { background: #fec144; color: #020000; }
+.dialog-frage { margin-bottom: 18px; font-size: 18px; }
+.dialog-frage:empty { display: none; }
+.wahl-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.wahl-karte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid var(--r, var(--k));
+  border-radius: 10px;
+  background: #fff;
+  color: #262626;
+  font: 500 15px/1.4 'Albert Sans', Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+button.wahl-karte { cursor: pointer; }
+button.wahl-karte:hover:enabled { box-shadow: 0 0 0 4px #fec144; }
+button.wahl-karte:disabled { cursor: default; background: #f0f0f0; }
+.wahl-titel { padding: 10px 12px; background: var(--k); color: var(--s); font-size: 16px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.wahl-text { padding: 10px 12px 12px; overflow-wrap: anywhere; }
+.wahl-text:empty { display: none; }
+.wahl-liegt { margin-top: auto; padding: 0 12px 12px; font-weight: 700; }
+.wahl-eigene { --k: #fff; --s: #020000; border: 3px dashed #020000; }
+.k-story .wahl-titel { border-bottom: 1px solid #8a8a8a; }
+.wahl-karte:focus-visible, .dialog-zu:focus-visible, .brett-dialog .btn:focus-visible { outline: 3px solid #020000; outline-offset: 3px; }
+#brett-gross { margin-bottom: 24px; font-size: 18px; }
+#brett-gross .wahl-titel { font-size: 21px; }
+#brett-lesen .btn-row { gap: 12px; }
+#brett-form label { display: block; margin-bottom: 4px; font-weight: 700; }
+#brett-form select, #brett-form input, #brett-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 2px solid #020000;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font: 500 17px/1.4 'Albert Sans', Helvetica, Arial, sans-serif;
+  resize: vertical;
+}
+.brett-dialog [hidden] { display: none; }
+
+/* Schmale Ansicht: Felder untereinander, Karten in ihrem Feld */
+.brett.schmal { display: flex; flex-direction: column; gap: 32px; width: auto; height: auto; padding: 12px 0 0; font-size: 16px; }
+.schmal .brett-ablauf, .schmal .brett-pitch { display: flex; flex-direction: column; gap: 32px; padding: 0; border: 0; background: none; }
+.schmal .brett-feld, .schmal .brett-ablauf .brett-feld { padding: 26px 16px 16px; border: 3px solid #020000; }
+.schmal .brett-feld h3 { font-size: 21px; }
+.schmal .brett-feld p, .schmal .brett-vorlage { font-size: 16px; }
+.schmal .brett-ablauf .brett-nr { top: -20px; width: 40px; height: 40px; font-size: 20px; }
+.schmal .brett-plaetze, .schmal .brett-storyfelder { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.schmal .brett-platz, .schmal .brett-storyfelder .brett-platz { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; height: auto; min-height: 50px; padding: 8px 12px; font-size: 16px; text-align: left; }
+.schmal .brett-platz::before { margin: 0; text-align: center; }
+.schmal .brett-karte { position: relative; width: 100%; height: auto; box-shadow: none; cursor: pointer; touch-action: auto; }
+.schmal .brett-karte-titel { padding: 10px 44px 10px 12px; font-size: 17px; }
+.schmal .brett-karte-typ { display: none; }
+.schmal .brett-karte-text { padding: 10px 12px; font-size: 16px; line-height: 1.4; }
+.schmal .brett-karte-text:empty { display: none; }
+.schmal .brett-karte-weg { top: 5px; right: 6px; width: 32px; height: 32px; font-size: 18px; }
+.schmal .brett-vorrat { order: 9; }
+.schmal .brett-vorrat > h3, .schmal .brett-vorrat > p, .schmal .brett-kategorien { display: none; }
+.schmal .brett-vorrat { padding: 0 !important; border: 0 !important; background: none; }
+.schmal textarea { min-height: 140px; font-size: 16px; }
+@media (max-width: 799px) {
+  .brett-rahmen { overflow: visible; padding: 0 16px 16px; }
+  .brett-start, .brett-hinweis { padding: 0 16px; }
+  .nur-breit { display: none; }
+  .dialog-innen { padding: 0 16px 20px; }
+  .dialog-kopf { margin: 0 -16px; padding: 12px 16px 8px; }
+  .dialog-kopf h2 { font-size: 24px; }
+}
 
 /* Druck: Das Protokoll druckt ohne Brett, das Brett ohne Protokoll. */
 @media print {
@@ -230,7 +405,11 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
   body.druck-brett .skip-link,
   body.druck-brett main > section:not(.section-brett) { display: none !important; }
   body.druck-brett .section-brett { display: block !important; padding: 0; background: #fff; }
+  body.druck-brett .brett-start,
   body.druck-brett .brett-hinweis,
+  body.druck-brett .brett-leiste,
+  body.druck-brett .brett-dialog,
+  body.druck-brett .brett-platz::before,
   body.druck-brett .brett-karte-weg { display: none !important; }
   body.druck-brett .brett-rahmen { overflow: visible; padding: 0; }
   /* 841 mm Seitenbreite geteilt durch 1160 px Brettbreite */
@@ -241,6 +420,6 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
     print-color-adjust: exact;
   }
   body.druck-brett .brett * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body.druck-brett .brett-generator { visibility: hidden; }
+  body.druck-brett .brett-vorrat { visibility: hidden; }
   body.druck-brett .brett-karte { box-shadow: none; }
 }

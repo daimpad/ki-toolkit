@@ -128,7 +128,7 @@ bash scripts/bauen.sh _build && python3 scripts/pruefen.py _build
 
 ## Kartensatz neu setzen
 
-Ändern sich Karten in `kartengenerator/karten-data.js`, werden die druckfertigen PDFs daraus neu erzeugt. Das braucht Node und Playwright mit Chromium (`npm i --no-save playwright && npx playwright install chromium`):
+Kartengenerator und Online-Board lesen die Karten direkt aus `kartengenerator/karten-data.js`. Die druckfertigen PDFs werden nach einer Änderung daraus neu erzeugt. Das braucht Node und Playwright mit Chromium (`npm i --no-save playwright && npx playwright install chromium`):
 
 ```bash
 node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-Inhalte.pdf
