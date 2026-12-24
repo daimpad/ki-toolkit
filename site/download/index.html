@@ -17,167 +17,39 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* PAGE-SPECIFIC */
-    :root {
-      --max-w-wide: 1100px;
-    }
+    main > section { background: var(--white); padding: 88px 0 48px; }
+    .dl h2 { font-size: 36px; text-align: center; }
+    .dl h3 { font-size: 20px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 59px; text-align: center; }
+    .dl h2 + .dl-grid { margin-top: 32px; }
+    .dl-item { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .dl-item img { width: 100%; }
+    .dl-item .btn { margin-top: auto; }
+    .dl-item .sheet { width: 150px; border: 2px solid var(--dark); border-radius: 6px; box-shadow: var(--shadow-sm); }
+    .dl-note { text-align: center; font-weight: 500; margin: 6px 0 40px; }
+    .dl-soon img { filter: grayscale(1); opacity: .3; }
+    .dl-soon .btn { opacity: .35; cursor: default; pointer-events: none; }
 
-    .container-wide { max-width: var(--max-w-wide); margin: 0 auto; padding: 0 24px; }
-
-    /* HERO override */
-    .page-hero {
-      padding: 64px 0 32px;
-    }
-    .page-hero h1 { margin-bottom: 16px; }
-    .page-hero p {
-      font-size: 18px;
-      max-width: 640px;
-      margin: 0 auto;
-      color: var(--dark);
-    }
-
-    /* YELLOW SECTION override */
-    .section-yellow {
-      text-align: center;
-    }
-    .section-yellow h2 { margin-bottom: 16px; }
-    .section-yellow p {
-      font-size: 18px;
-      max-width: 640px;
-      margin: 0 auto 32px;
-    }
-
-    /* DOWNLOAD TILES */
-    .dl-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 16px;
-    }
-
-    .dl-tile h3 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--black);
-      margin: 0;
-    }
-
-    .dl-tile-img {
-      flex: 1;
-      border: 3px solid var(--black);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: var(--cream);
-    }
-
-    .dl-tile-img img {
-      width: 100%;
-      aspect-ratio: 3/2;
-      object-fit: cover;
-      display: block;
-    }
-
-    .dl-tile .btn {
-      align-self: flex-start;
-      width: 100%;
-      text-align: center;
-    }
-
-    /* KONFIGURATOR */
-    .konfig-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .konfig-tab {
-      padding: 9px 18px;
-      border-radius: 50px;
-      border: 2px solid var(--black);
-      background: var(--white);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: 'Albert Sans', sans-serif;
-      transition: background .15s, color .15s;
-    }
-    .konfig-tab:hover { background: var(--cream); }
-    .konfig-tab.active {
-      background: var(--black);
-      color: var(--white);
-    }
-
-    .konfig-result {
-      display: none;
-      background: var(--cream);
-      border: 2px solid rgba(2,0,0,.12);
-      border-radius: 14px;
-      padding: 28px 32px;
-      animation: fadeUp .2s ease;
-    }
-    .konfig-result.visible { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .konfig-result h4 { font-size: 20px; margin-bottom: 16px; }
-
-    .konfig-cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .konfig-card-pill {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .konfig-desc { font-size: 15px; color: var(--dark); margin-bottom: 16px; line-height: 1.6; }
-
-    .konfig-tip {
-      background: var(--white);
-      border-left: 4px solid var(--yellow);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      font-size: 14px;
-      color: var(--dark);
-      margin-bottom: 24px;
-      line-height: 1.55;
-    }
-    .konfig-tip strong { font-weight: 700; }
-
-    .konfig-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .section-divider {
-      border: none;
-      border-top: 2px solid var(--cream);
-      margin: 40px 0;
-    }
-
-    .cc-inline {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .cc-inline img { flex-shrink: 0; }
-    .cc-inline h3 { margin: 0; font-size: 20px; }
+    .rights { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; margin-top: 32px; }
+    .rights img { width: 120px; margin: 0 auto; }
+    .rights h3 { font-size: 20px; margin-bottom: 6px; }
+    .rights a { font-weight: 500; text-decoration: underline; }
+    main > section.dl-last { padding-bottom: 88px; }
+    main > section.more { padding: 94px 0 84px; }
+    main > section.gray { background: var(--gray); }
+    .more h2 { margin-bottom: 20px; }
+    .more .lead { margin-bottom: 26px; }
 
     @media (max-width: 980px) {
-      h1 { font-size: 42px; }
-      .three-col { grid-template-columns: 1fr 1fr; }
+      .dl-grid { grid-template-columns: 1fr; gap: 56px; }
+      .dl-item img { max-width: 320px; }
+      .dl-item .sheet { max-width: 150px; }
     }
-
-    @media (max-width: 640px) {
-      .three-col { grid-template-columns: 1fr; }
+    @media (max-width: 767px) {
+      main > section, main > section.more { padding: 56px 0; }
+      .dl h2 { font-size: 26px; }
+      .rights { grid-template-columns: 1fr; }
+      .rights img { margin: 0; }
     }
   </style>
 </head>
@@ -198,7 +70,7 @@
           <li><a href="../anleitung/">Anleitung</a></li>
           <li><a href="../workshop/">Workshop</a></li>
           <li><a href="../ueber/">Über</a></li>
-          <li><a href="../download/" class="active">Download</a></li>
+          <li><a href="../download/">Download</a></li>
         </ul>
       </nav>
     </div>
@@ -206,149 +78,120 @@
 
   <main id="main-content">
 
-    <!-- PAGE HERO -->
     <section class="page-hero">
-      <div class="container">
-        <h1>Download</h1>
-        <p>Alle Materialien kostenlos herunterladen – unter der Creative Commons BY 4.0 Lizenz frei nutzbar, anpassbar und weiterzugeben.</p>
-      </div>
+      <div class="container-wide"><h1>Download</h1></div>
     </section>
 
-    <!-- KERNMATERIALIEN -->
-    <section>
+    <section class="dl">
       <div class="container-wide">
-        <div class="section-box">
-          <h2 class="mb-32">Die Kernmaterialien</h2>
-          <div class="three-col">
-
-            <div class="dl-tile">
-              <h3>KI-Toolkit</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/KI-Toolkit-1.png" alt="KI-Toolkit Karten" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download>Download</a>
-            </div>
-
-            <div class="dl-tile">
-              <h3>Karten-Board</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/kartenboard.png" alt="Karten-Board" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Karten-Board.pdf" class="btn" download>Download</a>
-            </div>
-
-            <div class="dl-tile">
-              <h3>Anleitung</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/Anleitung-KI-Toolkit_1.jpg" alt="Anleitung" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Anleitung.pdf" class="btn" download>Download</a>
-            </div>
-
+        <div class="dl-grid">
+          <div class="dl-item">
+            <h2>KI-Toolkit</h2>
+            <img class="sheet" src="../pics/Ale_INhalte.png" alt="Alle Materialien: Anleitung, Karten und Karten-Board" width="1200" height="1695">
+            <a href="../wp-content/uploads/KI-Toolkit.de_.zip" class="btn" download aria-label="Gesamtes KI-Toolkit als ZIP herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h2>Karten-Board</h2>
+            <img class="sheet" src="../pics/karten-board.png" alt="Karten-Board mit sieben Feldern" width="910" height="1287">
+            <a href="../pdf/KI-Toolkit.de_Karten-Board.pdf" class="btn" download aria-label="Karten-Board als PDF herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h2>Anleitung</h2>
+            <img class="sheet" src="../pics/Anleitung-KI-Toolkit_1.jpg" alt="Erste Seite der Anleitung" width="1754" height="2305">
+            <a href="../pdf/KI-Toolkit.de_Anleitung.pdf" class="btn" download aria-label="Anleitung als PDF herunterladen">Download</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KARTEN -->
-    <section>
+    <section class="dl">
       <div class="container-wide">
-        <div class="section-box">
-          <h2 class="mb-32">Karten</h2>
-          <div class="three-col mb-32">
-
-            <div class="dl-tile">
-              <h3>Hintergründe Vollfarbe</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/karten.png" alt="Karten-Rückseiten Vollfarbe" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite.pdf" class="btn" download>Download</a>
-            </div>
-
-            <div class="dl-tile">
-              <h3>Hintergründe farbschonend</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/Karten-hinten_farbschonend.png" alt="Karten-Rückseiten farbschonend" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf" class="btn" download>Download</a>
-            </div>
-
-            <div class="dl-tile">
-              <h3>Inhalte</h3>
-              <div class="dl-tile-img">
-                <img src="../pics/karten-vorne.png" alt="Karten-Vorderseiten mit Inhalten" loading="lazy">
-              </div>
-              <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download>Download</a>
-            </div>
-
+        <h2>Karten</h2>
+        <div class="dl-grid">
+          <div class="dl-item">
+            <h3>Hintergründe Vollfarbe</h3>
+            <img src="../pics/karten.png" alt="Acht Kartenrückseiten in Vollfarbe" width="1237" height="757" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite.pdf" class="btn" download aria-label="Kartenhintergründe in Vollfarbe als PDF herunterladen">Download</a>
           </div>
-
-          <hr class="section-divider">
-
-          <h3 class="mb-8">Kartenset-Konfigurator</h3>
-          <p class="mb-24" style="font-size:15px; color:var(--dark);">Wählen Sie Ihren Kontext – wir empfehlen die passenden Kartentypen für Ihren Workshop.</p>
-
-          <div class="konfig-tabs" role="tablist" aria-label="Kontext auswählen">
-            <button class="konfig-tab" role="tab" data-ctx="verwaltung" aria-selected="false">Öffentliche Verwaltung</button>
-            <button class="konfig-tab" role="tab" data-ctx="schule" aria-selected="false">Schule</button>
-            <button class="konfig-tab" role="tab" data-ctx="unternehmen" aria-selected="false">Unternehmen</button>
-            <button class="konfig-tab" role="tab" data-ctx="zivilgesellschaft" aria-selected="false">Zivilgesellschaft</button>
-            <button class="konfig-tab" role="tab" data-ctx="aeltere" aria-selected="false">Ältere Menschen</button>
-            <button class="konfig-tab" role="tab" data-ctx="erwachsenenbildung" aria-selected="false">Erwachsenenbildung</button>
-            <button class="konfig-tab" role="tab" data-ctx="gesundheit" aria-selected="false">Gesundheitswesen</button>
-            <button class="konfig-tab" role="tab" data-ctx="soziale-arbeit" aria-selected="false">Soziale Arbeit</button>
+          <div class="dl-item">
+            <h3>Hintergründe farbschonend</h3>
+            <img src="../pics/Karten-hinten_farbschonend-scaled.png" alt="Acht Kartenrückseiten mit weißem Grund" width="2560" height="1554" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf" class="btn" download aria-label="Farbschonende Kartenhintergründe als PDF herunterladen">Download</a>
           </div>
-
-          <div class="konfig-result" id="konfig-result" role="tabpanel" aria-live="polite">
-            <h4 id="konfig-title"></h4>
-            <div class="konfig-cards" id="konfig-cards"></div>
-            <p class="konfig-desc" id="konfig-desc"></p>
-            <div class="konfig-tip"><strong>Tipp:</strong> <span id="konfig-tip"></span></div>
-            <div class="konfig-actions">
-              <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download>Alle Karten herunterladen</a>
-              <a href="../anleitung/" class="btn btn-outline">Zur Anleitung</a>
-              <a href="../kartengenerator/" class="btn btn-outline">Eigene Karten gestalten</a>
-            </div>
+          <div class="dl-item">
+            <h3>Inhalte</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="Bogen mit Karteninhalten" width="1174" height="1579" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download aria-label="Karteninhalte als PDF herunterladen">Download</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NUTZUNGSRECHTE -->
-    <section>
-      <div class="container">
-        <div class="section-box">
-          <h2 class="mb-32">Nutzungsrechte</h2>
-          <div class="cc-inline">
-            <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
-            <h3>Creative Commons Lizenz – Namensnennung (CC BY 4.0)</h3>
+    <section class="dl">
+      <div class="container-wide">
+        <h2>spezifische Kartensets</h2>
+        <p class="dl-note">(in Arbeit)</p>
+        <div class="dl-grid dl-soon">
+          <div class="dl-item">
+            <h3>Öffentliche Verwaltung</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
           </div>
-          <p>Alle Materialien sind unter der Creative Commons BY 4.0 Lizenz lizenziert. Sie dürfen sie frei nutzen, anpassen und weitergeben – solange Sie uns als Urheber nennen. Kommerzielle Nutzung ist erlaubt. Keine Genehmigung nötig.</p>
-          <p><strong>Namensnennung:</strong> Damian Paderta | ki-toolkit.de</p>
+          <div class="dl-item">
+            <h3>Zivilgesellschaft</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Unternehmen</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Ältere Menschen</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Schule</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Erwachsenenbildung</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- KARTENGENERATOR -->
-    <section class="section-yellow">
+    <section class="dl dl-last">
       <div class="container">
-        <h2>Eigene Karten erstellen</h2>
-        <p>Mit dem Karten-Generator können ganz einfach eigene, individuelle Karten erstellt, gestaltet und als PDF heruntergeladen werden.</p>
-        <a href="../kartengenerator/" class="btn btn-black">zum Kartengenerator</a>
+        <h2>Nutzungsrechte</h2>
+        <div class="rights">
+          <img src="../pics/cc-by.png" alt="Creative Commons, Namensnennung" width="300" height="152" loading="lazy">
+          <div>
+            <h3>Creative Commons Lizenz Namensnennung (CC BY 4.0)</h3>
+            <p>Alle Materialien sind unter der <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Creative Commons BY 4.0 Lizenz</a> lizenziert. Sie dürfen sie frei nutzen, anpassen und weitergeben, solange Sie uns als Urheber nennen.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- KI-TOOLKIT ONLINE -->
-    <section class="section-ausprobieren">
+    <section class="more gray">
       <div class="container">
-        <div class="section-box text-center">
-          <h2 class="mb-16">KI-Toolkit online ausprobieren</h2>
-          <p style="max-width:600px; margin: 0 auto 32px;">Kein Drucker? Kein Problem. Das KI-Toolkit ist auch als digitale Version direkt im Browser nutzbar – ideal für Remote-Workshops.</p>
-          <div class="btn-row" style="justify-content:center;">
-            <a href="../ki-toolkit-online/" class="btn">online testen</a>
-            <a href="../workshop/" class="btn btn-outline">Workshop buchen</a>
-          </div>
-        </div>
+        <h2>Kartengenerator</h2>
+        <p class="lead">Mit dem Karten-Generator können ganz einfach die eigenen, individuellen Karten erstellt, gestaltet und als PDF heruntergeladen werden.</p>
+        <a href="../kartengenerator/" class="btn">zum Kartengenerator</a>
+      </div>
+    </section>
+
+    <section class="more">
+      <div class="container">
+        <h2>KI-Toolkit online</h2>
+        <p class="lead">Die Methode ist neben dem physischen Kartenset auch als interaktive Online-Version verfügbar.</p>
+        <a href="../ki-toolkit-online/" class="btn">zum Onlinetool</a>
       </div>
     </section>
 
@@ -376,20 +219,18 @@
           <a href="../datenschutz/">Datenschutz</a>
         </nav>
         <div class="footer-badge">
-          <a href="#">
+          <a href="../ethical-design/">
             <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
           </a>
-          <a href="#">We practice Ethical Design.</a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="footer-cc">
+    <div class="container">
+      <div class="footer-cc">
           <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
           <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
         </div>
-      </div>
     </div>
   </footer>
 
@@ -404,108 +245,11 @@
       });
     })();
 
-    (function () {
-      var CARD_TYPES = {
-        szenario:              { label: 'Szenario',            color: '#1A56A4' },
-        persona:               { label: 'Persona',             color: '#6B21A8' },
-        datenquelle:           { label: 'Datenquelle',         color: '#15803D' },
-        'ki-lernziel':         { label: 'KI-Lernziel',        color: '#0E7490' },
-        'interaktion-digital': { label: 'Interaktion Digital', color: '#C2410C' },
-        'interaktion-physisch':{ label: 'Interaktion Physisch',color: '#B91C1C' },
-        ethik:                 { label: 'Ethik-Reflexion',     color: '#374151' }
-      };
-
-      var CONTEXTS = {
-        verwaltung: {
-          label: 'Öffentliche Verwaltung',
-          cards: ['szenario', 'persona', 'datenquelle', 'ethik'],
-          desc: 'Für Behörden und Ämter helfen diese Karten, Bürger:innen-Perspektiven einzubeziehen, Datenschutzfragen früh zu klären und realistische Einsatzszenarien – von internen Workflows bis zu digitalen Bürgerservices – zu entwickeln.',
-          tip: 'Beginnen Sie mit 2–3 Szenario-Karten, um verschiedene Einsatzmöglichkeiten zu erkunden. Laden Sie die Datenschutzbeauftragte früh ein – mit Persona-Karten lassen sich konkrete Zielgruppen und ihre Bedürfnisse schnell sichtbar machen.'
-        },
-        schule: {
-          label: 'Schule',
-          cards: ['ki-lernziel', 'persona', 'ethik', 'interaktion-digital'],
-          desc: 'Im Schulkontext stehen Lernziele und ethische Reflexion im Mittelpunkt. Persona-Karten helfen, verschiedene Lernende und Lehrende einzubeziehen, während KI-Lernziel-Karten klären, welche Kompetenzen die KI fördern soll.',
-          tip: 'Starten Sie mit KI-Lernziel-Karten: Was soll die KI leisten – und was ausdrücklich nicht? Das verhindert Missverständnisse und schärft das Konzept von Anfang an.'
-        },
-        unternehmen: {
-          label: 'Unternehmen',
-          cards: ['szenario', 'datenquelle', 'interaktion-physisch', 'ethik'],
-          desc: 'Unternehmen profitieren besonders von Datenquellen- und Interaktionskarten – für die Integration von KI in reale Produktions- und Serviceprozesse. Ethik-Reflexion hilft, Risiken und Akzeptanz im Team früh zu adressieren.',
-          tip: 'Datenquellen-Karten sind oft der Schlüssel: Klären Sie früh, welche Daten bereits vorhanden sind – und welche erst noch erhoben oder aufbereitet werden müssten.'
-        },
-        zivilgesellschaft: {
-          label: 'Zivilgesellschaft',
-          cards: ['szenario', 'persona', 'ethik', 'ki-lernziel'],
-          desc: 'Für NGOs und zivilgesellschaftliche Organisationen sind Inklusion, Transparenz und gesellschaftliche Wirkung zentral. Ethik-Reflexion und Persona-Karten helfen, alle Betroffenengruppen im Blick zu behalten.',
-          tip: 'Nutzen Sie mehrere Persona-Karten, um marginalisierte Zielgruppen explizit einzubeziehen – sie sind oft die wichtigsten Nutzer:innen und gleichzeitig am schwersten zu erreichen.'
-        },
-        aeltere: {
-          label: 'Ältere Menschen',
-          cards: ['persona', 'interaktion-physisch', 'interaktion-digital', 'ethik'],
-          desc: 'Bei KI-Projekten für ältere Menschen sind Barrierefreiheit, Vertrauen und Würde entscheidend. Interaktionskarten und Persona-Karten helfen, realistische und respektvolle Lösungen zu entwickeln.',
-          tip: 'Definieren Sie in Persona-Karten explizit technische Vorerfahrungen und körperliche Einschränkungen – das verhindert unrealistische Designannahmen und macht blinde Flecken sichtbar.'
-        },
-        erwachsenenbildung: {
-          label: 'Erwachsenenbildung',
-          cards: ['ki-lernziel', 'szenario', 'persona', 'ethik'],
-          desc: 'In der Erwachsenenbildung geht es um praxisnahe Lernszenarien, Selbstbestimmung und den Ausgleich unterschiedlicher Vorkenntnisse. Szenario- und KI-Lernziel-Karten sind besonders wertvoll.',
-          tip: 'Kombinieren Sie KI-Lernziel- mit Persona-Karten – so entsteht ein differenziertes Bild, welche Kompetenzen für unterschiedliche Teilnehmergruppen relevant sind.'
-        },
-        gesundheit: {
-          label: 'Gesundheitswesen',
-          cards: ['persona', 'datenquelle', 'ethik', 'interaktion-digital'],
-          desc: 'Im Gesundheitswesen sind Datenschutz, Patientensicherheit und klinische Verantwortung zentral. Persona-Karten helfen, Patient:innen und medizinisches Personal als gleichwertige Nutzende zu berücksichtigen – mit sehr unterschiedlichen Anforderungen.',
-          tip: 'Klären Sie frühzeitig: Wer trifft am Ende die Entscheidung – Mensch oder KI? Im Gesundheitswesen ist menschliche Letztverantwortung in den meisten Szenarien nicht verhandelbar – und das muss im Konzept sichtbar sein.'
-        },
-        'soziale-arbeit': {
-          label: 'Soziale Arbeit',
-          cards: ['persona', 'szenario', 'ethik', 'interaktion-physisch'],
-          desc: 'In der Sozialen Arbeit sind vulnerable Zielgruppen, Vertrauen und die Vermeidung algorithmischer Diskriminierung zentral. Persona- und Ethik-Karten helfen, reale Lebensrealitäten und systemische Risiken sichtbar zu machen.',
-          tip: 'Achten Sie bei Persona-Karten explizit auf Mehrsprachigkeit, prekäre Lebenssituationen oder fehlenden Internetzugang – das schärft den Blick für reale Zugangsbarrieren, die bei abstrakten Zielgruppen leicht übersehen werden.'
-        }
-      };
-
-      var tabs    = document.querySelectorAll('.konfig-tab');
-      var result  = document.getElementById('konfig-result');
-      var title   = document.getElementById('konfig-title');
-      var cards   = document.getElementById('konfig-cards');
-      var desc    = document.getElementById('konfig-desc');
-      var tip     = document.getElementById('konfig-tip');
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var ctx = CONTEXTS[tab.dataset.ctx];
-          if (!ctx) return;
-
-          tabs.forEach(function (t) {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-
-          title.textContent = ctx.label;
-
-          cards.innerHTML = ctx.cards.map(function (key) {
-            var ct = CARD_TYPES[key];
-            return '<span class="konfig-card-pill" style="background:' + ct.color + '">' + ct.label + '</span>';
-          }).join('');
-
-          desc.textContent  = ctx.desc;
-          tip.textContent   = ctx.tip;
-
-          result.classList.add('visible');
-          result.setAttribute('aria-label', ctx.label + ' – Kartenempfehlung');
-        });
-      });
-    })();
-  
     // --- Auto-active nav ---
     (function () {
       var page = window.location.pathname.replace(/index\.html$/, '');
       document.querySelectorAll('.nav-links a').forEach(function (a) {
-        if (a.pathname === page) a.classList.add('active');
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
       });
     })();
   </script>

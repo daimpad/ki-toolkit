@@ -53,7 +53,7 @@
     .pull-quote {
       border-left: 5px solid var(--yellow);
       padding: 18px 24px;
-      background: var(--cream);
+      background: var(--gray);
       border-radius: 0 12px 12px 0;
       margin: 28px 0;
       font-size: 19px;
@@ -102,8 +102,6 @@
     }
 
     /* AUSPROBIEREN */
-    .section-ausprobieren { background: var(--yellow) !important; }
-    .section-ausprobieren h2 { color: var(--black); }
     .ausprobieren-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -139,7 +137,7 @@
         <li><a href="../methode/">Methode</a></li>
         <li><a href="../anleitung/">Anleitung</a></li>
         <li><a href="../workshop/">Workshop</a></li>
-        <li><a href="../ueber/" class="active">Über</a></li>
+        <li><a href="../ueber/">Über</a></li>
         <li><a href="../download/">Download</a></li>
       </ul>
     </nav>
@@ -278,7 +276,7 @@
   </section>
 
   <!-- KI-TOOLKIT AUSPROBIEREN -->
-  <section class="section-ausprobieren">
+  <section class="section-yellow">
     <div class="container">
       <h2 class="mb-32">KI-Toolkit ausprobieren</h2>
       <div class="ausprobieren-grid">
@@ -320,19 +318,17 @@
         <a href="../datenschutz/">Datenschutz</a>
       </nav>
       <div class="footer-badge">
-        <a href="#"><img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
-        <a href="#">We practice Ethical Design.</a>
+        <a href="../ethical-design/"><img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
+        <a href="../ethical-design/">We practice Ethical Design.</a>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div class="container">
+  <div class="container">
       <div class="footer-cc">
         <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
         <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
       </div>
     </div>
-  </div>
 </footer>
 <script>
   (function () {
@@ -349,7 +345,7 @@
     (function () {
       var page = window.location.pathname.replace(/index\.html$/, '');
       document.querySelectorAll('.nav-links a').forEach(function (a) {
-        if (a.pathname === page) a.classList.add('active');
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
       });
     })();
   </script>

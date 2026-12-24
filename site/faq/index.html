@@ -88,13 +88,9 @@
     /* PAGE-SPECIFIC */
     section { padding: 80px 0; }
 
-    body { background: var(--white); }
+    main { background: var(--white); }
 
     /* PAGE HERO override */
-    .page-hero {
-      padding: 60px 0 48px;
-      text-align: center;
-    }
     .page-hero h1 { margin-bottom: 16px; }
     .page-hero h2 {
       font-size: 28px;
@@ -147,7 +143,7 @@
       align-items: center;
       gap: 16px;
     }
-    .faq-toggle:hover { background: var(--cream); }
+    .faq-toggle:hover { background: var(--gray); }
 
     .faq-arrow {
       font-size: 18px;
@@ -415,20 +411,18 @@
           <a href="../datenschutz/">Datenschutz</a>
         </nav>
         <div class="footer-badge">
-          <a href="#">
+          <a href="../ethical-design/">
             <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
           </a>
-          <a href="#">We practice Ethical Design.</a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="footer-cc">
+    <div class="container">
+      <div class="footer-cc">
           <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
           <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
         </div>
-      </div>
     </div>
   </footer>
 
@@ -470,7 +464,7 @@
     (function () {
       var page = window.location.pathname.replace(/index\.html$/, '');
       document.querySelectorAll('.nav-links a').forEach(function (a) {
-        if (a.pathname === page) a.classList.add('active');
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
       });
     })();
   </script>
