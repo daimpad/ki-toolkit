@@ -223,7 +223,7 @@ main > section.try { padding: 85px 0 115px; }
 
 /* RESPONSIVE */
 @media (max-width: 980px) {
-  body { font-size: 20px; }
+  body { font-size: 17px; }
   h2 { font-size: 32px; }
   .nav-links {
     display: none; position: absolute; top: calc(100% + 4px); left: -3px; right: -3px;
@@ -240,9 +240,10 @@ main > section.try { padding: 85px 0 115px; }
 @media (max-width: 767px) {
   h1 { font-size: min(72px, 11vw); }
   h1, h2, h3, .card, .box { hyphens: auto; }
-  h2 { font-size: 24px; }
-  h3, .lead { font-size: 18px; }
-  h4 { font-size: 16px; }
+  h2, .page-title { font-size: 28px; }
+  h3 { font-size: 21px; }
+  h4, .lead { font-size: 19px; }
+  .lead { text-wrap: balance; }
   section { padding: 40px 0; }
   .container, .container-wide { padding: 0 20px; }
   .site-header { top: 0; padding: 8px 0; }
@@ -251,7 +252,7 @@ main > section.try { padding: 85px 0 115px; }
   .section-box, .card, .box { padding: 20px; }
   .box { margin-right: 10px; }
   .box + .box { margin-top: 32px; }
-  .page-title { font-size: 24px; margin-bottom: 24px; }
+  .page-title { margin-bottom: 24px; }
   .try-grid { grid-template-columns: 1fr; gap: 32px; }
   main > section.try { padding: 56px 0 72px; }
   .try-grid .frame { width: calc(100% - 10px); }
@@ -323,7 +324,7 @@ main > section.try { padding: 85px 0 115px; }
 .cards-used { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .card-tag { display: inline-block; padding: 5px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--black); color: var(--white); cursor: default; }
 .takeaway-list { list-style: none; padding: 0; margin: 16px 0; }
-.takeaway-list li { padding: 10px 0 10px 28px; position: relative; border-bottom: 1px solid rgba(2,0,0,.08); font-size: 16px; }
+.takeaway-list li { padding: 10px 0 10px 28px; position: relative; border-bottom: 1px solid rgba(2,0,0,.08); }
 .takeaway-list li:last-child { border-bottom: none; }
 .takeaway-list li::before { content: '✓'; position: absolute; left: 0; color: var(--case-accent, var(--dark)); font-weight: 700; }
 .case-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
