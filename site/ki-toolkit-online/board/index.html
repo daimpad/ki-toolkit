@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online-Board – KI-Toolkit</title>
+    <link rel="canonical" href="https://ki-toolkit.de/ki-toolkit-online/">
+    <link rel="icon" href="../../svg/favicon.svg" type="image/svg+xml">
+    <script src="html2pdf.bundle.min.js"></script>
+    <style>
+        @font-face { font-family: 'Albert Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../fonts/Albert-Sans-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Albert Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../fonts/Albert-Sans-italic.woff2') format('woff2'); }
+        @font-face { font-family: 'Aleo'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../fonts/Aleo-normal.woff2') format('woff2'); }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Albert Sans', sans-serif;
+            background-color: #f0f0f0;
+            padding: 0;
+            overflow: auto;
+        }
+        
+        .gameboard {
+            width: 100%;
+            min-height: 100vh;
+            background: #f0f0f0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: auto auto auto auto auto auto;
+            gap: 1rem;
+            padding: 1.5rem;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .field {
+            background-color: white;
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .field-number {
+            position: absolute;
+            top: -1.25rem;
+            left: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .field-title {
+            font-family: 'Aleo', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.3rem;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .field-description {
+            font-size: 0.7rem;
+            color: #666;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+        
+        .field-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: flex-start;
+            min-height: 100px;
+        }
+        
+        .card {
+            width: 5rem;
+            aspect-ratio: 2.5 / 3.5;
+            border: 2px dashed;
+            border-radius: 4px;
+            padding: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #fafafa;
+            font-size: 0.55rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: #555;
+            flex-shrink: 0;
+        }
+        
+        /* Generierte Karten */
+        .generated-card {
+            width: 5rem;
+            aspect-ratio: 2.5 / 3.5;
+            border: 3px solid;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            cursor: grab;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            user-select: none;
+            position: absolute;
+            z-index: 100;
+        }
+        
+        .generated-card.dragging {
+            opacity: 0.7;
+            cursor: grabbing;
+            z-index: 1000;
+        }
+        
+        .card-title-bar {
+            padding: 0.3rem;
+            color: white;
+            font-weight: 700;
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .card-content {
+            flex-grow: 1;
+            background-color: white;
+            padding: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Farbcodes */
+        .card-scenario { border-color: #4b4697; }
+        .card-scenario .card-title-bar { background-color: #4b4697; }
+        
+        .card-persona { border-color: #fcc145; }
+        .card-persona .card-title-bar { background-color: #fcc145; color: #333; }
+        
+        .card-mission { border-color: #e52525; }
+        .card-mission .card-title-bar { background-color: #e52525; }
+        
+        .card-datasource { border-color: #55b791; }
+        .card-datasource .card-title-bar { background-color: #55b791; }
+        
+        .card-interaction-physical { border-color: #63bae9; }
+        .card-interaction-physical .card-title-bar { background-color: #63bae9; }
+        
+        .card-ai-goal { border-color: #010102; }
+        .card-ai-goal .card-title-bar { background-color: #010102; }
+        
+        .card-interaction-digital { border-color: #e49bc4; }
+        .card-interaction-digital .card-title-bar { background-color: #e49bc4; }
+        
+        .card-reflection { border-color: #818282; }
+        .card-reflection .card-title-bar { background-color: #818282; }
+        
+        .card-storyboard { border-color: #e0e0e0; }
+        .card-storyboard .card-title-bar { background-color: #ffffff; color: #333; border-bottom: 2px solid #ccc; }
+        
+        /* Generator */
+        .generator-field {
+            grid-column: 4 / 6;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        
+        .generator-field .field-title {
+            margin-top: 0.5rem;
+        }
+        
+        .generator-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-grow: 1;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        
+        .control-group label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+        }
+        
+        select, input[type="text"], textarea {
+            font-family: 'Albert Sans', sans-serif;
+            padding: 0.4rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+            max-height: 80px;
+        }
+        
+        .generate-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 0.6rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+        }
+        
+        .generate-btn:hover {
+            background-color: #555;
+        }
+        
+        .download-btn {
+            background-color: #fec144;
+            color: black;
+            border: none;
+            border-radius: 40px;
+            padding: 0.6rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+        }
+        
+        .download-btn:hover {
+            background-color: #f3b941;
+        }
+        
+        /* Kontext - angepasst */
+        .field:nth-child(1) {
+            grid-column: 1 / 4;
+            grid-row: 1;
+        }
+        
+        .context-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: flex-start;
+        }
+        
+        /* Placeholder Card Farben */
+        .card-scenario { border-color: #4b4697; color: #352d6b; }
+        .card-persona { border-color: #fcc145; color: #c99a2e; }
+        .card-mission { border-color: #e52525; color: #b01e1e; }
+        .card-datasource { border-color: #55b791; color: #3d8564; }
+        .card-interaction-physical { border-color: #63bae9; color: #2e7aaa; }
+        .card-ai-goal { border-color: #010102; color: #010102; }
+        .card-interaction-digital { border-color: #e49bc4; color: #a85d8f; }
+        .card-reflection { border-color: #818282; color: #555; }
+        
+        /* Process Container */
+        .process-container {
+            grid-column: 1 / 3;
+            grid-row: 2 / 5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+            gap: 1rem;
+            background-color: #f9f9f9;
+            border: 3px solid #999;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+        
+        .process-container .field {
+            background-color: white;
+            border: 2px solid #ccc;
+            padding: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            gap: 0.5rem;
+        }
+        
+        .process-container .field-number {
+            width: 2rem;
+            height: 2rem;
+            font-size: 1rem;
+            top: -1rem;
+            left: 0;
+            transform: none;
+            margin-left: 0;
+            right: auto;
+        }
+        
+        .process-container .field-title {
+            font-family: 'Aleo', serif;
+            font-size: 0.9rem;
+            margin-top: 0.7rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .process-container .field-description {
+            font-size: 0.6rem;
+            margin-bottom: 0.4rem;
+        }
+        
+        .process-container .field:nth-child(1) {
+            grid-column: 1;
+            grid-row: 1 / 3;
+        }
+        
+        .process-container .field:nth-child(2) {
+            grid-column: 2;
+            grid-row: 1 / 3;
+        }
+        
+        .process-container .field:nth-child(3) {
+            grid-column: 1 / 3;
+            grid-row: 3;
+        }
+        
+        /* Storyboard */
+        .storyboard-field {
+            grid-column: 3 / 5;
+            grid-row: 2 / 5;
+        }
+        
+        .storyboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 0.5rem;
+            flex-grow: 1;
+        }
+        
+        .story-panel {
+            width: 100%;
+            aspect-ratio: 2.5 / 3.5;
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            background-color: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #999;
+        }
+        
+        /* Reflexion */
+        .reflection-field {
+            grid-column: 5;
+            grid-row: 2;
+        }
+        
+        .reflection-field .field-cards {
+            justify-content: center;
+        }
+        
+        /* Redesign */
+        .redesign-field {
+            grid-column: 5;
+            grid-row: 3 / 5;
+        }
+        
+        .redesign-content {
+            background-color: #ffffff;
+            border: 2px dashed #818282;
+            border-radius: 6px;
+            padding: 1rem;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: #333;
+            flex-grow: 1;
+            min-height: 120px;
+            overflow-y: auto;
+            font-style: normal;
+            text-align: left;
+        }
+        
+        /* Pitch Container */
+        .pitch-container {
+            grid-column: 1 / 6;
+            grid-row: 5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        .pitch-container::before {
+            content: '7';
+            position: absolute;
+            top: -1.25rem;
+            left: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .pitch-field {
+            background-color: white;
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pitch-field .field-title {
+            font-family: 'Aleo', serif;
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 0.3rem;
+        }
+        
+        .pitch-field .field-description {
+            font-size: 0.7rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pitch-box {
+            background-color: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            padding: 0.8rem;
+            font-size: 0.65rem;
+            line-height: 1.3;
+            color: #333;
+            font-style: italic;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .pitch-box span {
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        .output-field {
+            background-color: white;
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: auto;
+        }
+        
+        .output-field .field-title {
+            font-family: 'Aleo', serif;
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .output-content {
+            background-color: #ffffff;
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 0.8rem;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #333;
+            flex-grow: 1;
+            font-style: normal;
+            font-family: 'Albert Sans', sans-serif;
+            resize: none;
+            outline: none;
+        }
+        
+        .output-content:focus {
+            border-color: #333;
+            background-color: #fffbf0;
+        }
+        
+        /* Drop Zone Highlight */
+        .drop-zone {
+            position: relative;
+        }
+        
+        .drop-zone.active {
+            background-color: #fffacd !important;
+            outline: 2px dashed #ffd700;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="gameboard" id="gameboard">
+        
+        <!-- FELD 1: KONTEXT - 1 bis 3 Spalte -->
+        <div class="field">
+            <div class="field-number">1</div>
+            <div class="field-title">Kontext</div>
+            <div class="field-description">Verstehen Sie die Situation: Für wen? Wo? Was ist die zentrale Aufgabe?</div>
+            <div class="field-cards context-cards">
+                <div class="card card-scenario">Szenario-Karten</div>
+                <div class="card card-persona">Persona-Karten</div>
+                <div class="card card-mission">Missions-Karten</div>
+            </div>
+        </div>
+        
+        <!-- GENERATOR - 4-5 Spalte -->
+        <div class="field generator-field">
+            <div class="field-title">Generator</div>
+            <div class="field-description">Erstellen Sie neue Karten:</div>
+            <div class="generator-controls">
+                <div class="control-group">
+                    <label for="card-type">Kartentyp:</label>
+                    <select id="card-type">
+<option value="card-scenario">Szenario</option>
+<option value="card-persona">Persona</option>
+<option value="card-mission">Mission</option>
+<option value="card-datasource">Datenquelle</option>
+<option value="card-interaction-physical">Interaktion Physisch</option>
+<option value="card-ai-goal">KI-Lernziel</option>
+<option value="card-interaction-digital">Interaktion Digital</option>
+<option value="card-reflection">Reflexion</option>
+<option value="card-storyboard">Storyboard</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="card-title">Titel:</label>
+                    <input type="text" id="card-title" placeholder="z.B. Älterenpflege" maxlength="50">
+                </div>
+                <div class="control-group">
+                    <label for="card-description">Beschreibung:</label>
+                    <textarea id="card-description" placeholder="Kurzbeschreibung der Karte..."></textarea>
+                </div>
+                <button class="generate-btn" onclick="generateCard()">Karte generieren</button>
+                <button class="download-btn" onclick="downloadPDF()"> Board herunterladen (pdf)</button>
+            </div>
+        </div>
+        
+        <!-- CONTAINER FÜR SCHRITTE 2, 3, 4 -->
+        <div class="process-container">
+            
+            <!-- FELD 2: INPUT -->
+            <div class="field drop-zone">
+                <div class="field-number">2</div>
+                <div class="field-title">Input</div>
+                <div class="field-description">Welche Daten verarbeitet die KI?</div>
+                <div class="field-cards">
+                    <div class="card card-datasource">Datenquellen</div>
+                    <div class="card card-interaction-physical">Interaktion Physisch</div>
+                </div>
+            </div>
+            
+            <!-- FELD 3: MOTOR -->
+            <div class="field drop-zone">
+                <div class="field-number">3</div>
+                <div class="field-title">Motor</div>
+                <div class="field-description">Was soll das System lernen?</div>
+                <div class="field-cards">
+                    <div class="card card-ai-goal">KI-Lernziel</div>
+                </div>
+            </div>
+            
+            <!-- FELD 4: OUTPUT -->
+            <div class="field drop-zone">
+                <div class="field-number">4</div>
+                <div class="field-title">Output</div>
+                <div class="field-description">Wie präsentiert sich das Ergebnis?</div>
+                <div class="field-cards">
+                    <div class="card card-interaction-digital">Interaktion Digital</div>
+                    <div class="card card-interaction-physical">Interaktion Physisch</div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- FELD 5: STORYBOARD -->
+        <div class="field storyboard-field drop-zone">
+            <div class="field-number">5</div>
+            <div class="field-title">Storyboard</div>
+            <div class="field-description">Die Geschichte in 9 Schritten:</div>
+            <div class="storyboard">
+                <div class="story-panel">1</div>
+                <div class="story-panel">2</div>
+                <div class="story-panel">3</div>
+                <div class="story-panel">4</div>
+                <div class="story-panel">5</div>
+                <div class="story-panel">6</div>
+                <div class="story-panel">7</div>
+                <div class="story-panel">8</div>
+                <div class="story-panel">9</div>
+            </div>
+        </div>
+        
+        <!-- FELD 6: REFLEXION -->
+        <div class="field reflection-field drop-zone">
+            <div class="field-number">6</div>
+            <div class="field-title">Reflexion</div>
+            <div class="field-description">Ethische Dimensionen</div>
+            <div class="field-cards">
+                <div class="card card-reflection">Ethik-Reflexion</div>
+            </div>
+        </div>
+        
+        <!-- REDESIGN -->
+        <div class="field redesign-field">
+            <div class="field-title">Redesign</div>
+            <div class="field-description">Welche Anpassungen vornehmen?</div>
+            <div class="redesign-content">
+            </div>
+        </div>
+        
+        <!-- FELD 7: ELEVATOR PITCH -->
+        <div class="pitch-container">
+            <div class="pitch-field drop-zone">
+                <div class="field-title">Elevator Pitch</div>
+                <div class="field-description">Pitch-Template:</div>
+                <div class="pitch-box">
+                    "Für <span>[Persona]</span> im Szenario <span>[Szenario]</span>, die <span>[Problem]</span> hat, schafft unsere Idee <span>[Mission]</span>, indem sie <span>[Datenquelle]</span> über ein <span>[Physischer Input]</span> aufnimmt. Die KI kann <span>[KI-Lernziel]</span> und gibt das Ergebnis als <span>[Digital/Physischer Output]</span> aus. Unser größtes ethisches Bedenken (<span>[Ethik-Thema]</span>) lösen wir, indem wir <span>[Lösung]</span>."
+                </div>
+            </div>
+            
+            <div class="output-field drop-zone">
+                <div class="field-title">Ausgefüllter Pitch:</div>
+                <textarea id="output-pitch" class="output-content" placeholder="Geben Sie hier Ihren ausgefüllten Pitch ein..."></textarea>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script>
+        const cardTypeNames = {
+            'card-scenario': 'Szenario',
+            'card-persona': 'Persona',
+            'card-mission': 'Mission',
+            'card-datasource': 'Datenquelle',
+            'card-interaction-physical': 'Interaktion Physisch',
+            'card-ai-goal': 'KI-Lernziel',
+            'card-interaction-digital': 'Interaktion Digital',
+            'card-reflection': 'Reflexion',
+            'card-storyboard': 'Storyboard'
+        };
+        
+        function generateCard() {
+            const cardType = document.getElementById('card-type').value;
+            const cardTitle = document.getElementById('card-title').value;
+            const cardDescription = document.getElementById('card-description').value;
+            
+            if (!cardTitle.trim()) {
+                alert('Bitte geben Sie einen Titel ein');
+                return;
+            }
+            
+            if (!cardDescription.trim()) {
+                alert('Bitte geben Sie eine Beschreibung ein');
+                return;
+            }
+            
+            const card = document.createElement('div');
+            card.className = `generated-card ${cardType}`;
+            card.innerHTML = `
+                <div class="card-title-bar">${cardTypeNames[cardType]}</div>
+                <div class="card-content">${cardDescription}</div>
+            `;
+            
+            // Position
+            card.style.left = Math.random() * 300 + 100 + 'px';
+            card.style.top = Math.random() * 300 + 100 + 'px';
+            
+            // Drag & Drop
+            card.addEventListener('mousedown', startDrag);
+            
+            document.getElementById('gameboard').appendChild(card);
+            
+            // Reset Generator
+            document.getElementById('card-title').value = '';
+            document.getElementById('card-description').value = '';
+            document.getElementById('card-title').focus();
+        }
+        
+        let draggedCard = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        
+        function startDrag(e) {
+            draggedCard = this;
+            draggedCard.classList.add('dragging');
+            
+            const rect = draggedCard.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+        }
+        
+        function drag(e) {
+            if (!draggedCard) return;
+            
+            const gameboard = document.getElementById('gameboard');
+            const boardRect = gameboard.getBoundingClientRect();
+            
+            let x = e.clientX - boardRect.left - offsetX;
+            let y = e.clientY - boardRect.top - offsetY;
+            
+            // Grenzen
+            x = Math.max(0, Math.min(x, boardRect.width - draggedCard.offsetWidth));
+            y = Math.max(0, Math.min(y, boardRect.height - draggedCard.offsetHeight));
+            
+            draggedCard.style.left = x + 'px';
+            draggedCard.style.top = y + 'px';
+            
+            // Drop Zone Highlight
+            const dropZones = document.querySelectorAll('.drop-zone');
+            dropZones.forEach(zone => zone.classList.remove('active'));
+            
+            dropZones.forEach(zone => {
+                const rect = zone.getBoundingClientRect();
+                const cardRect = draggedCard.getBoundingClientRect();
+                
+                if (isOverlapping(cardRect, rect)) {
+                    zone.classList.add('active');
+                }
+            });
+        }
+        
+        function stopDrag() {
+            if (!draggedCard) return;
+            
+            draggedCard.classList.remove('dragging');
+            document.querySelectorAll('.drop-zone').forEach(zone => zone.classList.remove('active'));
+            
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+            
+            draggedCard = null;
+        }
+        
+        function isOverlapping(rect1, rect2) {
+            return !(rect1.right < rect2.left || 
+                     rect1.left > rect2.right || 
+                     rect1.bottom < rect2.top || 
+                     rect1.top > rect2.bottom);
+        }
+        
+        function downloadPDF() {
+            const gameboard = document.getElementById('gameboard');
+            const button = event.target;
+            
+            // Button deaktivieren
+            button.disabled = true;
+            button.textContent = '⏳ PDF wird erstellt...';
+            
+            // Alle generierten Karten positionieren für PDF
+            const element = gameboard.cloneNode(true);
+            
+            // Generator-Bereich aus PDF entfernen
+            const generatorField = element.querySelector('.generator-field');
+            if (generatorField) {
+                generatorField.remove();
+            }
+            
+            // HTML2PDF Optionen
+            const opt = {
+                margin: 0,
+                filename: 'AI-Inventor-Spielbrett.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { format: 'a0', orientation: 'portrait' }
+            };
+            
+            // PDF generieren
+            html2pdf().set(opt).from(element).save().then(() => {
+                button.disabled = false;
+                button.textContent = 'Board herunterladen';
+            });
+        }
+        
+        // Enter zum Generieren
+        document.getElementById('card-description').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                generateCard();
+            }
+        });
+    </script>
+</body>
+</html>

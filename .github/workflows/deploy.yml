@@ -24,7 +24,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v4
+
       - name: Prepare build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           mkdir -p _build
           cp -r site/. _build/
@@ -33,9 +39,11 @@ jobs:
           [ -d fonts ]         && cp -r fonts         _build/fonts
           [ -d kartengenerator ] && cp -r kartengenerator _build/kartengenerator
           [ -d pdf ]           && cp -r pdf           _build/pdf
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v4
+          # Alte WordPress-Download-Adressen weiter bedienen
+          mkdir -p _build/wp-content/uploads
+          cp pdf/*.pdf KI-Toolkit.de_.zip _build/wp-content/uploads/
+          # 404.html nutzt absolute Pfade; ohne eigene Domain liegt die Seite unter /ki-toolkit
+          sed -i -E "s#(href|src)=\"/#\1=\"${BASE_PATH%/}/#g" _build/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
