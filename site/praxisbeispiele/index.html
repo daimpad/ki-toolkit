@@ -17,96 +17,27 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* PAGE-SPECIFIC */
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+    .cases .box { display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; }
+    .cases img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--black); }
+    .cases .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 24px 26px 28px; }
+    .cases .sector { margin-bottom: 8px; font-size: 14px; }
+    .cases h2 { font-size: 23px; font-weight: 600; margin-bottom: 10px; }
+    .cases .facts { font-size: 14px; font-weight: 700; color: var(--black); }
+    .cases .facts span { white-space: nowrap; }
+    .cases .btn { margin-top: auto; }
 
-    /* Case cards */
-    .case-card {
-      background: var(--white);
-      border: 3px solid var(--black);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
+    @media (max-width: 980px) {
+      .cases { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
+      .cases .box { flex-direction: row; }
+      .cases img { width: 42%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--black); }
+      .cases .sector, .cases .facts { font-size: 16px; }
     }
-
-    .case-card-img {
-      height: 180px;
-      overflow: hidden;
-      position: relative;
-    }
-    .case-card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .case-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: var(--black);
-      color: var(--white);
-      cursor: default;
-    }
-
-    .case-card-body {
-      padding: 28px 28px 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .case-card-body h3 { font-size: 21px; margin-bottom: 12px; }
-    .case-card-body p { font-size: 15px; color: var(--dark); flex: 1; margin-bottom: 20px; }
-
-    .case-meta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .case-meta-item {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--dark);
-    }
-    .case-meta-item span {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: #666;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-
-
-    /* Note box */
-    .note-box {
-      background: #fffbeb;
-      border: 2px solid var(--yellow);
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: 14px;
-      color: var(--dark);
-      margin-bottom: 40px;
-    }
-
-    /* CTA */
-    .section-cta {
-      text-align: center;
-    }
-    .section-cta h2 { margin-bottom: 16px; }
-    .section-cta p { max-width: 560px; margin: 0 auto 32px; font-size: 18px; }
-
     @media (max-width: 767px) {
-      .case-card-body p { font-size: 16px; }
-      .case-meta-item { font-size: 15px; }
-      .case-badge, .case-meta-item span { font-size: 13px; }
+      .cases .box { flex-direction: column; margin-right: 10px; }
+      .cases img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 3px solid var(--black); }
+      .cases .text { padding: 20px; }
+      .cases h2 { font-size: 21px; }
     }
   </style>
 </head>
@@ -135,7 +66,6 @@
 
   <main id="main-content">
 
-    <!-- HERO -->
     <section class="page-hero">
       <div class="container">
         <h1>Praxisbeispiele</h1>
@@ -143,80 +73,53 @@
       </div>
     </section>
 
-    <!-- CASES -->
     <section>
       <div class="container">
-
-        <div class="note-box">
-          <strong>Hinweis:</strong> Die folgenden Szenarien sind repräsentative Beispiele typischer KI-Toolkit-Einsätze. Namen und Details sind fiktiv. Sie haben das Toolkit eingesetzt? <a href="../kontakt/">Schreiben Sie uns</a> – wir verlinken Ihren Fall gerne hier.
+        <div class="box">
+          <p><strong>Hinweis:</strong> Die folgenden Szenarien sind repräsentative Beispiele typischer KI-Toolkit-Einsätze. Namen und Details sind fiktiv. Sie haben das Toolkit eingesetzt? <a href="../kontakt/">Schreiben Sie uns</a> – wir verlinken Ihren Fall gerne hier.</p>
         </div>
-
-        <div class="three-col">
-
-          <!-- Case 1: Verwaltung -->
-          <article class="case-card">
-            <div class="case-card-img">
-              <img src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" loading="lazy">
-              <span class="case-badge badge-verwaltung">Öffentliche Verwaltung</span>
-            </div>
-            <div class="case-card-body">
-              <h3>Bürger-Chatbot für die Kreisstadt Nordtal</h3>
+      </div>
+      <div class="container-wide">
+        <div class="cases">
+          <article class="box">
+            <img src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" width="1152" height="896">
+            <div class="text">
+              <p class="sector">Öffentliche Verwaltung</p>
+              <h2>Bürger-Chatbot für die Kreisstadt Nordtal</h2>
               <p>Sechs Abteilungen, vier Stunden, drei KI-Konzepte – wie eine Stadtverwaltung den Einstieg in KI-gestützte Bürgerservices strukturiert angegangen ist.</p>
-              <div class="case-meta">
-                <div class="case-meta-item">6 <span>Teilnehmende</span></div>
-                <div class="case-meta-item">4 Std. <span>Workshop</span></div>
-                <div class="case-meta-item">3 <span>KI-Konzepte</span></div>
-              </div>
-              <a href="../praxisbeispiele-verwaltung/" class="btn btn-sm">Beispiel lesen →</a>
+              <p class="facts"><span>6 Teilnehmende ·</span> <span>4 Std. Workshop ·</span> <span>3 KI-Konzepte</span></p>
+              <a href="../praxisbeispiele-verwaltung/" class="btn" aria-label="Beispiel lesen: Bürger-Chatbot für die Kreisstadt Nordtal">Beispiel lesen</a>
             </div>
           </article>
-
-          <!-- Case 2: Bildung -->
-          <article class="case-card">
-            <div class="case-card-img">
-              <img src="../pics/Gruppe_bunte_Karten.png" alt="Gruppe arbeitet mit bunten Karten" loading="lazy">
-              <span class="case-badge badge-bildung">Hochschule &amp; Bildung</span>
-            </div>
-            <div class="case-card-body">
-              <h3>KI-Lernassistent an der FH Rheinhöhe</h3>
+          <article class="box">
+            <img src="../pics/Gruppe_bunte_Karten.png" alt="Gruppe arbeitet mit bunten Karten" width="1400" height="1041">
+            <div class="text">
+              <p class="sector">Hochschule &amp; Bildung</p>
+              <h2>KI-Lernassistent an der FH Rheinhöhe</h2>
               <p>Lehrende und Studierende entwickelten gemeinsam ein Konzept für einen adaptiven Lernbegleiter – mit klaren Grenzen und ethischen Leitplanken.</p>
-              <div class="case-meta">
-                <div class="case-meta-item">8 <span>Teilnehmende</span></div>
-                <div class="case-meta-item">3,5 Std. <span>Workshop</span></div>
-                <div class="case-meta-item">1 <span>Pilotprojekt</span></div>
-              </div>
-              <a href="../praxisbeispiele-hochschule/" class="btn btn-sm">Beispiel lesen →</a>
+              <p class="facts"><span>8 Teilnehmende ·</span> <span>3,5 Std. Workshop ·</span> <span>1 Pilotprojekt</span></p>
+              <a href="../praxisbeispiele-hochschule/" class="btn" aria-label="Beispiel lesen: KI-Lernassistent an der FH Rheinhöhe">Beispiel lesen</a>
             </div>
           </article>
-
-          <!-- Case 3: Unternehmen -->
-          <article class="case-card">
-            <div class="case-card-img">
-              <img src="../pics/karten.jpg" alt="KI-Toolkit Karten auf dem Tisch" loading="lazy">
-              <span class="case-badge badge-unternehmen">Unternehmen</span>
-            </div>
-            <div class="case-card-body">
-              <h3>Qualitätskontrolle per KI bei Metalltechnik GmbH</h3>
+          <article class="box">
+            <img src="../pics/karten.jpg" alt="KI-Toolkit Karten auf dem Tisch" width="921" height="564">
+            <div class="text">
+              <p class="sector">Unternehmen</p>
+              <h2>Qualitätskontrolle per KI bei Metalltechnik GmbH</h2>
               <p>Ein mittelständischer Fertigungsbetrieb nutzte den Workshop, um erstmals strukturiert KI-Anforderungen zu formulieren – und einen Anbieter gezielt zu briefen.</p>
-              <div class="case-meta">
-                <div class="case-meta-item">5 <span>Teilnehmende</span></div>
-                <div class="case-meta-item">3 Std. <span>Workshop</span></div>
-                <div class="case-meta-item">1 <span>Lastenheft-Entwurf</span></div>
-              </div>
-              <a href="../praxisbeispiele-unternehmen/" class="btn btn-sm">Beispiel lesen →</a>
+              <p class="facts"><span>5 Teilnehmende ·</span> <span>3 Std. Workshop ·</span> <span>1 Lastenheft-Entwurf</span></p>
+              <a href="../praxisbeispiele-unternehmen/" class="btn" aria-label="Beispiel lesen: Qualitätskontrolle per KI bei Metalltechnik GmbH">Beispiel lesen</a>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section-yellow section-cta">
+    <section class="section-yellow case-end text-center">
       <div class="container">
         <h2>Eigenes KI-Projekt strukturieren?</h2>
         <p>Das KI-Toolkit steht kostenlos zum Download bereit – oder buchen Sie einen moderierten Workshop für Ihre Organisation.</p>
-        <div class="btn-row" style="justify-content:center;">
+        <div class="btn-row">
           <a href="../download/" class="btn">Materialien herunterladen</a>
           <a href="../workshop/" class="btn btn-outline">Workshop anfragen</a>
         </div>
