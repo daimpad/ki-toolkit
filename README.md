@@ -80,6 +80,8 @@ Alle Materialien sind kostenlos und stehen unter der **Creative Commons BY 4.0 L
 | Material | Inhalt |
 |----------|--------|
 | [KI-Toolkit (Karten-Inhalte)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Inhalte.pdf) | Alle 109 Karten als druckfertiges PDF, nach Kategorien geordnet |
+| [Karten beidseitig (Vollfarbe)](pdf/KI-Toolkit.de_Karten-beidseitig.pdf) | Vorder- und Rückseiten zum beidseitigen Druck auf A4, über die lange Kante gespiegelt |
+| [Karten beidseitig (farbschonend)](pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf) | Dasselbe mit Rückseiten auf weißem Grund |
 | [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Das A1-Poster als Spielfläche |
 | [Anleitung](https://ki-toolkit.de/pdf/KI-Toolkit.de_Anleitung.pdf) | Die vollständige Workshop-Anleitung mit Zeitplan |
 | [Karten-Rückseiten (Vollfarbe)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite.pdf) | Farbenfrohe Rückseiten für lebendige Workshops |
@@ -126,14 +128,16 @@ bash scripts/bauen.sh _build && python3 scripts/pruefen.py _build
 
 ## Kartensatz neu setzen
 
-Ändern sich Karten in `kartengenerator/karten-data.js`, wird das druckfertige PDF daraus neu erzeugt. Das braucht Node und Playwright mit Chromium (`npm i --no-save playwright && npx playwright install chromium`):
+Ändern sich Karten in `kartengenerator/karten-data.js`, werden die druckfertigen PDFs daraus neu erzeugt. Das braucht Node und Playwright mit Chromium (`npm i --no-save playwright && npx playwright install chromium`):
 
 ```bash
 node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-Inhalte.pdf
 cp pdf/KI-Toolkit.de_Karten-Inhalte.pdf pdf/Karten-Inhalte.pdf
+node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-beidseitig.pdf vollfarbe
+node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf farbschonend
 ```
 
-Die zweite Datei gibt es, weil ältere Verweise diesen Namen benutzen. Dasselbe PDF liegt auch in `KI-Toolkit.de_.zip` und wird dort mit ausgetauscht.
+`Karten-Inhalte.pdf` gibt es, weil ältere Verweise diesen Namen benutzen. Die drei PDFs mit `KI-Toolkit.de_` im Namen liegen auch in `KI-Toolkit.de_.zip` und werden dort mit ausgetauscht.
 
 ---
 

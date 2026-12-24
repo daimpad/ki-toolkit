@@ -21,6 +21,7 @@
     .dl h2 { font-size: 36px; text-align: center; }
     .dl h3 { font-size: 20px; }
     .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 59px; text-align: center; }
+    .dl-zwei { grid-template-columns: repeat(2, calc((100% - 118px) / 3)); justify-content: center; }
     .dl h2 + .dl-grid { margin-top: 32px; }
     .dl-item { display: flex; flex-direction: column; align-items: center; gap: 28px; }
     .dl-item img { width: 100%; }
@@ -41,7 +42,7 @@
     .more .lead { margin-bottom: 26px; }
 
     @media (max-width: 980px) {
-      .dl-grid { grid-template-columns: 1fr; gap: 56px; }
+      .dl-grid, .dl-zwei { grid-template-columns: 1fr; gap: 56px; }
       .dl-item img { max-width: 320px; }
       .dl-item .sheet { max-width: 150px; }
       .rights { grid-template-columns: 1fr; max-width: 600px; margin: 32px auto 0; }
@@ -121,6 +122,25 @@
             <h3>Inhalte</h3>
             <img class="sheet" src="../pics/karten-vorne.png" alt="Bogen mit Karteninhalten" width="1174" height="1579" loading="lazy">
             <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download aria-label="Karteninhalte als PDF herunterladen">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl">
+      <div class="container-wide">
+        <h2>Karten für beidseitigen Druck</h2>
+        <p class="dl-note">Vorder- und Rückseiten in einer Datei. Drucken Sie auf A4 in Originalgröße (100 Prozent), beidseitig, über die lange Kante gespiegelt.</p>
+        <div class="dl-grid dl-zwei">
+          <div class="dl-item">
+            <h3>Rückseiten Vollfarbe</h3>
+            <img src="../pics/karten-beidseitig.png" alt="Bogen mit neun Karten, daneben seine farbigen Rückseiten" width="1452" height="1000" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-beidseitig.pdf" class="btn" download aria-label="Karten für beidseitigen Druck mit farbigen Rückseiten als PDF herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h3>Rückseiten farbschonend</h3>
+            <img src="../pics/karten-beidseitig_farbschonend.png" alt="Bogen mit neun Karten, daneben seine Rückseiten mit weißem Grund" width="1452" height="1000" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf" class="btn" download aria-label="Karten für beidseitigen Druck mit farbschonenden Rückseiten als PDF herunterladen">Download</a>
           </div>
         </div>
       </div>
