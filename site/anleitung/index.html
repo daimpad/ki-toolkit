@@ -2,12 +2,331 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Weiterleitung – KI-Toolkit</title>
-  <!-- Adresse der früheren WordPress-Seite. Leitet auf die heutige Seite weiter. -->
-  <link rel="canonical" href="https://ki-toolkit.de/anleitung.html">
-  <meta http-equiv="refresh" content="0; url=../anleitung.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anleitung – KI-Toolkit</title>
+  <meta name="description" content="Schritt-für-Schritt-Anleitung für den KI-Toolkit-Workshop: In 7 Phasen von der Problemdefinition zur fertigen KI-Idee.">
+  <meta property="og:title" content="Anleitung – KI-Toolkit">
+  <meta property="og:description" content="Schritt-für-Schritt-Anleitung für den KI-Toolkit-Workshop: In 7 Phasen von der Problemdefinition zur fertigen KI-Idee.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/anleitung/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/anleitung/">
+  <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { background: var(--white); }
+    .page-title { font-size: 48px; text-align: center; }
+
+    main > section.prep { padding: 88px 0 90px; background: var(--white) url('../pics/KI-Toolkit-7.png') no-repeat right bottom / min(617px, calc(50vw - 420px)) auto; }
+    .prep-box { display: grid; grid-template-columns: 2fr 3fr; gap: 44px; background: var(--white); border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow); padding: 30px; margin-top: 24px; }
+    .prep-box h3 { font: inherit; font-weight: 700; margin-bottom: 1em; }
+    .prep-box h3 + ul { margin-top: -17px; }
+    .prep-box ul { padding-left: 1em; line-height: 1.7; }
+
+    main > section.steps { background: var(--gray); padding: 84px 0 80px; }
+    .step {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+      background: var(--white); border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow);
+      padding: 30px 30px 52px; margin-top: 40px;
+    }
+    .page-title + .step { margin-top: 24px; }
+    .step h3 { font-size: 32px; margin-bottom: 20px; }
+    .step h4 { font-size: 23px; margin-bottom: 10px; }
+    .step ol, .step ul { padding-left: 44px; line-height: 1.6; }
+    .step p + ol, .step p + ul { margin-top: -1em; }
+    .step code { padding: 1px 4px; background: #000; color: #fff; font-family: Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size: 14px; }
+    .step-side > img { display: block; margin: 0 auto 40px; }
+    .step-side .strip { height: 200px; width: auto; }
+    .step-side .playcard { width: 143px; }
+    .step-side .story { width: 200px; }
+    .pitch { border: 3px solid var(--black); border-radius: 3px; padding: 20px; }
+
+    .try { padding: 85px 0 106px; }
+
+    @media (max-width: 1250px) {
+      main > section.prep { background-image: none; }
+    }
+    @media (max-width: 980px) {
+      .step { gap: 32px; }
+      .step-side .strip { height: auto; }
+    }
+    @media (max-width: 767px) {
+      .page-title { font-size: 24px; }
+      main > section.prep, .try, main > section.steps { padding: 56px 0; }
+      .prep-box, .step { grid-template-columns: 1fr; padding: 20px; gap: 24px; margin-right: 10px; }
+      .step { margin-top: 28px; }
+      .step h3 { font-size: 24px; margin-bottom: 12px; }
+      .step h4 { font-size: 18px; }
+      .step ol, .step ul { padding-left: 24px; }
+      .step-side > img { margin-bottom: 24px; }
+    }
+
+    @media print {
+      .site-header, .site-footer, .try { display: none; }
+      body, main > section, main > section.steps, .page-hero { background: none; padding: 0; }
+      main > section.prep { background: none; }
+      .step, .prep-box { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-  <p>Diese Seite ist umgezogen: <a href="../anleitung.html">https://ki-toolkit.de/anleitung.html</a></p>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Hauptnavigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit Startseite">
+          <img src="../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../methode/">Methode</a></li>
+          <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../ueber/">Über</a></li>
+          <li><a href="../download/">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container-wide"><h1>Anleitung</h1></div>
+    </section>
+
+    <section class="prep">
+      <div class="container">
+        <h2 class="page-title">Vorbereitung</h2>
+        <div class="prep-box">
+          <div>
+            <h3>Ziel</h3>
+            <p>In 90 Minuten eine konkrete, menschenzentrierte und ethisch reflektierte KI-Idee entwickeln, vom Problem bis zum Pitch.</p>
+          </div>
+          <div>
+            <h3>Setup</h3>
+            <ul>
+              <li>3–5 Personen pro Team</li>
+              <li>1 Kartendeck (A1-Poster) als Arbeitsfläche</li>
+              <li>8 Karten-Sets, sortiert</li>
+              <li>Stifte und Post-its</li>
+              <li>Timer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="container-wide">
+        <h2 class="page-title">Ablauf</h2>
+
+        <article class="step" id="phase-1">
+          <div>
+            <h3>1. Schritt</h3>
+            <h4>Den Kontext definieren</h4>
+            <p><strong>Ziel:</strong> Ein gemeinsames Verständnis für das Problem und den Menschen schaffen.<br><strong>Dauer:</strong> 15 Min.</p>
+            <p>Legt die folgenden Karten in die „Kontext“-Zone eures Spielbretts:</p>
+            <ol>
+              <li><code style="color:#b9a4ff">Szenario-Karte</code> <strong>(1x):</strong> Wählt ein Szenario aus. Wo spielt eure Idee? <em>(z.&nbsp;B. Gesundheit &amp; Pflege)</em></li>
+              <li><code style="color:#ffcc00">Persona-Karte</code> <strong>(1-2x):</strong> Wählt die wichtigste(n) Persona(s) aus. Für wen gestaltet ihr? <em>(z.&nbsp;B. „Alleinlebende Seniorin“, „Pflegekraft“)</em></li>
+              <li><code style="color:#ff5c5c">Missions-Karte</code> <strong>(1x):</strong> Wählt die übergeordnete Mission. Was ist das Hauptziel? <em>(z.&nbsp;B. „Autonomie steigern“)</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../pics/Kontextkarten.png" alt="Karten Persona, Szenario und Mission" width="1555" height="631">
+            <p><strong>Diskutiert im Team:</strong> <em>Was sind die größten Herausforderungen für diese Persona in diesem Szenario, um diese Mission zu erfüllen? Schreibt 1-2 Kernprobleme auf Post-its.</em></p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-2">
+          <div>
+            <h3>2. Schritt</h3>
+            <h4>Den Input wählen</h4>
+            <p><strong>Ziel:</strong> Festlegen, welche Informationen die KI „sehen“ und „hören“ darf.<br><strong>Dauer:</strong> 10 Min.</p>
+            <p>Legt die folgenden Karten in die „Input“-Zone:</p>
+            <ol>
+              <li><code style="color:#4fc58b">Datenquellen-Karte</code> <strong>(1-2x):</strong> Was ist der digitale Rohstoff, mit dem die KI „denkt“? <em>(z.&nbsp;B. Sprache &amp; Audio)</em></li>
+              <li><code style="color:#ccffff">Interaktions-Karte (Physisch - Input)</code> <strong>(1x):</strong> Wie wird dieser Rohstoff in der echten Welt erfasst? <em>(z.&nbsp;B. Mikrofon)</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../pics/karten_2.png" alt="Karten Datenquellen und Interaktion" width="1012" height="612" loading="lazy">
+            <p><strong>Diskutiert im Team:</strong> <em>Welche Daten fallen hier an? Ist das für die Persona einfach zu bedienen? (z.&nbsp;B. „Die KI hört einfach zu“ vs. „Man muss einen Knopf drücken“).</em></p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-3">
+          <div>
+            <h3>3. Schritt</h3>
+            <h4>Die KI-Fähigkeit bestimmen</h4>
+            <p><strong>Ziel:</strong> Die „Blackbox“ KI entmystifizieren und eine Kernfähigkeit auswählen.<br><strong>Dauer:</strong> 10 Min.</p>
+            <p>Wählt <strong>eine</strong> <code>KI-Lernziel-Karte</code> aus und legt sie in die „Motor“-Zone. Das ist, was die KI <em>tut</em>.</p>
+            <ul>
+              <li><em>(z.&nbsp;B. <code>Klassifikation</code> → „Die KI erkennt, ob die Stimme traurig, panisch oder normal klingt“).</em></li>
+              <li><em>(z.&nbsp;B. <code>Generierung</code> → „Die KI erstellt eine Zusammenfassung des Gesprochenen“).</em></li>
+              <li><em>(z.&nbsp;B. <code>Prognose</code> → „Die KI sagt voraus, wann die Person Hilfe brauchen könnte“).</em></li>
+            </ul>
+          </div>
+          <div class="step-side">
+            <img class="playcard" src="../svg/Zeichenflaeche-17.svg" alt="Karte KI-Lernziel" loading="lazy">
+            <p><strong>Diskutiert im Team:</strong> Passt diese KI-Fähigkeit (z.&nbsp;B. „Prognose“) zum Problem? Was bedeutet diese Wahl für die Persona? (z.&nbsp;B. „Eine Prognose könnte falsch sein, wie gehen wir damit um?“).</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-4">
+          <div>
+            <h3>4. Schritt</h3>
+            <h4>Die Interaktion gestalten</h4>
+            <p><strong>Ziel:</strong> Definieren, wie die KI-Lösung mit dem Menschen kommuniziert.<br><strong>Dauer:</strong> 10 Min.</p>
+            <p>Wählt die passenden Karten aus und legt sie in die „Output“-Zone:</p>
+            <ol>
+              <li><code style="color:#ff99cc">Interaktions-Karte (Digital)</code> <strong>(1-2x):</strong> Wie sieht das digitale Ergebnis aus? <em>(z.&nbsp;B. App-Benachrichtigung an Angehörige)</em></li>
+              <li><code style="color:#ccffff">Interaktions-Karte (Physisch - Output)</code> <strong>(1-2x):</strong> Wie reagiert die KI in der echten Welt? <em>(z.&nbsp;B. Lautsprecher – „Die KI stellt eine beruhigende Rückfrage“).</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../pics/karten_3.png" alt="Karten Interaktion und Interaktion II" width="1048" height="637" loading="lazy">
+            <p><strong>Diskutiert im Team:</strong> Ist diese Art von Output (z.&nbsp;B. „App-Benachrichtigung“) für die Persona in dieser Situation hilfreich? Versteht die Persona, was sie tun soll oder was passiert?</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-5">
+          <div>
+            <h3>5. Schritt</h3>
+            <h4>Die Idee skizzieren</h4>
+            <p><strong>Ziel:</strong> Die ausgewählten Karten zu einer verständlichen Geschichte verbinden.<br><strong>Dauer:</strong> 15 Min.</p>
+            <p>Nutzt den „Drehbuch“-Bereich auf dem Spielbrett.</p>
+            <p>Zeichnet in die Kästchen den Ablauf (wie bei einem Drehbuch):</p>
+            <ol>
+              <li><strong>Situation:</strong> Persona hat ein Problem (aus Schritt 1).</li>
+              <li><strong>Input:</strong> Persona interagiert / liefert Daten (aus Schritt 2).</li>
+              <li><strong>Blackbox:</strong> Die KI verarbeitet die Daten (aus Schritt 3).</li>
+              <li><strong>Output:</strong> Die KI liefert das Ergebnis (aus Schritt 4).</li>
+              <li><strong>Reaktion:</strong> Die Persona (oder eine andere) reagiert auf den Output.</li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="story" src="../pics/storyboard.png" alt="Storyboard mit neun leeren Feldern" width="993" height="1522" loading="lazy">
+            <p><strong>Diskutiert im Team:</strong> Ist unsere gezeichnete Geschichte (das Drehbuch) logisch und verständlich? Erzählt sie eine komplette Interaktion vom Problem bis zur Lösung?</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-6">
+          <div>
+            <h3>6. Schritt</h3>
+            <h4>Die Idee reflektieren</h4>
+            <p><strong>Ziel:</strong> Die entwickelte Idee kritisch auf Risiken und Akzeptanz prüfen.<br><strong>Dauer:</strong> 20 Min.</p>
+            <p>Nehmt euch nacheinander die <code style="color:#b5b5b5">Reflexions-Karten</code> vor. Diskutiert jede Karte und macht Notizen:</p>
+            <ul>
+              <li><code style="color:#b5b5b5">Bias &amp; Fairness</code>: Könnte die KI jemanden benachteiligen? (z.&nbsp;B. „Versteht sie Dialekte oder leise Stimmen schlechter?“)</li>
+              <li><code style="color:#b5b5b5">Nachvollziehbarkeit</code>: Versteht die Persona, <em>warum</em> die KI etwas tut? (z.&nbsp;B. „Warum schlägt sie jetzt Alarm? Ist das bevormundend?“)</li>
+              <li><code style="color:#b5b5b5">Datenschutz</code>: Fühlt sich die Persona überwacht? Wer hat Zugriff auf die (Sprach-)Daten?</li>
+            </ul>
+          </div>
+          <div class="step-side">
+            <img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="Karte Reflexion" loading="lazy">
+            <p><strong>Diskutiert im Team:</strong> Passt eure Idee basierend auf dieser Diskussion an! (z.&nbsp;B. „Okay, die Daten werden nur lokal verarbeitet und nicht gespeichert.“ oder „Die KI fragt immer nach, bevor sie Angehörige informiert.“)</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-7">
+          <div>
+            <h3>7. Schritt</h3>
+            <h4>Die Präsentation der Idee</h4>
+            <p><strong>Ziel:</strong> Die verbesserte Idee klar und verständlich zusammenfassen.<br><strong>Dauer:</strong> 10 Min. (5 Min. Vorbereitung + 5 Min. Pitch)</p>
+            <p>Füllt das „Elevator Pitch“-Feld auf eurem Spielbrett aus. Nutzt die Vorlage. Stellt eure Idee dem Rest der Gruppe vor!</p>
+          </div>
+          <div class="pitch">
+            <p><strong>Vorlage</strong></p>
+            <p>Für <em>[Persona]</em> im Szenario <em>[Szenario]</em>, die <em>[Problem]</em> hat, schafft unsere Idee <em>[Mission]</em>, indem sie <em>[Datenquelle]</em> über ein <em>[Physischer Input]</em> aufnimmt.</p>
+            <p>Die KI kann <em>[KI-Lernziel]</em> und gibt das Ergebnis als <em>[Digital/Physischer Output]</em> aus. Unser größtes ethisches Bedenken <em>[Reflexion]</em> lösen wir, indem wir <em>[Lösung]</em>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="container-wide">
+        <h2>KI-Toolkit ausprobieren</h2>
+        <div class="try-grid">
+          <img class="frame" src="../svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
+          <div class="try-text">
+            <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
+            <p>Sie können das Toolkit als Online-Version direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+            <div class="btn-row">
+              <a href="../download/" class="btn btn-black">herunterladen</a>
+              <a href="../ki-toolkit-online/" class="btn">online testen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>Ein Produkt von</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation 1">
+          <a href="../kontakt/">Kontakt</a>
+          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../kartengenerator/">Kartengenerator</a>
+          <a href="../praxisbeispiele/">Praxisbeispiele</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer Navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
 </body>
 </html>

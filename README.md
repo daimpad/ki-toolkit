@@ -85,7 +85,7 @@ Alle Materialien sind kostenlos und stehen unter der **Creative Commons BY 4.0 L
 | [Karten-Rückseiten (Vollfarbe)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite.pdf) | Farbenfrohe Rückseiten für lebendige Workshops |
 | [Karten-Rückseiten (farbschonend)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf) | Druckerfreundliche Version mit reduzierten Farben |
 
-Weitere Informationen und alle Downloads: **[ki-toolkit.de/download.html](https://ki-toolkit.de/download.html)**
+Weitere Informationen und alle Downloads: **[ki-toolkit.de/download/](https://ki-toolkit.de/download/)**
 
 ---
 
@@ -93,7 +93,7 @@ Weitere Informationen und alle Downloads: **[ki-toolkit.de/download.html](https:
 
 Interesse an einem moderierten Workshop mit dem KI-Toolkit? Wir bieten Workshops für Gruppen ab 8 Personen an – in Präsenz oder remote.
 
-Mehr Informationen: [ki-toolkit.de/workshop.html](https://ki-toolkit.de/workshop.html)
+Mehr Informationen: [ki-toolkit.de/workshop/](https://ki-toolkit.de/workshop/)
 
 ---
 

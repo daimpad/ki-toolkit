@@ -2,12 +2,256 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Weiterleitung – KI-Toolkit</title>
-  <!-- Adresse der früheren WordPress-Seite. Leitet auf die heutige Seite weiter. -->
-  <link rel="canonical" href="https://ki-toolkit.de/download.html">
-  <meta http-equiv="refresh" content="0; url=../download.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download – KI-Toolkit</title>
+  <meta name="description" content="Alle Materialien des KI-Toolkits kostenlos herunterladen. Das KI-Toolkit steht unter der Creative Commons BY 4.0 Lizenz.">
+  <meta property="og:title" content="Download – KI-Toolkit">
+  <meta property="og:description" content="Alle Materialien des KI-Toolkits kostenlos herunterladen. Das KI-Toolkit steht unter der Creative Commons BY 4.0 Lizenz.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/download/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/download/">
+  <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { background: var(--white); padding: 88px 0 48px; }
+    .dl h2 { font-size: 36px; text-align: center; }
+    .dl h3 { font-size: 20px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 59px; text-align: center; }
+    .dl h2 + .dl-grid { margin-top: 32px; }
+    .dl-item { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .dl-item img { width: 100%; }
+    .dl-item .btn { margin-top: auto; }
+    .dl-item .sheet { width: 150px; border: 2px solid var(--dark); border-radius: 6px; box-shadow: var(--shadow-sm); }
+    .dl-note { text-align: center; font-weight: 500; margin: 6px 0 40px; }
+    .dl-soon img { filter: grayscale(1); opacity: .3; }
+    .dl-soon .btn { opacity: .35; cursor: default; pointer-events: none; }
+
+    .rights { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; margin-top: 32px; }
+    .rights img { width: 120px; margin: 0 auto; }
+    .rights h3 { font-size: 20px; margin-bottom: 6px; }
+    .rights a { font-weight: 500; text-decoration: underline; }
+    main > section.dl-last { padding-bottom: 88px; }
+    main > section.more { padding: 94px 0 84px; }
+    main > section.gray { background: var(--gray); }
+    .more h2 { margin-bottom: 20px; }
+    .more .lead { margin-bottom: 26px; }
+
+    @media (max-width: 980px) {
+      .dl-grid { grid-template-columns: 1fr; gap: 56px; }
+      .dl-item img { max-width: 320px; }
+      .dl-item .sheet { max-width: 150px; }
+      .rights { grid-template-columns: 1fr; max-width: 600px; margin: 32px auto 0; }
+    }
+    @media (max-width: 767px) {
+      main > section, main > section.more { padding: 56px 0; }
+      .dl h2 { font-size: 26px; }
+    }
+  </style>
 </head>
 <body>
-  <p>Diese Seite ist umgezogen: <a href="../download.html">https://ki-toolkit.de/download.html</a></p>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Hauptnavigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit Startseite">
+          <img src="../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../methode/">Methode</a></li>
+          <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../ueber/">Über</a></li>
+          <li><a href="../download/">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container-wide"><h1>Download</h1></div>
+    </section>
+
+    <section class="dl">
+      <div class="container-wide">
+        <div class="dl-grid">
+          <div class="dl-item">
+            <h2>KI-Toolkit</h2>
+            <img class="sheet" src="../pics/Ale_INhalte.png" alt="Alle Materialien: Anleitung, Karten und Karten-Board" width="1200" height="1695">
+            <a href="../wp-content/uploads/KI-Toolkit.de_.zip" class="btn" download aria-label="Gesamtes KI-Toolkit als ZIP herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h2>Karten-Board</h2>
+            <img class="sheet" src="../pics/karten-board.png" alt="Karten-Board mit sieben Feldern" width="910" height="1287">
+            <a href="../pdf/KI-Toolkit.de_Karten-Board.pdf" class="btn" download aria-label="Karten-Board als PDF herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h2>Anleitung</h2>
+            <img class="sheet" src="../pics/Anleitung-KI-Toolkit_1.jpg" alt="Erste Seite der Anleitung" width="1754" height="2305">
+            <a href="../pdf/KI-Toolkit.de_Anleitung.pdf" class="btn" download aria-label="Anleitung als PDF herunterladen">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl">
+      <div class="container-wide">
+        <h2>Karten</h2>
+        <div class="dl-grid">
+          <div class="dl-item">
+            <h3>Hintergründe Vollfarbe</h3>
+            <img src="../pics/karten.png" alt="Acht Kartenrückseiten in Vollfarbe" width="1237" height="757" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite.pdf" class="btn" download aria-label="Kartenhintergründe in Vollfarbe als PDF herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h3>Hintergründe farbschonend</h3>
+            <img src="../pics/Karten-hinten_farbschonend-scaled.png" alt="Acht Kartenrückseiten mit weißem Grund" width="2560" height="1554" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf" class="btn" download aria-label="Farbschonende Kartenhintergründe als PDF herunterladen">Download</a>
+          </div>
+          <div class="dl-item">
+            <h3>Inhalte</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="Bogen mit Karteninhalten" width="1174" height="1579" loading="lazy">
+            <a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" class="btn" download aria-label="Karteninhalte als PDF herunterladen">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl">
+      <div class="container-wide">
+        <h2>spezifische Kartensets</h2>
+        <p class="dl-note">(in Arbeit)</p>
+        <div class="dl-grid dl-soon">
+          <div class="dl-item">
+            <h3>Öffentliche Verwaltung</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Zivilgesellschaft</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Unternehmen</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Ältere Menschen</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Schule</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+          <div class="dl-item">
+            <h3>Erwachsenenbildung</h3>
+            <img class="sheet" src="../pics/karten-vorne.png" alt="" width="1174" height="1579" loading="lazy">
+            <span class="btn" aria-hidden="true">Download</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl dl-last">
+      <div class="container">
+        <h2>Nutzungsrechte</h2>
+        <div class="rights">
+          <img src="../pics/cc-by.png" alt="Creative Commons, Namensnennung" width="300" height="152" loading="lazy">
+          <div>
+            <h3>Creative Commons Lizenz Namensnennung (CC BY 4.0)</h3>
+            <p>Alle Materialien sind unter der <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Creative Commons BY 4.0 Lizenz</a> lizenziert. Sie dürfen sie frei nutzen, anpassen und weitergeben, solange Sie uns als Urheber nennen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="more gray">
+      <div class="container">
+        <h2>Kartengenerator</h2>
+        <p class="lead">Mit dem Karten-Generator können ganz einfach die eigenen, individuellen Karten erstellt, gestaltet und als PDF heruntergeladen werden.</p>
+        <a href="../kartengenerator/" class="btn">zum Kartengenerator</a>
+      </div>
+    </section>
+
+    <section class="more">
+      <div class="container">
+        <h2>KI-Toolkit online</h2>
+        <p class="lead">Die Methode ist neben dem physischen Kartenset auch als interaktive Online-Version verfügbar.</p>
+        <a href="../ki-toolkit-online/" class="btn">zum Onlinetool</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>Ein Produkt von</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation 1">
+          <a href="../kontakt/">Kontakt</a>
+          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../kartengenerator/">Kartengenerator</a>
+          <a href="../praxisbeispiele/">Praxisbeispiele</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer Navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Digitales Spielbrett (ki-toolkit-online.html)
+// Digitales Spielbrett (ki-toolkit-online/index.html)
 //
 // Karten erzeugen, frei auf dem Brett verschieben und das Brett als PDF
 // ausgeben. Es wird nichts gespeichert und nichts übertragen.

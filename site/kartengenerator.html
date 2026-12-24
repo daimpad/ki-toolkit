@@ -22,18 +22,18 @@
 <header class="site-header">
   <div class="container">
     <nav class="nav-wrap" aria-label="Hauptnavigation">
-      <a href="index.html" class="nav-logo" aria-label="KI-Toolkit Startseite">
+      <a href="./" class="nav-logo" aria-label="KI-Toolkit Startseite">
         <img src="pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks" role="list">
-        <li><a href="methode.html">Methode</a></li>
-        <li><a href="anleitung.html">Anleitung</a></li>
-        <li><a href="workshop.html">Workshop</a></li>
-        <li><a href="ueber.html">Über</a></li>
-        <li><a href="download.html">Download</a></li>
+        <li><a href="methode/">Methode</a></li>
+        <li><a href="anleitung/">Anleitung</a></li>
+        <li><a href="workshop/">Workshop</a></li>
+        <li><a href="ueber/">Über</a></li>
+        <li><a href="download/">Download</a></li>
       </ul>
     </nav>
   </div>
@@ -59,7 +59,7 @@
         <p>Erstellen Sie neue Personas, definieren Sie spezifische Szenarien, ergänzen Sie branchenspezifische Datensätze oder formulieren Sie eigene Reflexionsfragen. Die selbst erstellten Karten fügen sich nahtlos in das bekannte Design des KI-Toolkits ein.</p>
         <div class="btn-row mt-32">
           <a href="kartengenerator/" class="btn">Kartengenerator öffnen</a>
-          <a href="download.html" class="btn btn-outline">Basisset herunterladen</a>
+          <a href="download/" class="btn btn-outline">Basisset herunterladen</a>
         </div>
       </div>
     </div>
@@ -94,7 +94,7 @@
         <p style="max-width:560px; margin: 0 auto 32px;">Starten Sie direkt mit dem Kartengenerator oder laden Sie zunächst das kostenlose Basisset herunter, um das KI-Toolkit kennenzulernen.</p>
         <div class="btn-row" style="justify-content:center;">
           <a href="kartengenerator/" class="btn">Kartengenerator öffnen</a>
-          <a href="download.html" class="btn btn-outline">Basisset herunterladen</a>
+          <a href="download/" class="btn btn-outline">Basisset herunterladen</a>
         </div>
       </div>
     </div>
@@ -112,30 +112,28 @@
         </a>
       </div>
       <nav class="footer-nav" aria-label="Footer Navigation 1">
-        <a href="kontakt.html">Kontakt</a>
-        <a href="ki-toolkit-online.html">Online-Tool</a>
+        <a href="kontakt/">Kontakt</a>
+        <a href="ki-toolkit-online/">Online-Tool</a>
         <a href="kartengenerator/">Kartengenerator</a>
-          <a href="praxisbeispiele.html">Praxisbeispiele</a>
+          <a href="praxisbeispiele/">Praxisbeispiele</a>
       </nav>
       <nav class="footer-nav" aria-label="Footer Navigation 2">
-        <a href="faq.html">FAQ</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
+        <a href="faq/">FAQ</a>
+        <a href="impressum/">Impressum</a>
+        <a href="datenschutz/">Datenschutz</a>
       </nav>
       <div class="footer-badge">
-        <a href="https://nozilla.de/ueber/arbeitsweise/manifest-ethischen-designs/" target="_blank" rel="noopener"><img src="svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
-        <a href="https://nozilla.de/ueber/arbeitsweise/manifest-ethischen-designs/" target="_blank" rel="noopener">We practice Ethical Design.</a>
+        <a href="ethical-design/"><img src="svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
+        <a href="ethical-design/">We practice Ethical Design.</a>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div class="container">
+  <div class="container">
       <div class="footer-cc">
         <img src="pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
         <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
       </div>
     </div>
-  </div>
 </footer>
 
 <script>
@@ -151,9 +149,9 @@
 
     // --- Auto-active nav ---
     (function () {
-      var page = window.location.pathname.split('/').pop() || 'index.html';
+      var page = window.location.pathname.replace(/index\.html$/, '');
       document.querySelectorAll('.nav-links a').forEach(function (a) {
-        if (a.getAttribute('href') === page) a.classList.add('active');
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
       });
     })();
   </script>
