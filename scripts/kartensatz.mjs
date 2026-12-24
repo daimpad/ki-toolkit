@@ -27,29 +27,22 @@ if (!ausgabe) {
   process.exit(1);
 }
 
-// Zeichnungen der Rückseiten in svg/Zeichenflaeche-<Nummer>.svg
-const RUECKSEITEN = {
-  vollfarbe: {
-    Szenario: 11, Persona: 10, Mission: 12, Datenquelle: 13, 'KI-Lernziel': 17,
-    'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, Reflexion: 15,
-  },
-  farbschonend: {
-    Szenario: 5, Persona: 2, Mission: 4, Datenquelle: 3, 'KI-Lernziel': 9,
-    'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, Reflexion: 8,
-  },
-};
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), 'utf8');
+
+// Farben und Rückseiten stehen im Kartengenerator, damit es sie nur einmal gibt.
+const generator = lies('kartengenerator/index.html');
+const ausGenerator = (name) =>
+  vm.runInNewContext(`(${generator.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\});`))[1]})`);
+const farben = ausGenerator('SET_COLORS');
+const RUECKSEITEN = ausGenerator('RUECKSEITEN');
+
 const art = process.argv[3];
 if (art && !RUECKSEITEN[art]) {
   console.error(`Unbekannte Rückseite: ${art}`);
   process.exit(1);
 }
-const lies = (p) => fs.readFileSync(path.join(WURZEL, p), 'utf8');
 
 const karten = vm.runInNewContext(`${lies('kartengenerator/karten-data.js')}\n;kartenData`);
-const farben = vm.runInNewContext(
-  `(${lies('kartengenerator/index.html').match(/const SET_COLORS = (\{[\s\S]*?\});/)[1]})`,
-);
-
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const kontrast = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -77,7 +70,7 @@ const rueckseite = (set, i) => {
   const x = 4.8 + (2 - (i % 3)) * 68.6;
   const y = 4.2 + Math.floor(i / 3) * 92.3;
   const farbe = art === 'vollfarbe' ? farben[set] : '#fff';
-  return `<div class="rueck" style="left:${x - 1.5}mm;top:${y - 1.5}mm;background:${farbe}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
+  return `<div class="rueck" style="left:${x - 1.5}mm;top:${y - 1.5}mm;--r:${farbe}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
 };
 
 const zahlen = [];
@@ -122,10 +115,11 @@ const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>
   header { height: 36mm; padding: 6mm 5mm 0; font: 700 14pt/1.2 'Aleo'; hyphens: manual; }
   h2 { margin: 7mm 5mm 0; font-size: 7.5pt; line-height: 1; font-weight: 700; text-transform: uppercase; }
   article p { margin: 2.8mm 5mm 0; font-size: 10pt; line-height: 4.6mm; }
-  .rueck { position: absolute; width: 66.2mm; height: 91.2mm; }
-  /* Die Zeichnungen haben teils einen Rahmen, teils farbige Ecken. Beides
-     schneidet clip-path ab, die Fläche darunter trägt die Farbe. */
-  .rueck img { position: absolute; left: 50%; top: 50%; height: 88.2mm; transform: translate(-50%, -50%); clip-path: inset(6%); }
+  .rueck { position: absolute; width: 66.2mm; height: 91.2mm; overflow: hidden; background: var(--r); }
+  /* Die Zeichnungen haben teils einen Rahmen, teils farbige Ecken. ::after
+     deckt beides ab. clip-path allein ließe an der Kante feine Linien stehen. */
+  .rueck img { position: absolute; left: 50%; top: 50%; height: 88.2mm; transform: translate(-50%, -50%); clip-path: inset(3%); }
+  .rueck::after { content: ''; position: absolute; inset: 0; border: solid var(--r); border-width: 6.8mm 4.2mm; }
   .fest { white-space: nowrap; }
   footer { position: absolute; left: 4.8mm; bottom: 9mm; font-size: 7pt; color: #767676; }
   .impressum { padding: 20mm; font-size: 10.5pt; line-height: 1.5; }
