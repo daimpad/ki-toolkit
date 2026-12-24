@@ -95,6 +95,12 @@ Mehr Informationen: [ki-toolkit.de/workshop.html](https://ki-toolkit.de/workshop
 
 ---
 
+## Herkunft
+
+Das KI-Toolkit baut auf den [Tiles-Karten](https://www.tilestoolkit.io/) auf, einem Kartenset für das Internet der Dinge, das an der NTNU in Trondheim entstand. Beschrieben ist es in: Mora, Gianni und Divitini, [Tiles: A Card-based Ideation Toolkit for the Internet of Things](https://doi.org/10.1145/3064663.3064699), DIS 2017. Tiles steht unter der [MIT-Lizenz](site/lizenz-tiles.txt), Copyright (c) 2019 Tiles Technologies AS.
+
+---
+
 ## Lizenz
 
 Alle Inhalte des KI-Toolkits stehen unter der [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de).
