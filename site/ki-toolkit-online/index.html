@@ -18,54 +18,20 @@
   <link rel="stylesheet" href="../spielbrett.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* PAGE-SPECIFIC */
-    section { padding: 80px 0; }
+    main > section { background: var(--white); }
+    .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    body { background: var(--white); }
-
-    /* HERO */
-    .section-hero {
-      text-align: center;
-      padding: 64px 0 56px;
-    }
-    .section-hero h1 { font-size: 64px; font-weight: 700; margin-bottom: 16px; }
-    .section-hero h2 { font-size: 28px; font-weight: 600; margin-bottom: 16px; }
-    .section-hero h3 { font-size: 20px; font-weight: 400; color: var(--dark); max-width: 640px; margin: 0 auto 40px; }
-
-    /* HINWEIS */
-    .section-hinweis { background: var(--gray); padding: 40px 0; }
-    .hinweis-box {
-      border: 3px solid var(--black); border-radius: 14px; padding: 28px 36px;
-      box-shadow: var(--shadow); max-width: 720px; margin: 0 auto;
-    }
-    .hinweis-box p { font-size: 17px; line-height: 1.6; margin: 0; }
-
-    /* KURZANLEITUNG (dark section) */
-    /* So genau, weil shared.css jeden zweiten Abschnitt weiß färbt. */
-    main > section.section-kurzanleitung { background: var(--black); }
-    .section-kurzanleitung,
-    .section-kurzanleitung h1, .section-kurzanleitung h2, .section-kurzanleitung h3,
-    .section-kurzanleitung h4, .section-kurzanleitung h5,
-    .section-kurzanleitung p, .section-kurzanleitung li { color: var(--white); }
-
-    .phase-row {
-      display: grid; grid-template-columns: 160px 1fr;
-      gap: 24px; align-items: start; margin-bottom: 20px; padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-    }
-    .phase-row:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .phase-left { display: flex; flex-direction: column; gap: 4px; }
-    .phase-number { font-family: 'Aleo', serif; font-size: 13px; font-weight: 700; letter-spacing: .5px; color: var(--white); }
-    .phase-duration { font-family: 'Aleo', serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6); }
-    .phase-title { font-family: 'Aleo', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-top: 4px; }
-    .phase-content { padding-top: 2px; }
-    .phase-content p { line-height: 1.6; margin: 0; color: var(--white); }
-
-    /* DOWNLOAD SECTION */
-    .section-download { background: var(--white); text-align: center; }
-
-    /* BTN-LG */
-    .btn-lg { font-size: 20px; padding: 18px 44px; }
+    /* EINSTIEG UND KURZANLEITUNG */
+    main > section.einstieg { padding: 74px 0 53px; }
+    .einstieg .container { max-width: 648px; }
+    .einstieg .lead { margin-bottom: 10px; }
+    .kurz { border: 3px solid var(--black); margin-top: 37px; }
+    .kurz summary { align-items: center; padding: 16px 40px 16px 54px; }
+    .kurz summary h2 { flex: 1; font-size: 24px; font-weight: 600; line-height: 1.4; text-align: center; }
+    .kurz > :not(summary) { margin: 0 30px 20px; }
+    .kurz ol { padding-left: 1.4em; }
+    .kurz li + li { margin-top: 12px; }
+    .kurz p a { font-weight: 600; text-decoration: underline; }
 
     /* === WORKSHOP-PROTOKOLL === */
     .section-protokoll { background: var(--gray); }
@@ -97,7 +63,7 @@
       font-weight: 700;
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: #999;
+      color: #666;
       margin-bottom: 5px;
     }
 
@@ -166,7 +132,7 @@
     .proto-input::placeholder, .sb-input::placeholder { color: #bbb; }
 
     .proto-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .proto-print-hint { font-size: 13px; color: #888; margin-top: 10px; }
+    .proto-print-hint { font-size: 13px; color: #666; margin-top: 10px; }
 
     /* SAVE INDICATOR */
     .proto-saved {
@@ -182,23 +148,10 @@
     }
     .proto-saved.visible { opacity: 1; }
 
-    /* SCROLL CTA in hero */
-    .hero-scroll-link {
-      display: inline-block;
-      margin-top: 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--dark);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .hero-scroll-link:hover { color: var(--black); }
-
     /* Print */
     .proto-print-title { display: none; }
     @media print {
-      .site-header, .section-hero, .section-hinweis,
-      .section-kurzanleitung, .section-download, .site-footer,
+      .site-header, .page-hero, .einstieg, .site-footer,
       .proto-actions, .section-intro { display: none !important; }
       .section-protokoll { padding: 0 !important; background: white !important; }
       .section-protokoll h2 { display: none !important; }
@@ -216,16 +169,7 @@
       .sb-step, .proto-phase { break-inside: avoid; }
     }
 
-    /* === RESPONSIVE === */
-    @media (max-width: 980px) {
-      .section-hero h1 { font-size: 44px; }
-      .section-hero h2 { font-size: 22px; }
-      .phase-row { grid-template-columns: 120px 1fr; }
-    }
     @media (max-width: 640px) {
-      .section-hero h1 { font-size: 36px; }
-      .phase-row { grid-template-columns: 1fr; gap: 8px; }
-      .hinweis-box { padding: 20px 20px; }
       .proto-team { grid-template-columns: 1fr; }
       .proto-team-field { border-right: none; border-bottom: 2px solid rgba(2,0,0,.1); }
       .proto-team-field:last-child { border-bottom: none; }
@@ -261,34 +205,35 @@
 
   <main id="main-content">
 
-    <!-- SECTION 1: HERO -->
-    <section class="section-hero">
+    <section class="page-hero">
+      <div class="container-wide"><h1>KI-Toolkit online</h1></div>
+    </section>
+
+    <section class="einstieg">
       <div class="container">
-        <h1>KI-Toolkit Online</h1>
-        <h2>Das digitale Werkzeug für partizipative KI-Ideenfindung</h2>
-        <h3>Das KI-Toolkit kann hier direkt im Browser getestet werden – optimiert für größere Bildschirme (&gt;800px Breite).</h3>
-        <a href="#spielbrett" class="btn btn-lg btn-center">Zum Karten-Board</a>
-        <div style="margin-top:16px;">
-          <a href="#protokoll" class="hero-scroll-link">Direkt zum Workshop-Protokoll ↓</a>
-        </div>
+        <p class="lead">Das KI-Toolkit kann hier getestet werden.</p>
+        <p class="lead">Es ist grundsätzlich für die Zusammenarbeit vor Ort mit Printmaterialien ausgerichtet.</p>
+        <p class="lead">Das Tool ist zur Arbeit an größeren Bildschirmen (&gt;&nbsp;800&nbsp;px Breite) optimiert.</p>
+
+        <details class="klapp kurz">
+          <summary><h2>Kurzanleitung</h2> <svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1.5 12.5 7 18l5.5-5.5"/></svg></summary>
+          <h3>90-Minuten-Workshop</h3>
+          <ol>
+            <li><strong>Kontext (15 Min.)</strong><br>Szenario, Persona und Mission wählen. Das Team notiert ein bis zwei Kernprobleme der Persona.</li>
+            <li><strong>Input (10 Min.)</strong><br>Festlegen, welche Daten die KI nutzt und wie sie erfasst werden.</li>
+            <li><strong>KI-Fähigkeit (10 Min.)</strong><br>Ein KI-Lernziel wählen, etwa Klassifikation, Prognose oder Generierung. Passt es zum Problem?</li>
+            <li><strong>Interaktion (10 Min.)</strong><br>Bestimmen, wie das Ergebnis bei der Persona ankommt, digital oder physisch.</li>
+            <li><strong>Storyboard (15 Min.)</strong><br>Die Karten zu einer Geschichte verbinden: Situation, Input, Blackbox, Output, Reaktion.</li>
+            <li><strong>Reflexion (20 Min.)</strong><br>Die Idee mit den Reflexions-Karten prüfen und danach ändern. Wen könnte sie benachteiligen? Ist sie nachvollziehbar? Welche Daten braucht sie wirklich?</li>
+            <li><strong>Pitch (10 Min.)</strong><br>Die Idee mit der Vorlage zusammenfassen und der Gruppe vorstellen.</li>
+          </ol>
+          <p>Alle Schritte mit Karten und Leitfragen stehen in der <a href="../anleitung/">Anleitung</a>.</p>
+        </details>
       </div>
     </section>
 
-    <!-- SECTION 2: HINWEIS -->
-    <section class="section-hinweis">
-      <div class="container">
-        <div class="hinweis-box">
-          <p>Das KI-Toolkit ist grundsätzlich für die Zusammenarbeit vor Ort mit Printmaterialien ausgerichtet. Die Online-Version ermöglicht es, die Methode digital zu erkunden und remote in Teams einzusetzen.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: SPIELBRETT -->
     <section class="section-brett" id="spielbrett">
-      <div class="brett-kopf">
-        <h2 class="mb-16">Karten-Board</h2>
-        <p>Karten im Generator anlegen und auf das passende Feld ziehen. Mit der Tastatur geht es auch: Karte auswählen, mit den Pfeiltasten verschieben, mit Entf löschen.</p>
-      </div>
+      <h2 class="nur-vorlesen">Karten-Board</h2>
       <div class="brett-rahmen" tabindex="0" role="region" aria-label="Karten-Board, seitlich verschiebbar">
         <div class="brett" id="brett">
 
@@ -306,7 +251,7 @@
           <form class="brett-feld brett-generator" id="brett-form">
             <h3>Generator</h3>
             <p>Erstellen Sie neue Karten:</p>
-            <label for="brett-typ">Kartentyp</label>
+            <label for="brett-typ">Kartentyp:</label>
             <select id="brett-typ">
               <option value="k-szenario">Szenario</option>
               <option value="k-persona">Persona</option>
@@ -318,13 +263,13 @@
               <option value="k-reflexion">Reflexion</option>
               <option value="k-story">Storyboard</option>
             </select>
-            <label for="brett-titel">Titel</label>
+            <label for="brett-titel">Titel:</label>
             <input id="brett-titel" type="text" maxlength="50" autocomplete="off" placeholder="z. B. Selbstständig wohnen">
-            <label for="brett-text">Beschreibung</label>
+            <label for="brett-text">Beschreibung:</label>
             <textarea id="brett-text" maxlength="170" placeholder="Kurzbeschreibung der Karte …"></textarea>
             <div class="brett-knoepfe">
               <button type="submit" class="btn btn-black">Karte generieren</button>
-              <button type="button" class="btn" id="brett-pdf">Board als PDF</button>
+              <button type="button" class="btn" id="brett-pdf">Board herunterladen (PDF)</button>
             </div>
             <p class="brett-meldung" id="brett-meldung" role="status"></p>
           </form>
@@ -392,104 +337,19 @@
               <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über ein <strong>[Physischer Input]</strong> aufnimmt. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digital/Physischer Output]</strong> aus. Unser größtes ethisches Bedenken (<strong>[Ethik-Thema]</strong>) lösen wir, indem wir <strong>[Lösung]</strong>.“</div>
             </div>
             <div class="brett-feld">
-              <h3><label for="brett-pitchtext">Ausgefüllter Pitch</label></h3>
+              <h3><label for="brett-pitchtext">Ausgefüllter Pitch:</label></h3>
               <textarea id="brett-pitchtext" placeholder="Geben Sie hier Ihren ausgefüllten Pitch ein …"></textarea>
             </div>
           </div>
 
         </div>
       </div>
-      <p class="brett-hinweis">Das Board wird nicht gespeichert. Wer es behalten will, wählt „Board als PDF“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
-    </section>
-
-    <!-- SECTION 4: KURZANLEITUNG -->
-    <section class="section-kurzanleitung">
-      <div class="container">
-        <h2 class="mb-32">Kurzanleitung – 90-Minuten-Workshop</h2>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 1</span>
-            <span class="phase-duration">15 min</span>
-            <span class="phase-title">Kontext</span>
-          </div>
-          <div class="phase-content">
-            <p>Szenario, Persona und Mission wählen. Das Team notiert ein bis zwei Kernprobleme der Persona.</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 2</span>
-            <span class="phase-duration">10 min</span>
-            <span class="phase-title">Input</span>
-          </div>
-          <div class="phase-content">
-            <p>Festlegen, welche Daten die KI nutzt und wie sie erfasst werden.</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 3</span>
-            <span class="phase-duration">10 min</span>
-            <span class="phase-title">KI-Fähigkeit</span>
-          </div>
-          <div class="phase-content">
-            <p>Ein KI-Lernziel wählen, etwa Klassifikation, Prognose oder Generierung. Passt es zum Problem?</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 4</span>
-            <span class="phase-duration">10 min</span>
-            <span class="phase-title">Interaktion</span>
-          </div>
-          <div class="phase-content">
-            <p>Bestimmen, wie das Ergebnis bei der Persona ankommt, digital oder physisch.</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 5</span>
-            <span class="phase-duration">15 min</span>
-            <span class="phase-title">Storyboard</span>
-          </div>
-          <div class="phase-content">
-            <p>Die Karten zu einer Geschichte verbinden: Situation, Input, Blackbox, Output, Reaktion.</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 6</span>
-            <span class="phase-duration">20 min</span>
-            <span class="phase-title">Reflexion</span>
-          </div>
-          <div class="phase-content">
-            <p>Die Idee mit den Reflexions-Karten prüfen und danach ändern. Wen könnte sie benachteiligen? Ist sie nachvollziehbar? Welche Daten braucht sie wirklich?</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Schritt 7</span>
-            <span class="phase-duration">10 min</span>
-            <span class="phase-title">Pitch</span>
-          </div>
-          <div class="phase-content">
-            <p>Die Idee mit der Vorlage zusammenfassen und der Gruppe vorstellen.</p>
-          </div>
-        </div>
-
-        <p style="margin-top:24px;">Alle Schritte mit Karten und Leitfragen stehen in der <a href="../anleitung/" style="color:inherit;text-decoration:underline;">Anleitung</a>.</p>
-
+      <div class="brett-hinweis">
+        <p>Karten im Generator anlegen und auf das passende Feld ziehen. Mit der Tastatur geht es auch: Karte auswählen, mit den Pfeiltasten verschieben, mit Entf löschen.</p>
+        <p>Das Board wird nicht gespeichert. Wer es behalten will, wählt „Board herunterladen (PDF)“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
       </div>
     </section>
 
-    <!-- SECTION 5: WORKSHOP-PROTOKOLL -->
     <section class="section-protokoll" id="protokoll">
       <div class="container">
         <h2 class="mb-16">Workshop-Protokoll</h2>
@@ -608,15 +468,6 @@
           <span class="proto-saved" id="proto-saved" aria-live="polite">✓ Automatisch gespeichert</span>
         </div>
         <p class="proto-print-hint">Im Browser-Druckdialog „<strong>Als PDF speichern</strong>" (oder Drucker „PDF") auswählen, um eine PDF-Datei zu erzeugen.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 6: DOWNLOAD ALTERNATIVE -->
-    <section class="section-download">
-      <div class="container">
-        <h2 class="mb-16">Lieber offline arbeiten?</h2>
-        <h3 class="mb-32">Laden Sie alle Materialien herunter und führen Sie den Workshop mit physischen Karten durch.</h3>
-        <a href="../download/" class="btn btn-center">Materialien herunterladen</a>
       </div>
     </section>
 
