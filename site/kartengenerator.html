@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kartengenerator – KI-Toolkit</title>
-  <meta name="description" content="Mit dem Kartengenerator eigene KI-Toolkit-Karten erstellen, gestalten und als PDF herunterladen.">
-  <meta property="og:title" content="Kartengenerator – KI-Toolkit">
-  <meta property="og:description" content="Mit dem Kartengenerator eigene KI-Toolkit-Karten erstellen, gestalten und als PDF herunterladen.">
+  <title>So funktioniert der Kartengenerator – KI-Toolkit</title>
+  <meta name="description" content="Eigene KI-Toolkit-Karten in drei Schritten gestalten, drucken oder als PDF speichern. Sie passen zu den fertigen Karten.">
+  <meta property="og:title" content="So funktioniert der Kartengenerator – KI-Toolkit">
+  <meta property="og:description" content="Eigene KI-Toolkit-Karten in drei Schritten gestalten, drucken oder als PDF speichern. Sie passen zu den fertigen Karten.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/kartengenerator.html">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -16,6 +16,26 @@
   <link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="shared.css">
   <link rel="preload" href="fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    .page-hero p { text-wrap: balance; }
+    .own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: center; }
+    .own h2 { font-size: 36px; margin-bottom: 16px; }
+    .own .btn-row { margin-top: 28px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+    .steps-note { max-width: 720px; margin: 48px auto 0; font-size: 18px; text-align: center; }
+
+    @media (max-width: 980px) {
+      .own { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+      .own img { margin: 0 auto; }
+      .own h2 { font-size: 32px; }
+      .steps { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 767px) {
+      .own { gap: 36px; }
+      .own h2 { font-size: 28px; margin-bottom: 12px; }
+      .steps-note { margin-top: 36px; font-size: 17px; text-align: left; }
+    }
+  </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -41,60 +61,62 @@
 
 <main id="main-content">
 
-  <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
       <h1>Kartengenerator</h1>
-      <p>Individuelle Karten für Ihren Kontext gestalten und als PDF drucken</p>
+      <p>So gestalten Sie eigene Karten für Ihren Bereich</p>
     </div>
   </section>
 
-  <!-- WAS IST DER KARTENGENERATOR -->
   <section>
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-24">Eigene Karten erstellen</h2>
-        <p style="font-size:20px; font-weight:600; font-family:'Aleo',serif; margin-bottom:1.5em;">Mit dem Kartengenerator können Sie individuelle KI-Toolkit-Karten gestalten, anpassen und als druckfertiges PDF herunterladen.</p>
-        <p>Das KI-Toolkit lebt von seiner Flexibilität. Manchmal passen die Standardkarten nicht genau zu Ihrem Kontext – sei es eine spezifische Branche, eine bestimmte Zielgruppe oder ein besonderes Szenario. Der Kartengenerator gibt Ihnen die Werkzeuge, um das Toolkit genau auf Ihre Bedürfnisse zuzuschneiden.</p>
-        <p>Erstellen Sie neue Personas, definieren Sie spezifische Szenarien, ergänzen Sie branchenspezifische Datensätze oder formulieren Sie eigene Reflexionsfragen. Die selbst erstellten Karten fügen sich nahtlos in das bekannte Design des KI-Toolkits ein.</p>
-        <div class="btn-row mt-32">
-          <a href="kartengenerator/" class="btn">Kartengenerator öffnen</a>
-          <a href="download/" class="btn btn-outline">Basisset herunterladen</a>
+    <div class="container-wide own">
+      <div class="box">
+        <h2>Eigene Karten gestalten</h2>
+        <p class="lead">Manchmal passen die fertigen Karten nicht genau zu Ihrer Branche, Ihrer Zielgruppe oder Ihrem Thema. Dann ergänzen Sie, was fehlt.</p>
+        <p>Erstellen Sie neue Personas, beschreiben Sie eigene Szenarien, nehmen Sie Datenquellen aus Ihrem Bereich auf oder formulieren Sie eigene Reflexionsfragen.</p>
+        <p>Ihre Karten sehen aus wie die fertigen und sind genauso groß. Sie können also beide mischen.</p>
+        <div class="btn-row">
+          <a href="kartengenerator/" class="btn btn-black">Kartengenerator öffnen</a>
+          <a href="download/" class="btn">Fertige Karten herunterladen</a>
         </div>
       </div>
+      <img src="pics/kartengenerator-beispiel.png" alt="Beispiel für eine eigene Karte: vorn die Persona „Hebamme im Landkreis“, daneben die passende gelbe Rückseite" width="500" height="350">
     </div>
   </section>
 
-  <!-- WIE ES FUNKTIONIERT -->
   <section>
-    <div class="container">
-      <h2 class="mb-32 text-center">So funktioniert es</h2>
-      <div class="three-col">
-        <div class="card">
-          <h4>1. Kartentyp wählen</h4>
-          <p>Wählen Sie den Typ der Karte, die Sie erstellen möchten: Szenario, Persona, Mission, Datenquelle, KI-Lernziel, Interaktion oder Reflexion.</p>
+    <div class="container-wide">
+      <h2 class="page-title">So funktioniert es</h2>
+      <div class="box steps">
+        <div>
+          <h3>1. Kartentyp wählen</h3>
+          <p>Wählen Sie, was Sie gestalten möchten: Szenario, Persona, Mission, Datenquelle, KI-Lernziel, Interaktion oder Reflexion.</p>
         </div>
-        <div class="card">
-          <h4>2. Inhalt eingeben</h4>
-          <p>Geben Sie Titel und Beschreibung ein oder beginnen Sie mit einer fertigen Karte. Eine Vorschau zeigt sofort, wie Ihre Karte aussehen wird.</p>
+        <div>
+          <h3>2. Inhalt eingeben</h3>
+          <p>Geben Sie Titel und Beschreibung ein oder beginnen Sie mit einer fertigen Karte. Die Vorschau zeigt sofort, wie Ihre Karte aussieht.</p>
         </div>
-        <div class="card">
-          <h4>3. Als PDF exportieren</h4>
-          <p>Speichern Sie Ihre fertig gestalteten Karten als druckfertiges PDF, auf Wunsch mit Rückseiten. Das Format ist kompatibel mit den Standardkarten des KI-Toolkits.</p>
+        <div>
+          <h3>3. Drucken oder speichern</h3>
+          <p>Sammeln Sie Ihre Karten in der Druckliste und drucken Sie sie oder speichern Sie ein PDF. Neun Karten passen auf ein Blatt A4, auf Wunsch mit Rückseiten.</p>
         </div>
       </div>
+      <p class="steps-note"><strong>Gut zu wissen:</strong> Der Kartengenerator merkt sich Ihre Karten nicht. Drucken oder speichern Sie sie, bevor Sie die Seite schließen oder neu laden.</p>
     </div>
   </section>
 
-  <!-- AUSPROBIEREN -->
-  <section class="section-ausprobieren">
-    <div class="container">
-      <div class="section-box text-center">
-        <h2 class="mb-16">Jetzt ausprobieren</h2>
-        <p style="max-width:560px; margin: 0 auto 32px;">Starten Sie direkt mit dem Kartengenerator oder laden Sie zunächst das kostenlose Basisset herunter, um das KI-Toolkit kennenzulernen.</p>
-        <div class="btn-row" style="justify-content:center;">
-          <a href="kartengenerator/" class="btn">Kartengenerator öffnen</a>
-          <a href="download/" class="btn btn-outline">Basisset herunterladen</a>
+  <section class="try">
+    <div class="container-wide">
+      <h2>KI-Toolkit ausprobieren</h2>
+      <div class="try-grid">
+        <img class="frame" src="svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
+        <div class="try-text">
+          <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
+          <p>Sie können das Online-Tool direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+          <div class="btn-row">
+            <a href="download/" class="btn btn-black">Materialien herunterladen</a>
+            <a href="ki-toolkit-online/" class="btn">Online ausprobieren</a>
+          </div>
         </div>
       </div>
     </div>
