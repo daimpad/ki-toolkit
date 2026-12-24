@@ -267,7 +267,7 @@
         <h1>KI-Toolkit Online</h1>
         <h2>Das digitale Werkzeug für partizipative KI-Ideenfindung</h2>
         <h3>Das KI-Toolkit kann hier direkt im Browser getestet werden – optimiert für größere Bildschirme (&gt;800px Breite).</h3>
-        <a href="#spielbrett" class="btn btn-lg btn-center">Zum Spielbrett</a>
+        <a href="#spielbrett" class="btn btn-lg btn-center">Zum Karten-Board</a>
         <div style="margin-top:16px;">
           <a href="#protokoll" class="hero-scroll-link">Direkt zum Workshop-Protokoll ↓</a>
         </div>
@@ -286,10 +286,10 @@
     <!-- SECTION 3: SPIELBRETT -->
     <section class="section-brett" id="spielbrett">
       <div class="brett-kopf">
-        <h2 class="mb-16">Spielbrett</h2>
+        <h2 class="mb-16">Karten-Board</h2>
         <p>Karten im Generator anlegen und auf das passende Feld ziehen. Mit der Tastatur geht es auch: Karte auswählen, mit den Pfeiltasten verschieben, mit Entf löschen.</p>
       </div>
-      <div class="brett-rahmen" tabindex="0" role="region" aria-label="Spielbrett, seitlich verschiebbar">
+      <div class="brett-rahmen" tabindex="0" role="region" aria-label="Karten-Board, seitlich verschiebbar">
         <div class="brett" id="brett">
 
           <div class="brett-feld brett-kontext" data-ziel>
@@ -297,33 +297,34 @@
             <h3>Kontext</h3>
             <p>Verstehen Sie die Situation: Für wen? Wo? Was ist die zentrale Aufgabe?</p>
             <div class="brett-plaetze">
-              <div class="brett-platz k-szenario">Szenario</div>
-              <div class="brett-platz k-persona">Persona</div>
-              <div class="brett-platz k-mission">Mission</div>
+              <div class="brett-platz k-szenario">Szenario-Karten</div>
+              <div class="brett-platz k-persona">Persona-Karten</div>
+              <div class="brett-platz k-mission">Missions-Karten</div>
             </div>
           </div>
 
           <form class="brett-feld brett-generator" id="brett-form">
             <h3>Generator</h3>
+            <p>Erstellen Sie neue Karten:</p>
             <label for="brett-typ">Kartentyp</label>
             <select id="brett-typ">
               <option value="k-szenario">Szenario</option>
               <option value="k-persona">Persona</option>
               <option value="k-mission">Mission</option>
               <option value="k-daten">Datenquelle</option>
-              <option value="k-physisch">Interaktion (Physisch)</option>
+              <option value="k-physisch">Interaktion Physisch</option>
               <option value="k-lernziel">KI-Lernziel</option>
-              <option value="k-digital">Interaktion (Digital)</option>
+              <option value="k-digital">Interaktion Digital</option>
               <option value="k-reflexion">Reflexion</option>
               <option value="k-story">Storyboard</option>
             </select>
             <label for="brett-titel">Titel</label>
             <input id="brett-titel" type="text" maxlength="50" autocomplete="off" placeholder="z. B. Selbstständig wohnen">
             <label for="brett-text">Beschreibung</label>
-            <textarea id="brett-text" maxlength="170" placeholder="Kurzbeschreibung der Karte"></textarea>
+            <textarea id="brett-text" maxlength="170" placeholder="Kurzbeschreibung der Karte …"></textarea>
             <div class="brett-knoepfe">
-              <button type="submit" class="btn btn-black">Karte anlegen</button>
-              <button type="button" class="btn" id="brett-pdf">Brett als PDF</button>
+              <button type="submit" class="btn btn-black">Karte generieren</button>
+              <button type="button" class="btn" id="brett-pdf">Board als PDF</button>
             </div>
             <p class="brett-meldung" id="brett-meldung" role="status"></p>
           </form>
@@ -334,8 +335,8 @@
               <h3>Input</h3>
               <p>Welche Daten verarbeitet die KI?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-daten">Daten&shy;quelle</div>
-                <div class="brett-platz k-physisch">Interaktion (Physisch)</div>
+                <div class="brett-platz k-daten">Datenquellen</div>
+                <div class="brett-platz k-physisch">Interaktion Physisch</div>
               </div>
             </div>
             <div class="brett-feld" data-ziel>
@@ -351,8 +352,8 @@
               <h3>Output</h3>
               <p>Wie präsentiert sich das Ergebnis?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-digital">Interaktion (Digital)</div>
-                <div class="brett-platz k-physisch">Interaktion (Physisch)</div>
+                <div class="brett-platz k-digital">Interaktion Digital</div>
+                <div class="brett-platz k-physisch">Interaktion Physisch</div>
               </div>
             </div>
           </div>
@@ -373,7 +374,7 @@
             <h3>Reflexion</h3>
             <p>Ethische Dimensionen</p>
             <div class="brett-plaetze">
-              <div class="brett-platz k-reflexion">Reflexion</div>
+              <div class="brett-platz k-reflexion">Ethik-Reflexion</div>
             </div>
           </div>
 
@@ -387,18 +388,18 @@
             <div class="brett-feld">
               <span class="brett-nr">7</span>
               <h3>Elevator Pitch</h3>
-              <p>Vorlage:</p>
-              <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über <strong>[Physischen Input]</strong> erfasst. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digitaler/Physischer Output]</strong> aus. Unser größtes ethisches Risiko <strong>[Reflexion]</strong> lösen wir durch <strong>[Lösung]</strong>.“</div>
+              <p>Pitch-Template:</p>
+              <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über ein <strong>[Physischer Input]</strong> aufnimmt. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digital/Physischer Output]</strong> aus. Unser größtes ethisches Bedenken (<strong>[Ethik-Thema]</strong>) lösen wir, indem wir <strong>[Lösung]</strong>.“</div>
             </div>
             <div class="brett-feld">
               <h3><label for="brett-pitchtext">Ausgefüllter Pitch</label></h3>
-              <textarea id="brett-pitchtext" placeholder="Hier den eigenen Pitch schreiben"></textarea>
+              <textarea id="brett-pitchtext" placeholder="Geben Sie hier Ihren ausgefüllten Pitch ein …"></textarea>
             </div>
           </div>
 
         </div>
       </div>
-      <p class="brett-hinweis">Das Brett wird nicht gespeichert. Wer es behalten will, wählt „Brett als PDF“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
+      <p class="brett-hinweis">Das Board wird nicht gespeichert. Wer es behalten will, wählt „Board als PDF“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
     </section>
 
     <!-- SECTION 4: KURZANLEITUNG -->

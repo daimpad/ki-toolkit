@@ -193,10 +193,11 @@
   color: #111;
   font: 15px/1.35 'Albert Sans', Helvetica, Arial, sans-serif;
 }
-.brett-generator select, .brett-generator input { margin-bottom: 8px; height: 36px; }
-.brett-generator textarea { height: 58px; margin-bottom: 10px; resize: none; }
+.brett-generator p { margin-bottom: 6px; }
+.brett-generator select, .brett-generator input { margin-bottom: 6px; height: 34px; }
+.brett-generator textarea { height: 52px; margin-bottom: 8px; resize: none; }
 .brett-knoepfe { display: flex; gap: 10px; }
-.brett-knoepfe .btn { flex: 1; padding: 9px 10px; font-size: 15px; }
+.brett-knoepfe .btn { flex: 1; padding: 9px 10px; font-family: inherit; font-size: 15px; }
 .brett-meldung { min-height: 20px; margin: 6px 0 0 !important; font-size: 13px !important; font-weight: 600; }
 
 /* Storyboard */
