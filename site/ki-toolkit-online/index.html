@@ -213,7 +213,7 @@
       <div class="container">
         <p class="lead">Das KI-Toolkit kann hier getestet werden.</p>
         <p class="lead">Es ist grundsätzlich für die Zusammenarbeit vor Ort mit Printmaterialien ausgerichtet.</p>
-        <p class="lead">Das Tool ist zur Arbeit an größeren Bildschirmen (&gt;&nbsp;800&nbsp;px Breite) optimiert.</p>
+        <p class="lead">Das Tool ist zur Arbeit an größeren Bildschirmen (&gt;&nbsp;800&nbsp;px Breite) optimiert. Auf dem Handy stehen die Felder untereinander.</p>
 
         <details class="klapp kurz">
           <summary><h2>Kurzanleitung</h2> <svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1.5 12.5 7 18l5.5-5.5"/></svg></summary>
@@ -234,6 +234,7 @@
 
     <section class="section-brett" id="spielbrett">
       <h2 class="nur-vorlesen">Karten-Board</h2>
+      <p class="brett-start">Klicken Sie auf ein gestricheltes Feld und wählen Sie eine der 109 Karten. Eine Karte auf dem Board öffnen Sie mit einem Klick. <span class="nur-breit">Zum Verschieben ziehen Sie sie an eine andere Stelle.</span></p>
       <div class="brett-rahmen" tabindex="0" role="region" aria-label="Karten-Board, seitlich verschiebbar">
         <div class="brett" id="brett">
 
@@ -242,37 +243,31 @@
             <h3>Kontext</h3>
             <p>Verstehen Sie die Situation: Für wen? Wo? Was ist die zentrale Aufgabe?</p>
             <div class="brett-plaetze">
-              <div class="brett-platz k-szenario">Szenario-Karten</div>
-              <div class="brett-platz k-persona">Persona-Karten</div>
-              <div class="brett-platz k-mission">Missions-Karten</div>
+              <button type="button" class="brett-platz k-szenario" data-typ="k-szenario" data-platz="szenario">Szenario-Karte</button>
+              <button type="button" class="brett-platz k-persona" data-typ="k-persona" data-platz="persona">Persona-Karte</button>
+              <button type="button" class="brett-platz k-mission" data-typ="k-mission" data-platz="mission">Missions-Karte</button>
             </div>
           </div>
 
-          <form class="brett-feld brett-generator" id="brett-form">
-            <h3>Generator</h3>
-            <p>Erstellen Sie neue Karten:</p>
-            <label for="brett-typ">Kartentyp:</label>
-            <select id="brett-typ">
-              <option value="k-szenario">Szenario</option>
-              <option value="k-persona">Persona</option>
-              <option value="k-mission">Mission</option>
-              <option value="k-daten">Datenquelle</option>
-              <option value="k-physisch">Interaktion physisch</option>
-              <option value="k-lernziel">KI-Lernziel</option>
-              <option value="k-digital">Interaktion digital</option>
-              <option value="k-reflexion">Reflexion</option>
-              <option value="k-story">Storyboard</option>
-            </select>
-            <label for="brett-titel">Titel:</label>
-            <input id="brett-titel" type="text" maxlength="50" autocomplete="off" placeholder="z. B. Selbstständig wohnen">
-            <label for="brett-text">Beschreibung:</label>
-            <textarea id="brett-text" maxlength="170" placeholder="Kurzbeschreibung der Karte …"></textarea>
-            <div class="brett-knoepfe">
-              <button type="submit" class="btn btn-black">Karte generieren</button>
-              <button type="button" class="btn" id="brett-pdf">Board herunterladen (PDF)</button>
+          <div class="brett-feld brett-vorrat">
+            <h3>Karten</h3>
+            <p>Karte aus einer Kategorie wählen:</p>
+            <div class="brett-kategorien">
+              <button type="button" class="k-szenario" data-kategorie="k-szenario">Szenario</button>
+              <button type="button" class="k-persona" data-kategorie="k-persona">Persona</button>
+              <button type="button" class="k-mission" data-kategorie="k-mission">Mission</button>
+              <button type="button" class="k-daten" data-kategorie="k-daten">Datenquelle</button>
+              <button type="button" class="k-physisch" data-kategorie="k-physisch">Interaktion physisch</button>
+              <button type="button" class="k-lernziel" data-kategorie="k-lernziel">KI-Lernziel</button>
+              <button type="button" class="k-digital" data-kategorie="k-digital">Interaktion digital</button>
+              <button type="button" class="k-reflexion" data-kategorie="k-reflexion">Reflexion</button>
             </div>
-            <p class="brett-meldung" id="brett-meldung" role="status"></p>
-          </form>
+            <div class="brett-knoepfe">
+              <button type="button" class="btn btn-black" id="brett-eigene">Eigene Karte schreiben</button>
+              <button type="button" class="btn" id="brett-pdf">Board herunterladen (PDF)</button>
+              <button type="button" class="btn btn-outline" id="brett-leeren">Board leeren</button>
+            </div>
+          </div>
 
           <div class="brett-ablauf">
             <div class="brett-feld" data-ziel>
@@ -280,8 +275,8 @@
               <h3>Input</h3>
               <p>Welche Daten verarbeitet die KI?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-daten">Datenquellen</div>
-                <div class="brett-platz k-physisch">Interaktion physisch</div>
+                <button type="button" class="brett-platz k-daten" data-typ="k-daten" data-platz="daten">Datenquelle</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-input">Interaktion physisch</button>
               </div>
             </div>
             <div class="brett-feld" data-ziel>
@@ -289,7 +284,7 @@
               <h3>Motor</h3>
               <p>Was soll das System lernen?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-lernziel">KI-Lernziel</div>
+                <button type="button" class="brett-platz k-lernziel" data-typ="k-lernziel" data-platz="lernziel">KI-Lernziel</button>
               </div>
             </div>
             <div class="brett-feld brett-output" data-ziel>
@@ -297,8 +292,8 @@
               <h3>Output</h3>
               <p>Wie präsentiert sich das Ergebnis?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-digital">Interaktion digital</div>
-                <div class="brett-platz k-physisch">Interaktion physisch</div>
+                <button type="button" class="brett-platz k-digital" data-typ="k-digital" data-platz="digital">Interaktion digital</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-output">Interaktion physisch</button>
               </div>
             </div>
           </div>
@@ -307,10 +302,16 @@
             <span class="brett-nr">5</span>
             <h3>Storyboard</h3>
             <p>Die Geschichte in 9 Schritten:</p>
-            <div class="brett-storyfelder" aria-hidden="true">
-              <span>1</span><span>2</span><span>3</span>
-              <span>4</span><span>5</span><span>6</span>
-              <span>7</span><span>8</span><span>9</span>
+            <div class="brett-storyfelder">
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-1" aria-label="Bild 1 beschreiben">1</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-2" aria-label="Bild 2 beschreiben">2</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-3" aria-label="Bild 3 beschreiben">3</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-4" aria-label="Bild 4 beschreiben">4</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-5" aria-label="Bild 5 beschreiben">5</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-6" aria-label="Bild 6 beschreiben">6</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-7" aria-label="Bild 7 beschreiben">7</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-8" aria-label="Bild 8 beschreiben">8</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-9" aria-label="Bild 9 beschreiben">9</button>
             </div>
           </div>
 
@@ -319,7 +320,7 @@
             <h3>Reflexion</h3>
             <p>Ethische Dimensionen</p>
             <div class="brett-plaetze">
-              <div class="brett-platz k-reflexion">Reflexion</div>
+              <button type="button" class="brett-platz k-reflexion" data-typ="k-reflexion" data-platz="reflexion">Reflexions-Karte</button>
             </div>
           </div>
 
@@ -345,9 +346,56 @@
         </div>
       </div>
       <div class="brett-hinweis">
-        <p>Karten im Generator anlegen und auf das passende Feld ziehen. Mit der Tastatur geht es auch: Karte auswählen, mit den Pfeiltasten verschieben, mit Entf löschen.</p>
-        <p>Das Board wird nicht gespeichert. Wer es behalten will, wählt „Board herunterladen (PDF)“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
+        <p>Ihr Board bleibt in diesem Browser gespeichert, bis Sie es leeren. Übertragen wird nichts. Zum Weitergeben wählen Sie „Board herunterladen (PDF)“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
+        <p class="nur-breit" id="brett-tasten">Mit der Tastatur: Pfeiltasten verschieben die ausgewählte Karte, die Eingabetaste öffnet sie, Entf entfernt sie.</p>
       </div>
+
+      <div class="brett-leiste">
+        <span id="brett-meldung" role="status"></span>
+        <button type="button" id="brett-zurueck" hidden>Rückgängig</button>
+      </div>
+
+      <dialog class="brett-dialog" id="brett-dialog" aria-labelledby="brett-dialog-titel">
+        <div class="dialog-innen">
+          <div class="dialog-kopf">
+            <h2 id="brett-dialog-titel">Karte wählen</h2>
+            <button type="button" class="dialog-zu" id="brett-dialog-zu" aria-label="Schließen">×</button>
+          </div>
+          <p class="dialog-frage" id="brett-dialog-frage"></p>
+
+          <div id="brett-wahl"><div class="wahl-karten" id="brett-karten"></div></div>
+
+          <form id="brett-form" hidden>
+            <label for="brett-typ">Kategorie</label>
+            <select id="brett-typ">
+              <option value="k-szenario">Szenario</option>
+              <option value="k-persona">Persona</option>
+              <option value="k-mission">Mission</option>
+              <option value="k-daten">Datenquelle</option>
+              <option value="k-physisch">Interaktion physisch</option>
+              <option value="k-lernziel">KI-Lernziel</option>
+              <option value="k-digital">Interaktion digital</option>
+              <option value="k-reflexion">Reflexion</option>
+              <option value="k-story">Storyboard</option>
+            </select>
+            <label for="brett-titel">Titel</label>
+            <input id="brett-titel" type="text" maxlength="50" autocomplete="off" required>
+            <label for="brett-text">Beschreibung</label>
+            <textarea id="brett-text" maxlength="170" rows="4"></textarea>
+            <button type="submit" class="btn btn-black" id="brett-fertig">Karte hinzufügen</button>
+          </form>
+
+          <div id="brett-lesen" hidden>
+            <div id="brett-gross"></div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="brett-andere">Andere Karte wählen</button>
+              <button type="button" class="btn btn-outline" id="brett-anpassen">Text anpassen</button>
+              <button type="button" class="btn btn-outline" id="brett-weitere">Weitere Karte dazulegen</button>
+              <button type="button" class="btn btn-outline" id="brett-entfernen">Entfernen</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <section class="section-protokoll" id="protokoll">
@@ -573,6 +621,7 @@
       });
     })();
   </script>
+  <script src="../kartengenerator/karten-data.js"></script>
   <script src="../spielbrett.js"></script>
 
 </body>
