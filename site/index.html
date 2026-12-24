@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KI-Toolkit – Künstliche Intelligenz besser verstehen</title>
-  <meta name="description" content="Das KI-Toolkit ist eine praxisnahe Methode, um neue Ideen für Künstliche Intelligenz zu entwickeln. Besser verstehen. Gemeinsam entwickeln. Sinnvoller einsetzen.">
+  <meta name="description" content="Gemeinsam KI-Ideen entwickeln, die Menschen wirklich brauchen: das Kartenset für Workshops, ohne technisches Vorwissen, kostenlos und frei lizenziert.">
   <meta property="og:title" content="KI-Toolkit – Künstliche Intelligenz besser verstehen">
-  <meta property="og:description" content="Das KI-Toolkit ist eine praxisnahe Methode, um neue Ideen für Künstliche Intelligenz zu entwickeln. Besser verstehen. Gemeinsam entwickeln. Sinnvoller einsetzen.">
+  <meta property="og:description" content="Gemeinsam KI-Ideen entwickeln, die Menschen wirklich brauchen: das Kartenset für Workshops, ohne technisches Vorwissen, kostenlos und frei lizenziert.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -56,9 +56,12 @@
     .blob-a, .blob-b, .blob-b2 { background-repeat: no-repeat !important; }
 
     /* KOPF MIT KARTENFÄCHER */
-    .hero { padding: 86px 0 85px; text-align: center; background-image: url('svg/blob-a.svg') !important; background-size: 983px 448px !important; background-position: calc(50% - 37px) 82px !important; }
-    .hero h1 { font-size: 74px; }
-    .fan { position: relative; width: 820px; height: 260px; margin: 40px auto 0; left: -10px; transform: rotate(-2deg); }
+    .hero { padding: 48px 0 56px; text-align: center; background-image: url('svg/blob-a.svg') !important; background-size: 983px 448px !important; background-position: calc(50% - 37px) 262px !important; }
+    .hero h1 { font-size: 74px; margin-bottom: 12px; }
+    .claim { max-width: 820px; margin: 0 auto 12px; font-family: 'Aleo', Georgia, serif; font-size: 38px; font-weight: 700; line-height: 1.2; color: var(--black); text-wrap: balance; }
+    .hero .lead { margin-bottom: 26px; font-weight: 500; text-wrap: balance; }
+    .hero .btn-row { justify-content: center; }
+    .fan { position: relative; width: 820px; height: 260px; margin: 46px auto 0; left: -10px; transform: rotate(-2deg); }
     .fan img {
       position: absolute; top: 0; left: 0; width: 180px; height: 260px;
       border-radius: 20px; box-shadow: var(--shadow-sm);
@@ -68,10 +71,6 @@
     }
     @keyframes fan { from { transform: translate(calc(var(--i) * 6px), calc(var(--i) * -1px)) rotate(-6deg); } }
     .fan-small { display: none; }
-
-    .intro { padding: 28px 0 60px; text-align: center; }
-    .intro h2 { font-size: 38px; line-height: 1.2; margin-bottom: 10px; }
-    .intro .lead { font-size: 26px; font-weight: 500; margin-bottom: 33px; }
 
     /* WAS IST DAS KI-TOOLKIT? */
     .what { padding: 66px 0 93px; }
@@ -90,39 +89,40 @@
     .point h3 { margin-bottom: 8px; }
     .point h3.small { font-size: 19px; }
 
-    /* DIE KARTEN */
-    .cards-sec { padding: 64px 0 39px; text-align: center; }
-    .cards-sec .lead, .board .lead { max-width: 600px; margin: 0 auto; }
-    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 33px; max-width: 600px; margin: 66px auto 60px; }
-
-    /* DAS KARTEN-BOARD */
-    .board { padding: 60px 0 40px; text-align: center; }
-    .board .frame { display: block; width: 448px; margin: 40px auto 49px; }
+    /* KARTEN UND KARTEN-BOARD */
+    .material { padding: 84px 0 64px; text-align: center; }
+    .material .half { row-gap: 0; }
+    .material .half > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: center; align-items: center; }
+    .material .lead { max-width: 440px; margin-bottom: 32px; align-self: start; }
+    .material .btn { margin-top: 36px; }
+    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 22px; width: 100%; max-width: 480px; }
+    .card-grid .playcard { border-radius: 14px; }
+    .material .frame { display: block; width: 284px; border-radius: 14px; }
 
     /* SO FUNKTIONIERT'S */
-    .how { padding: 71px 0 86px; background-image: url('svg/blob-a.svg') !important; background-size: 983px 771px !important; background-position: calc(50% - 37px) 123px !important; }
-    .how .lead { margin-bottom: 56px; }
-    .phase { display: grid; grid-template-columns: 1fr 3fr; min-height: 88px; }
-    .phase-label { text-align: center; }
-    .phase-label svg { display: block; width: 20px; height: 20px; margin: 0 auto 8px; }
+    .how { padding: 71px 0 76px; background-image: url('svg/blob-a.svg') !important; background-size: 983px 600px !important; background-position: calc(50% - 37px) 110px !important; }
+    .how .lead { margin-bottom: 36px; }
+    .phase { display: grid; grid-template-columns: 130px 1fr; gap: 24px; }
+    .phase + .phase { margin-top: 18px; }
+    .phase-label { display: flex; align-items: center; gap: 12px; align-self: start; }
+    .phase-label svg { flex-shrink: 0; width: 20px; height: 20px; }
     .phase-label h3 { font-size: 19px; }
-    .phase p { font-weight: 500; max-width: 650px; }
-    .how .btn-center { margin-top: 46px; }
+    .phase p { font-weight: 500; }
+    .how .btn-center { margin-top: 40px; }
 
     /* ZIELGRUPPEN UND BEISPIELE */
-    .groups { padding: 91px 0 98px; background-image: url('svg/blob-b.svg') !important; background-size: 1221px 551px !important; background-position: calc(50% + 34px) 118px !important; }
-    .groups .card { max-width: 600px; margin: 60px auto 0; }
+    .groups { padding: 76px 0 84px; background-image: url('svg/blob-b.svg') !important; background-size: 1221px 460px !important; background-position: calc(50% + 34px) 70px !important; }
+    .groups .card { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 36px; }
     .examples { padding: 80px 0 95px; background-image: url('svg/blob-b2.svg') !important; background-size: 1221px 551px !important; background-position: calc(50% - 38px) 98px !important; }
     .examples h2 { margin-bottom: 32px; }
     .groups h3, .examples h3 { font-family: inherit; font-size: 25px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
-    .groups .card p { margin-bottom: 20px; }
-    .groups .card p:last-child { margin-bottom: 0; }
+    .groups .card p { margin-bottom: 0; }
     .examples .half { gap: 56px 59px; align-items: stretch; }
 
     /* MITWIRKEN */
     .join-head { display: grid; grid-template-columns: 1fr 3fr; }
     .join-head svg { width: 67px; height: 54px; margin: 20px auto 0; display: block; }
-    .join .lead { margin: 36px 0 6px; }
+    .join .lead { margin: 20px 0 6px; }
     .join-actions { display: grid; grid-template-columns: 1fr 1fr; max-width: 600px; margin: 40px auto 0; }
 
     /* FRAGEN */
@@ -159,25 +159,29 @@
       h2 { margin-bottom: 12px; }
       .hero { padding: 28px 0 20px; }
       .hero h1 { font-size: min(74px, 17vw); }
-      .intro { padding: 20px 0; }
-      .intro h2 { font-size: min(38px, 8.4vw); }
-      .intro .lead { font-size: min(26px, 5.7vw); }
+      .claim { font-size: min(38px, 7vw); }
+      .hero .lead { margin-bottom: 20px; }
+      .hero .btn-row { gap: 12px 16px; }
       .what { padding: 40px 0 56px; }
       .what h2 { margin-bottom: 24px; }
-      .half, .points, .phase, .join-head { grid-template-columns: 1fr; }
+      .half, .points, .phase, .join-head, .groups .card { grid-template-columns: 1fr; }
       .points { margin: 24px 0 0; row-gap: 24px; }
       .point { padding: 0 0 0 34px; }
       .point::before { left: 8px; top: 4px; }
       .point h3.small { font-size: 16px; }
       main > section.gray { padding: 72px 0; }
-      .cards-sec, .board, .how, .groups, .examples, .faq { padding: 56px 0; }
-      .card-grid { gap: 20px 3.5vw; max-width: none; margin: 36px 5px 36px 0; }
-      .card-grid .playcard { border-radius: 12px; }
-      .board .frame { width: min(448px, calc(100% - 30px)); margin: 28px auto 36px; }
-      .how .lead { margin-bottom: 32px; }
-      .phase { gap: 12px; margin-bottom: 28px; min-height: 0; }
+      .material, .how, .groups, .examples, .faq { padding: 56px 0; }
+      .material .half > div + div { margin-top: 64px; }
+      .material .lead { margin-bottom: 24px; }
+      .material .btn { margin-top: 28px; }
+      .card-grid { gap: 18px 3.5vw; padding-right: 5px; }
+      .card-grid .playcard { border-radius: 10px; }
+      .material .frame { width: 260px; }
+      .how .lead { margin-bottom: 28px; }
+      .phase { gap: 6px; }
+      .phase + .phase { margin-top: 22px; }
       .groups h3, .examples h3 { font-size: 16px; }
-      .groups .card { margin: 20px 10px 0 0; max-width: none; }
+      .groups .card { gap: 18px; margin: 20px 10px 0 0; }
       .examples .half { gap: 28px; padding-right: 10px; }
       .join-head svg { margin: 0 0 12px; }
       .join-actions { grid-template-columns: 1fr; justify-items: start; gap: 16px; }
@@ -217,6 +221,12 @@
     <section class="hero blob-a">
       <div class="container-wide">
         <h1>KI-Toolkit</h1>
+        <p class="claim">Gemeinsam KI-Ideen entwickeln, die Menschen wirklich brauchen</p>
+        <p class="lead">Das Kartenset für Workshops: ohne technisches Vorwissen, kostenlos und frei lizenziert.</p>
+        <div class="btn-row">
+          <a href="download/" class="btn btn-black">Materialien herunterladen</a>
+          <a href="ki-toolkit-online/" class="btn">Online ausprobieren</a>
+        </div>
         <div class="fan" aria-hidden="true">
           <img src="svg/Zeichenflaeche-15.svg" alt="" style="--i:0;--arc:0px">
           <img src="svg/Zeichenflaeche-17.svg" alt="" style="--i:1;--arc:-5.1px">
@@ -228,14 +238,6 @@
           <img src="svg/Zeichenflaeche-10.svg" alt="" style="--i:7;--arc:0px">
         </div>
         <img class="fan-small" src="pics/kartendeck.png" alt="" width="1519" height="517">
-      </div>
-    </section>
-
-    <section class="intro">
-      <div class="container-wide">
-        <h2>Künstliche Intelligenz</h2>
-        <p class="lead">Besser verstehen. Gemeinsam entwickeln. Sinnvoller einsetzen.</p>
-        <a href="download/" class="btn">Materialien herunterladen</a>
       </div>
     </section>
 
@@ -256,92 +258,83 @@
     <section class="gray">
       <div class="container">
         <h2>Kernprinzipien</h2>
-        <p class="lead">Drei Kernprinzipien, die den Prozess leiten und menschenzentrierte Ideen sicherstellen.</p>
+        <p class="lead">Drei Prinzipien leiten den Prozess und stellen den Menschen in den Mittelpunkt.</p>
         <div class="points">
           <div class="point">
             <h3 class="small">Partizipativ</h3>
-            <p>Das KI-Toolkit bringt diverse Perspektiven zusammen. Es ermöglicht eine Ko-Kreation auf Augenhöhe zwischen Fachleuten und Laien und stellt sicher, dass Lösungen die realen Bedürfnisse treffen.</p>
+            <p>Fachleute und Laien entwickeln auf Augenhöhe. So kommen verschiedene Perspektiven und reale Bedürfnisse auf den Tisch.</p>
           </div>
           <div class="point">
             <h3 class="small">Kreativ</h3>
-            <p>Durch das Kombinieren von Karten entstehen unerwartete und innovative Ideen. Der spielerische Ansatz („Denken mit den Händen“) baut Denkhürden ab und fördert die Kreativität.</p>
+            <p>Beim Kombinieren der Karten entstehen unerwartete Ideen. Das „Denken mit den Händen“ baut Denkhürden ab.</p>
           </div>
           <div class="point">
             <h3 class="small">Reflektiert</h3>
-            <p>Die Methode beinhaltet eine kritische Reflexion, die zur Diskussion über Werte und Ethik anregt. So wird sichergestellt, dass nicht nur das „Was“, sondern auch das „Wie“ und „Warum“ einer Idee bedacht wird.</p>
+            <p>Das Team diskutiert auch Werte und Ethik. Es geht also nicht nur um das „Was“ einer Idee, sondern auch um das „Wie“ und „Warum“.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cards-sec">
-      <div class="container-wide">
-        <h2>Die Karten</h2>
-        <p class="lead">Der Kern des Toolkits besteht aus rund 100 Karten, aufgeteilt in acht Kategorien.</p>
-        <div class="card-grid">
-          <img class="playcard" src="svg/Zeichenflaeche-10.svg" alt="Persona" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-11.svg" alt="Szenario" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-12.svg" alt="Mission" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-13.svg" alt="Datenquellen" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-14.svg" alt="Interaktion" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-18.svg" alt="Interaktion II" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-17.svg" alt="KI-Lernziel" loading="lazy">
-          <img class="playcard" src="svg/Zeichenflaeche-15.svg" alt="Reflexion" loading="lazy">
+    <section class="material">
+      <div class="container-wide half">
+        <div>
+          <h2>Die Karten</h2>
+          <p class="lead">Der Kern des Toolkits: 109 Karten in acht Kategorien.</p>
+          <div class="card-grid">
+            <img class="playcard" src="svg/Zeichenflaeche-10.svg" alt="Persona" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-11.svg" alt="Szenario" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-12.svg" alt="Mission" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-13.svg" alt="Datenquellen" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-14.svg" alt="Interaktion" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-18.svg" alt="Interaktion II" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-17.svg" alt="KI-Lernziel" loading="lazy">
+            <img class="playcard" src="svg/Zeichenflaeche-15.svg" alt="Reflexion" loading="lazy">
+          </div>
+          <a href="methode/#karten" class="btn">Karten ansehen</a>
         </div>
-        <a href="methode/#karten" class="btn">Karten ansehen</a>
-      </div>
-    </section>
-
-    <section class="board">
-      <div class="container-wide">
-        <h2>Das Karten-Board</h2>
-        <p class="lead">Auf dem Karten-Board werden die gewählten Karten angeordnet, um die Nutzerreise zu visualisieren und das Konzept als Geschichte greifbar zu machen.</p>
-        <img class="frame" src="pics/karten-board.png" alt="Das Karten-Board mit den Feldern Kontext, Input, Motor, Output, Storyboard, Reflexion und Elevator Pitch" width="910" height="1287" loading="lazy">
-        <a href="download/#karten-board" class="btn">Karten-Board herunterladen</a>
+        <div>
+          <h2>Das Karten-Board</h2>
+          <p class="lead">Hier legt das Team seine Karten aus und macht aus der Idee eine Geschichte.</p>
+          <img class="frame" src="pics/karten-board.png" alt="Das Karten-Board mit den Feldern Kontext, Input, Motor, Output, Storyboard, Reflexion und Elevator Pitch" width="910" height="1287" loading="lazy">
+          <a href="download/#karten-board" class="btn">Karten-Board herunterladen</a>
+        </div>
       </div>
     </section>
 
     <section class="how blob-a">
       <div class="container">
         <h2>So funktioniert’s</h2>
-        <p class="lead">Der Ablauf eines Workshops erfolgt in sieben Phasen:</p>
+        <p class="lead">Ein Workshop läuft in sieben Phasen ab:</p>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg><h3>1. Phase</h3></div>
-          <p><strong>Kontext definieren</strong> – Die Gruppe einigt sich auf ein Szenario, eine Persona und eine Mission. So wird ein gemeinsames Verständnis für das Kernproblem und den Menschen geschaffen.</p>
+          <p><strong>Kontext definieren</strong> – Das Team einigt sich auf ein Szenario, eine Persona und eine Mission.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M32 480a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm96-64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0-384a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM320 416a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0-320a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm0 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM224 480a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm0-448a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM416 416a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0-384a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM32 96a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM416 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM32 288a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm192 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm192 64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM32 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM416 192a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM32 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm192 64a32 32 0 1 1 0-64 32 32 0 1 1 0 64z"/></svg><h3>2. Phase</h3></div>
-          <p><strong>Lösung entwickeln</strong> – Das Team erforscht, welche Datenquellen und Interaktionen die KI nutzt.</p>
+          <p><strong>Input wählen</strong> – Das Team wählt, welche Datenquellen die KI nutzt und wie sie die Daten erfasst.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 640 512" aria-hidden="true"><path d="M0 96a64 64 0 1 1 128 0A64 64 0 1 1 0 96zM224 272a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-80a64 64 0 1 1 0 128 64 64 0 1 1 0-128zM80 416a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zm240 0a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-80 0a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM64 192a64 64 0 1 1 0 128 64 64 0 1 1 0-128zM224 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zM352 96a64 64 0 1 1 128 0A64 64 0 1 1 352 96zm240 0a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-80 0a64 64 0 1 1 128 0A64 64 0 1 1 512 96zm64 176a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-80a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm16 224a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-80 0a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM416 272a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-80a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm16 224a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-80 0a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></svg><h3>3. Phase</h3></div>
-          <p><strong>KI-Lernziel bestimmen</strong> – Die Gruppe legt fest, was die KI können soll.</p>
+          <p><strong>KI-Lernziel bestimmen</strong> – Das Team legt fest, was die KI können soll.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 32C28.700 32 0 60.700 0 96v320c0 35.300 28.700 64 64 64h384c35.300 0 64-28.700 64-64V96c0-35.300-28.700-64-64-64zM64 88h256v336H64c-4.400 0-8-3.600-8-8V96c0-4.400 3.600-8 8-8z"/></svg><h3>4. Phase</h3></div>
-          <p><strong>Interaktion gestalten</strong> – Die Gruppe definiert, wie die KI-Lösung digital und/oder physisch reagiert.</p>
+          <p><strong>Interaktion gestalten</strong> – Das Team legt fest, wie die KI-Lösung digital oder physisch reagiert.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm88 64l0 64-88 0 0-64 88 0zm56 0l88 0 0 64-88 0 0-64zm240 0l0 64-88 0 0-64 88 0zM64 224l88 0 0 64-88 0 0-64zm232 0l0 64-88 0 0-64 88 0zm64 0l88 0 0 64-88 0 0-64zM152 352l0 64-88 0 0-64 88 0zm56 0l88 0 0 64-88 0 0-64zm240 0l0 64-88 0 0-64 88 0z"/></svg><h3>5. Phase</h3></div>
-          <p><strong>Idee skizzieren</strong> – Das Team visualisiert die fertige Idee als Storyboard.</p>
+          <p><strong>Idee skizzieren</strong> – Das Team zeichnet die Idee als Storyboard.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M32 96l320 0 0-64c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l96 96c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-96 96c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-64L32 160c-17.7 0-32-14.3-32-32s14.3-32 32-32zM480 352c17.7 0 32 14.3 32 32s-14.3 32-32 32l-320 0 0 64c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-96-96c-6-6-9.4-14.1-9.4-22.6s3.4-16.6 9.4-22.6l96-96c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 64 320 0z"/></svg><h3>6. Phase</h3></div>
-          <p><strong>Idee reflektieren</strong> – Anhand der Reflexions-Karten wird die Idee kritisch geprüft und direkt verbessert.</p>
+          <p><strong>Idee reflektieren</strong> – Mit den Reflexions-Karten prüft das Team die Idee kritisch und verbessert sie.</p>
         </div>
         <div class="phase">
           <div class="phase-label"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M211 7.3C205 1 196-1.4 187.6 .8s-14.9 8.9-17.1 17.3L154.7 80.6l-62-17.5c-8.4-2.4-17.4 0-23.5 6.1s-8.5 15.1-6.1 23.5l17.5 62L18.1 170.6c-8.4 2.1-15 8.7-17.3 17.1S1 205 7.3 211l46.2 45L7.3 301C1 307-1.4 316 .8 324.4s8.9 14.9 17.3 17.1l62.5 15.8-17.5 62c-2.4 8.4 0 17.4 6.1 23.5s15.1 8.5 23.5 6.1l62-17.5 15.8 62.5c2.1 8.4 8.7 15 17.1 17.3s17.3-.2 23.4-6.4l45-46.2 45 46.2c6.1 6.2 15 8.7 23.4 6.4s14.9-8.9 17.1-17.3l15.8-62.5 62 17.5c8.4 2.4 17.4 0 23.5-6.1s8.5-15.1 6.1-23.5l-17.5-62 62.5-15.8c8.4-2.1 15-8.7 17.3-17.1s-.2-17.4-6.4-23.4l-46.2-45 46.2-45c6.2-6.1 8.7-15 6.4-23.4s-8.9-14.9-17.3-17.1l-62.5-15.8 17.5-62c2.4-8.4 0-17.4-6.1-23.5s-15.1-8.5-23.5-6.1l-62 17.5L341.4 18.1c-2.1-8.4-8.7-15-17.1-17.3S307 1 301 7.3L256 53.5 211 7.3z"/></svg><h3>7. Phase</h3></div>
-          <p><strong>Idee pitchen</strong> – Das Team präsentiert das Konzept in einem kurzen „Elevator Pitch“.</p>
+          <p><strong>Idee präsentieren</strong> – Das Team stellt die Idee in einem kurzen „Elevator Pitch“ vor.</p>
         </div>
         <a href="anleitung/" class="btn btn-center">Anleitung lesen</a>
-      </div>
-    </section>
-
-    <section class="gray">
-      <div class="container">
-        <h2>Das KI-Toolkit online nutzen</h2>
-        <p class="lead mb-24">Die Methode ist neben dem physischen Kartenset auch als interaktives Online-Tool verfügbar.</p>
-        <a href="ki-toolkit-online/" class="btn">Online ausprobieren</a>
       </div>
     </section>
 
@@ -349,14 +342,22 @@
       <div class="container">
         <h2>Zielgruppen</h2>
         <div class="card">
-          <h3>Unternehmen &amp; NGOs</h3>
-          <p>Teams, die innovative und menschenzentrierte Ansätze für neue Produkte oder Dienste suchen.</p>
-          <h3>Bildung &amp; Forschung</h3>
-          <p>Lehrende und Forschende, die eine praktische Methode zur Vermittlung von KI-Ethik und Ko-Kreation benötigen.</p>
-          <h3>Bürgerschaft &amp; Laien</h3>
-          <p>Menschen, die KI verstehen und mitgestalten wollen, ohne technisches Vorwissen.</p>
-          <h3>Kommunen &amp; Verwaltung</h3>
-          <p>Entscheider:innen, die effektive und bürgernahe KI-Lösungen entwickeln möchten.</p>
+          <div>
+            <h3>Unternehmen &amp; NGOs</h3>
+            <p>Teams, die innovative und menschenzentrierte Ansätze für neue Produkte oder Dienste suchen.</p>
+          </div>
+          <div>
+            <h3>Bildung &amp; Forschung</h3>
+            <p>Lehrende und Forschende, die eine praktische Methode zur Vermittlung von KI-Ethik und Ko-Kreation benötigen.</p>
+          </div>
+          <div>
+            <h3>Bürgerschaft &amp; Laien</h3>
+            <p>Menschen, die KI verstehen und mitgestalten wollen, ohne technisches Vorwissen.</p>
+          </div>
+          <div>
+            <h3>Kommunen &amp; Verwaltung</h3>
+            <p>Entscheider:innen, die effektive und bürgernahe KI-Lösungen entwickeln möchten.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -392,19 +393,19 @@
           <h2>Mitwirken &amp; Weiterentwickeln</h2>
         </div>
         <p class="lead">Das Toolkit lebt von Ideen aus der Community</p>
-        <p>Das KI-Toolkit ist als ein offenes Projekt konzipiert und wird durch den Einsatz in der Praxis stetig besser. Feedback und Beiträge sind ausdrücklich erwünscht, um die Methode relevant und zugänglich zu halten.</p>
+        <p>Das KI-Toolkit ist ein offenes Projekt und wird durch den Einsatz in der Praxis besser. Feedback und Beiträge sind ausdrücklich erwünscht.</p>
         <div class="points">
           <div class="point">
             <h3 class="small">Verbessern &amp; Korrigieren</h3>
-            <p>Sie haben einen Fehler entdeckt oder einen Vorschlag, wie eine Karte oder eine Anleitung verständlicher formuliert werden kann?</p>
+            <p>Sie haben einen Fehler entdeckt oder können etwas verständlicher formulieren?</p>
           </div>
           <div class="point">
             <h3 class="small">Ergänzen &amp; Anpassen</h3>
-            <p>Ihnen fehlt ein wichtiges Szenario, eine relevante Persona oder eine spezifische KI-Funktion für Ihre Branche?</p>
+            <p>Ihnen fehlt ein Szenario, eine Persona oder eine KI-Funktion für Ihre Branche?</p>
           </div>
           <div class="point">
             <h3 class="small">Übersetzen</h3>
-            <p>Sie möchten helfen, das Toolkit in eine andere Sprache zu übersetzen, um es einem internationalen Publikum zugänglich zu machen?</p>
+            <p>Sie möchten helfen, das Toolkit in eine andere Sprache zu übersetzen?</p>
           </div>
         </div>
         <div class="join-actions">
