@@ -17,67 +17,19 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* PAGE-SPECIFIC */
-    section { padding: 80px 0; }
+    main > section { background: var(--white); }
+    main > section.wege { padding: 88px 0 67px; }
+    .wege-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 33px; max-width: 600px; margin: 0 auto; list-style: none; text-align: center; }
+    .wege h2 { font-size: 23px; font-weight: 600; margin-bottom: 26px; }
+    .wege a { display: block; font-family: 'Aleo', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.3; }
+    .wege svg { display: block; height: 60px; width: auto; margin: 0 auto 30px; fill: currentColor; }
+    .wege span { white-space: nowrap; }
 
-    main { background: var(--white); }
-
-    /* PAGE HERO override */
-    .page-hero h1 { margin-bottom: 16px; }
-    .page-hero h2 {
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--dark);
-    }
-
-    /* CONTACT CARDS */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .contact-card {
-      border: 3px solid var(--black);
-      border-radius: 14px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .contact-icon {
-      font-size: 40px;
-      line-height: 1;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .contact-card h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
-    }
-
-    .contact-card a {
-      color: var(--black);
-      font-weight: 600;
-    }
-    .contact-card a:hover { color: var(--black); }
-
-    .contact-card p { margin-bottom: 16px; }
-
-    /* WORKSHOP ANFRAGEN */
-    .section-workshop-anfragen h2 { margin-bottom: 16px; }
-    .section-workshop-anfragen h3 {
-      font-size: 20px;
-      font-weight: 400;
-      margin-bottom: 16px;
-      max-width: 640px;
-    }
-    .section-workshop-anfragen p { margin-bottom: 32px; }
-
-    @media (max-width: 980px) {
-      .page-hero h2 { font-size: 22px; }
-      .contact-grid { grid-template-columns: 1fr; }
+    @media (max-width: 767px) {
+      main > section.wege { padding: 56px 0 32px; }
+      .wege-grid { grid-template-columns: 1fr; gap: 48px; }
+      .wege h2 { margin-bottom: 18px; }
+      .wege svg { margin-bottom: 16px; }
     }
   </style>
 </head>
@@ -106,51 +58,51 @@
 
   <main id="main-content">
 
-    <!-- HERO -->
     <section class="page-hero">
+      <div class="container-wide"><h1>Kontakt</h1></div>
+    </section>
+
+    <section class="wege">
       <div class="container">
-        <h1>Kontakt</h1>
-        <h2>So erreichen Sie uns</h2>
+        <ul class="wege-grid" role="list">
+          <li>
+            <h2>E-Mail</h2>
+            <a href="mailto:contact@nozilla.de">
+              <svg viewBox="0 0 62 60" aria-hidden="true"><path d="M4 8h54a2 2 0 0 1 2 2v40a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM3 13l22 20q6 5 12 0l22-20M3 49l19-18M59 49 40 31" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span>contact@nozilla.de</span>
+            </a>
+          </li>
+          <li>
+            <h2>Telefon</h2>
+            <a href="tel:+4922862938060">
+              <svg viewBox="0 0 36 60" aria-hidden="true"><path fill-rule="evenodd" d="M5 0h26a5 5 0 0 1 5 5v50a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM4 10v40h28V10zM12 4v2.6h12V4zM18 52.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z"/></svg>
+              <span>+49 228 629 380 60</span>
+            </a>
+          </li>
+          <li>
+            <h2>Termin</h2>
+            <a href="https://nozilla.de/kontakt/termin-anfragen/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 53 60" aria-hidden="true"><path fill-rule="evenodd" d="M11 1.500A1.500 1.500 0 0 1 12.500 0h5A1.500 1.500 0 0 1 19 1.500V7h15V1.500A1.500 1.500 0 0 1 35.500 0h5A1.500 1.500 0 0 1 42 1.500V7h5.500A5.500 5.500 0 0 1 53 12.500v42a5.500 5.500 0 0 1-5.500 5.500h-42A5.500 5.500 0 0 1 0 54.500v-42A5.500 5.500 0 0 1 5.500 7H11zM6 19v34.500h41V19zM12 26h7v7h-7zM23 26h7v7h-7zM34 26h7v7h-7zM12 38h7v7h-7zM23 38h7v7h-7zM34 38h7v7h-7z"/></svg>
+              <span>Termin anfragen</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- KONTAKTDATEN -->
-    <section>
-      <div class="container">
-        <div class="contact-grid">
-
-          <div class="contact-card">
-            <span class="contact-icon" aria-hidden="true">✉</span>
-            <h3>E-Mail</h3>
-            <a href="mailto:contact@nozilla.de">contact@nozilla.de</a>
+    <section class="try">
+      <div class="container-wide">
+        <h2>KI-Toolkit ausprobieren</h2>
+        <div class="try-grid">
+          <img class="frame" src="../svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
+          <div class="try-text">
+            <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
+            <p>Sie können das Toolkit als Online-Version direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+            <div class="btn-row">
+              <a href="../download/" class="btn btn-black">herunterladen</a>
+              <a href="../ki-toolkit-online/" class="btn">online testen</a>
+            </div>
           </div>
-
-          <div class="contact-card">
-            <span class="contact-icon" aria-hidden="true">☎</span>
-            <h3>Telefon</h3>
-            <a href="tel:+4922862938060">+49 228 629 380 60</a>
-          </div>
-
-          <div class="contact-card">
-            <span class="contact-icon" aria-hidden="true">📅</span>
-            <h3>Termin</h3>
-            <p>Buchen Sie direkt ein kostenloses Erstgespräch.</p>
-            <a href="https://nozilla.de/kontakt/termin-anfragen/" target="_blank" rel="noopener" class="btn">Termin anfragen</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- WORKSHOP ANFRAGEN -->
-    <section class="section-workshop-anfragen section-yellow">
-      <div class="container">
-        <h2>Workshop anfragen</h2>
-        <h3>Interesse an einem maßgeschneiderten Workshop für Ihre Organisation?</h3>
-        <p>Wir beraten Sie unverbindlich zu den Möglichkeiten und erstellen ein individuelles Angebot.</p>
-        <div class="btn-row">
-          <a href="https://nozilla.de/kontakt/termin-anfragen/" target="_blank" rel="noopener" class="btn">Kostenloses Vorgespräch buchen</a>
-          <a href="mailto:contact@nozilla.de" class="btn btn-outline">E-Mail schreiben</a>
         </div>
       </div>
     </section>

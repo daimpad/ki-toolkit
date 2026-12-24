@@ -17,18 +17,55 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* PAGE-SPECIFIC */
-    .ausprobieren-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .ausprobieren-grid img { width: 100%; border-radius: 14px; border: 3px solid var(--black); box-shadow: var(--shadow); }
-    @media (max-width: 980px) { .ausprobieren-grid { grid-template-columns: 1fr; gap: 24px; } }
+    main > section { padding: 84px 0 80px; background: var(--white); }
+    main > section.gray { background: var(--gray); }
+    main > section.wichtig { padding-top: 57px; background: #ffeeef; }
+    main > section.konzept { background: var(--white) url('../svg/Tisch-4.svg') no-repeat left -4% top 5% / contain; }
+    .konzept-lead { font-family: 'Aleo', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.3; color: var(--black); padding-bottom: 10px; }
+    .box + .box { margin-top: 60px; }
 
-    /* PRINZIPIEN CARDS */
-    .prinzip-card { background: var(--white); border: 3px solid var(--black); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .prinzip-bar { height: 7px; flex-shrink: 0; }
-    .prinzip-body { padding: 22px 24px 26px; flex: 1; }
-    .prinzip-body h3 { font-size: 20px; margin-bottom: 10px; }
-    .prinzip-body p { font-size: 15px; color: var(--dark); margin: 0; line-height: 1.6; }
-    .prinzip-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 50px; color: var(--white); margin-bottom: 10px; }
+    .box ul { padding-left: 1em; line-height: 1.41; }
+    .box .absaetze { margin-top: 20px; }
+    .absaetze li + li { margin-top: 1em; }
+    .box li a { font-weight: 600; text-decoration: underline; }
+    .box ul + p { margin-top: 1em; }
+    .box .einzug { padding-left: 40px; }
+
+    /* KARTEN */
+    .karten .page-title { margin-bottom: 20px; }
+    .karten-intro { text-align: center; }
+    .kartenliste { max-width: 600px; margin: 42px auto 93px; }
+    .kartenliste h3 { font-size: 30px; margin-bottom: 35px; }
+    .karte + h3 { margin-top: 66px; }
+    .karte { display: grid; grid-template-columns: 125px 1fr; gap: 33px; align-items: start; }
+    .karte + .karte { margin-top: 26px; }
+    .karte h4 { font-size: 19px; }
+    .karte p { font-size: 14px; }
+    .karte .playcard { border-radius: 14px; }
+    .karte blockquote { margin: 30px 0; border-left: 4px solid var(--black); padding-left: 20px; font-size: 18px; line-height: 1.1; }
+    .karte ul { padding-left: 1em; line-height: 1.3; }
+    .karte p:has(+ ul) { margin-bottom: 0; }
+    .board { width: 572px; margin: 30px auto; }
+
+    @media (max-width: 1279px) {
+      main > section.konzept { background-image: none; }
+    }
+    @media (max-width: 767px) {
+      main > section, main > section.wichtig { padding: 56px 0; }
+      .konzept-lead { font-size: 20px; }
+      .box + .box { margin-top: 32px; }
+      .box .einzug { padding-left: 16px; }
+      .karten .page-title { margin-bottom: 16px; }
+      .karten-intro { text-align: left; }
+      .kartenliste { margin: 32px auto 56px; }
+      .kartenliste h3 { font-size: 24px; margin-bottom: 20px; }
+      .karte + h3 { margin-top: 48px; }
+      .karte { grid-template-columns: 1fr; gap: 20px; }
+      .karte + .karte { margin-top: 40px; }
+      .karte .playcard { width: 125px; }
+      .karte blockquote { margin: 12px 0 16px; padding-left: 16px; }
+      .board { width: calc(100% - 10px); margin: 24px 0 32px; }
+    }
   </style>
 </head>
 <body>
@@ -53,248 +90,258 @@
   </div>
 </header>
 
-<main id="main-content">
+  <main id="main-content">
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="container">
-      <h1>Methode</h1>
-      <p>Hintergrund, Konzept und wissenschaftliche Grundlagen des KI-Toolkits</p>
-    </div>
-  </section>
+    <section class="page-hero">
+      <div class="container-wide"><h1>Methode</h1></div>
+    </section>
 
-  <!-- GRUNDPRINZIPIEN -->
-  <section>
-    <div class="container">
-      <div class="three-col">
+    <section class="konzept">
+      <div class="container">
+        <h2 class="page-title">Konzept</h2>
+        <div class="box">
+          <p class="konzept-lead">Die Entwicklung von KI-Technologie findet in geschlossenen Expertenzirkeln statt. Für die meisten Menschen bleibt KI eine abstrakte „Blackbox“ – schwer verständlich und noch schwerer mitzugestalten.</p>
+        </div>
+        <div class="box">
+          <h3>Von der Nutzung zur Mitgestaltung</h3>
+          <p>Diese Lücke führt zu einem Problem: Wenn die Menschen, die eine Technologie nutzen sollen, nicht an deren Gestaltung beteiligt sind, laufen wir Gefahr, Lösungen zu entwickeln, die an den realen Bedürfnissen vorbeigehen oder wichtige gesellschaftliche Werte missachten. Hier setzt das KI-Toolkit an. Es basiert auf der Überzeugung, dass Technologieentwicklung ein demokratischer Prozess sein muss. Das Toolkit dient als „methodische Brücke“ zwischen Laien und Expert*innen.</p>
+          <p>Es übersetzt komplexe technische Konzepte in ein greifbares, spielerisches Format und ermöglicht so eine echte Ko-Kreation auf Augenhöhe. Das KI-Toolkit ist ein moderierter Workshop-Prozess, der ein physisches (oder digitales) Kartenset als zentrales Werkzeug nutzt.</p>
+          <p>In einer kleinen, diversen Gruppe werden die Teilnehmenden in etwa 90 Minuten bis 3 Stunden, Schritt für Schritt von einem vagen Problem zu einem konkreten, reflektierten KI-Konzept geleitet.</p>
+          <h3>Von Abstrakt zu Konkret</h3>
+          <p>Die Methode zerlegt die komplexe „Blackbox KI“ in verständliche Bausteine, die als Kartenstapel repräsentiert werden. Anstatt über abstrakte Algorithmen zu sprechen, diskutiert das Team über greifbare Funktionen und deren Auswirkungen.</p>
+          <h3>Vom Problem zum Konzept</h3>
+          <p>Ziel dieser Methode ist es nicht, fertigen Code zu schreiben oder komplexe Architekturen zu entwerfen. Das Ziel ist ein gemeinsames Verständnis und ein robuster Konzept-Prototyp. Am Ende eines Workshops hält jedes Team eine visualisierte, ganzheitliche Idee in Händen – oft in Form eines Storyboards.</p>
+          <p>Dieses Konzept beschreibt klar das gelöste Problem, die genutzte Datenlogik, die Interaktion zwischen Mensch und Maschine und die wichtigsten ethischen Überlegungen. Es ist die Grundlage für Pitches, Projektanträge oder die erste technische Spezifikation.</p>
+        </div>
+      </div>
+    </section>
 
-        <div class="prinzip-card">
-          <div class="prinzip-bar" style="background:#1A56A4;"></div>
-          <div class="prinzip-body">
-            <span class="prinzip-tag" style="background:#1A56A4;">Ko-Design</span>
-            <h3>Gemeinsam gestalten</h3>
-            <p>Physische Karten als soziale Objekte schaffen eine gemeinsame Sprache zwischen Laien und Expert:innen. Hands-on-Aktivitäten senken die Einstiegshürde und ermöglichen echte Ko-Kreation.</p>
+    <section class="gray">
+      <div class="container">
+        <h2 class="page-title">Hintergrund</h2>
+        <div class="box">
+          <p>Das KI-Toolkit greift auf mehrere wissenschaftliche Konzepte zurück, um eine Brücke zwischen Laien-Expertise und technologischem Design zu schlagen.</p>
+          <ul class="absaetze">
+            <li><strong>Co-Design und Hands-on-Activities (HoA)</strong><br>Im Kern ist das KI-Toolkit ein Instrument des Co-Designs, das auf dem Prinzip der „Hands-on-Activities“ basiert, dem „Denken mit den Händen“. Die physischen Karten fungieren als „soziale Objekte“, die eine gemeinsame Sprache zwischen Teilnehmenden mit heterogenem Vorwissen schaffen. Dieser Ansatz senkt die Hemmschwelle zur Kreativität und ermöglicht es, komplexe Systemideen schnell zu visualisieren und zu diskutieren, ohne auf technische Fachsprache angewiesen zu sein. Die Rolle der Entwickler*innen und Forscher*innen wandelt sich dabei von alleinigen Schöpfer*innen zu Moderator*innen eines kollaborativen Prozesses.</li>
+            <li><strong>Strukturierte Kreativität und Demystifizierung</strong><br>Das KI-Toolkit zerlegt den abstrakten Begriff „KI“ in einfache konzeptionelle Bausteine. Der Unterschied liegt in der Verschiebung der Leitfrage: Statt „Welches Ding soll smart werden?“ lautet sie nun „Welche Entscheidung soll unterstützt werden und auf Basis welcher Datenmuster?“. Dieser Fokus auf die Logik von <em>Daten → Mustererkennung (Lernziel) → Interaktion/Nutzen</em> macht die Funktionsweise von KI-Systemen für Laien nachvollziehbar und gestaltbar.</li>
+            <li><strong>Value-Sensitive Design (VSD)</strong><br>Das KI-Toolkit integriert ethische Reflexion in den frühesten Phasen des Designprozesses und folgt damit den Prinzipien des Value-Sensitive Design. VSD besagt, dass menschliche Werte wie Fairness, Autonomie und Datenschutz von Beginn an proaktiv in die Technikgestaltung einfließen müssen. Das KI-Toolkit setzt dies durch die Reflexions-Karten praktisch um. Fragen zu Bias, Nachvollziehbarkeit und Datenschutz sind somit kein nachträglicher Prüfschritt, sondern ein Bestandteil der Ideenfindung.</li>
+            <li><strong>Herkunft: Tiles</strong><br>Das KI-Toolkit baut auf den <a href="https://www.tilestoolkit.io/" target="_blank" rel="noopener">Tiles-Karten</a> auf. Das Kartenset entstand an der NTNU in Trondheim und hilft Laien, Ideen für das Internet der Dinge zu entwerfen. Beschrieben ist es in: Mora, Gianni und Divitini, <a href="https://doi.org/10.1145/3064663.3064699" target="_blank" rel="noopener">Tiles: A Card-based Ideation Toolkit for the Internet of Things</a> (DIS 2017). Tiles steht unter der <a href="../lizenz-tiles.txt">MIT-Lizenz</a>, Copyright (c) 2019 Tiles Technologies AS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="karten">
+      <div class="container">
+        <h2 class="page-title">Die Karten</h2>
+        <p class="karten-intro">Die Karten sind die zentralen Bausteine des KI-Toolkits. Sie machen abstrakte KI-Konzepte greifbar. Jede Karte repräsentiert eine wichtige Entscheidung im Designprozess.</p>
+
+        <div class="kartenliste">
+          <h3>Kontext</h3>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-10.svg" alt="" width="560.46" height="747.17" loading="lazy">
+            <div>
+              <h4>Persona</h4>
+              <blockquote>Geben der Idee ein Gesicht und erinnern uns daran, für wen wir designen.</blockquote>
+              <p><strong>Beispiele:</strong> Bürger:in, Patient:in, Schüler:in, Landwirt:in, Stadtplaner:in, Sachbearbeiter:in, Ärztin, Logistiker, Entwickler:in, Fabrikarbeiter:in, Manager:in.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-11.svg" alt="" width="558.27" height="748.19" loading="lazy">
+            <div>
+              <h4>Szenario</h4>
+              <blockquote>Definieren das Spielfeld.</blockquote>
+              <p><strong>Beispiele:</strong> Smart City, Gesundheit &amp; Pflege, Bildung &amp; Lernen, Mobilität &amp; Logistik, Umwelt &amp; Landwirtschaft, Produktion (Industrie 4.0), Verwaltung (GovTech), Finanzen &amp; Versicherung, Retail &amp; E-Commerce, Kultur &amp; Medien.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-12.svg" alt="" width="558.25" height="747.92" loading="lazy">
+            <div>
+              <h4>Mission</h4>
+              <blockquote>Legt das übergeordnete Ziel oder den angestrebten Wert der Idee fest.</blockquote>
+              <p><strong>Beispiele:</strong> Autonomie steigern, Effizienz verbessern, Ressourcen schonen, Sicherheit erhöhen, Lernen erleichtern, Zugang vereinfachen, Transparenz schaffen, Nachhaltigkeit fördern.</p>
+            </div>
+          </article>
+          <h3>Input, Motor, Output</h3>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-13.svg" alt="" width="560.5" height="748.44" loading="lazy">
+            <div>
+              <h4>Datenquellen</h4>
+              <blockquote>Zeigen an, mit welchen Daten die KI arbeitet.</blockquote>
+              <p><strong>Beispiele:</strong> Bilder (Fotos, Satellitenbilder), Video (Kamera-Stream), Audio (Sprache, Geräusche), Text (Dokumente, E-Mails, Social Media), Tabellendaten (Statistiken, Excel), Sensordaten (Temperatur, Bewegung, GPS), Nutzer-Input (Klicks, Formulareingaben).</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-14.svg" alt="" width="560.16" height="752.3" loading="lazy">
+            <div>
+              <h4>Interaktion</h4>
+              <blockquote>Beschreibt, wie der Mensch das KI-Ergebnis auf einer digitalen Oberfläche erhält.</blockquote>
+              <p><strong>Beispiele:</strong> Dashboard (Grafiken, Karten), App-Benachrichtigung (Push), Chatbot / Sprachassistent, Text-Zusammenfassung, E-Mail-Entwurf, API (Schnittstelle zu anderer Software), Visuelle Markierung (z.&nbsp;B. Rahmen um erkanntes Objekt).</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-18.svg" alt="" width="558.1" height="749.29" loading="lazy">
+            <div>
+              <h4>Interaktion</h4>
+              <blockquote>Beschreibt die physischen Schnittstellen.</blockquote>
+              <p><strong>Beispiele: Input:</strong> Kamera, Mikrofon, Taster, GPS-Modul, Ultraschall-Sensor.<br><strong>Output:</strong> LED (Statuslicht), Display (Textanzeige), Lautsprecher (Audio-Warnung), Motor / Servo, Greifer (einfache Robotik), Schloss.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-17.svg" alt="" width="560.07" height="749.43" loading="lazy">
+            <div>
+              <h4>KI-Lernziel</h4>
+              <blockquote>Definiert die Kernfähigkeit der KI.</blockquote>
+              <p><strong>Beispiele:</strong> <em>Klassifikation</em> (Etwas kategorisieren, z.&nbsp;B. „Spam/Kein Spam“, „Hund/Katze“) – <em>Prognose</em> (Einen Wert vorhersagen, z.&nbsp;B. „Temperatur morgen“, „Verkaufszahlen“) – <em>Generierung</em> (Etwas Neues erschaffen, z.&nbsp;B. „Text schreiben“, „Bild malen“) – <em>Erkennung</em> (Etwas finden, z.&nbsp;B. „Objekte im Bild“, „Anomalie im Datenstrom“) – <em>Empfehlung</em> (Etwas vorschlagen, z.&nbsp;B. „Nächstes Lied“, „Passendes Produkt“) – <em>Clustering</em> (Dinge gruppieren, z.&nbsp;B. „Kundensegmente finden“)</p>
+            </div>
+          </article>
+          <h3>Reflexion</h3>
+          <article class="karte">
+            <img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="" width="558.42" height="752.37" loading="lazy">
+            <div>
+              <h4>Reflexion</h4>
+              <blockquote>Dient der Auseinandersetzung mit kritischen Themen.</blockquote>
+              <p><strong>Beispiele:</strong></p>
+              <ul>
+                <li>Fairness &amp; Bias (Wird jemand systematisch benachteiligt?)</li>
+                <li>Erklärbarkeit (XAI) (Können wir verstehen, warum die KI so entscheidet?)</li>
+                <li>Datenschutz (DSGVO) (Sind die Daten sicher und die Nutzung legitim?)</li>
+                <li>Transparenz (Weiß der Nutzer, dass er mit einer KI interagiert?)</li>
+                <li>Robustheit (Funktioniert die KI auch bei Störungen oder falschen Inputs?)</li>
+                <li>Nachhaltigkeit (Wie viel Energie verbraucht das Training/der Betrieb?)</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="page-title">Das Karten-Board</h2>
+        <p class="karten-intro">Das Karten-Board ist die zentrale Arbeitsfläche während des Workshops. Es dient als visuelle Anleitung, die das Team durch die einzelnen Schritte des Prozesses führt.</p>
+        <img class="frame board" src="../pics/karten-board.png" alt="Das Karten-Board mit den Feldern Kontext, Input, Motor, Output, Storyboard, Reflexion, Redesign und Elevator Pitch" width="910" height="1287" loading="lazy">
+        <p class="karten-intro">Die ausgewählten Karten werden in den dafür vorgesehenen Zonen platziert. Dadurch wird die entwickelte Idee für alle im Team sichtbar und strukturiert. Der „Storyboard“-Bereich dient abschließend dazu, das Konzept als Drehbuch zu skizzieren und die Anwendungsgeschichte zu erzählen sowie den Pitch vorzubereiten.</p>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <h2 class="page-title">Stärken</h2>
+        <div class="box">
+          <h3>I. Komplexitätsreduktion</h3>
+          <p>Das KI-Toolkit kann helfen, den „magischen“ Charakter von KI zu dekonstruieren und sie in kleinere Einheiten und ein verständliches Vokabular zu überführen. Diese Zerlegung entspricht kognitiven Chunking-Prinzipien und reduziert cognitive load, ein wichtiger Faktor bei der Arbeit vor allem mit älteren Erwachsenen, die möglicherweise weniger technische Vorerfahrung haben.</p>
+          <p>Die sequenzielle Prozessstruktur (7 Phasen) schafft einen geführten Entdeckungsprozess, der schrittweise Komplexität aufbaut. Dies steht im Gegensatz zu überfordernden „offenen“ Workshops und entspricht bewährten Praktiken im <em>scaffolded learning</em>.</p>
+        </div>
+        <div class="box">
+          <h3>II. Demokratisierung von Gestaltung</h3>
+          <p>Das Toolkit folgt zentralen Co-Design-Prinzipien:</p>
+          <p class="einzug"><strong>Symmetrische Handlungsfähigkeit</strong><br>Durch die Externalisierung von Wissen auf physischen Karten wird technisches Expertentum temporär neutralisiert. Alle Teilnehmenden, unabhängig von Bildungshintergrund oder digitaler Literalität, können Karten kombinieren, diskutieren und visualisieren. Dies adressiert das in der Forschung dokumentierte Problem asymmetrischer Machtverhältnisse zwischen Designern und Nutzenden.</p>
+          <p class="einzug"><strong>Niedrigschwellige Artikulation</strong><br>Die haptische, spielerische Natur der Methode ermöglicht die Artikulation von Bedürfnissen ohne Abhängigkeit von verbaler Eloquenz oder technischem Vokabular. Dies ist besonders relevant für heterogene Gruppen und entspricht dem Prinzip der „Hands-on-Activities“, das sich in der partizipativen Forschung mit älteren Menschen als effektiv erwiesen hat.</p>
+        </div>
+        <div class="box">
+          <h3>III. Ethik als integraler Bestandteil von digitalen Technologien</h3>
+          <p>Die Ethik-Reflexionsphase (Phase 6) ist ein wichtiger Prozessschritt. Sie verschiebt ethische Überlegungen von einem nachgelagerten „Add-on“ zu einem zentralen Designschritt. Dies entspricht der Forderung nach „Ethics by Design“ und steht im Gegensatz zu technikzentrierten Ansätzen, die Wertfragen marginalisieren.</p>
+          <p>Die vereinfachte Darstellung auf Karten übersetzt abstrakte Konzepte in diskutierbare Dimensionen und erfüllt damit eine zentrale Anforderung des <em>Value sensitive design</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="page-title">Limitierungen</h2>
+        <div class="box">
+          <h3>I. Die Illusion technischer Machbarkeit</h3>
+          <p>Eine fundamentale Spannung besteht zwischen der Niedrigschwelligkeit der Ideation und der Hochschwelligkeit der Implementation. Das Toolkit generiert Konzepte, deren tatsächliche technische Realisierung möglicherweise erhebliche Ressourcen, Expertise und Zeit erfordert. Die Methode liefert Konzeptprototypen. Das sollte klar kommuniziert werden.</p>
+          <p><strong>Risiko enttäuschter Erwartungen</strong><br>Wenn die im Workshop entwickelten Ideen nicht in tatsächliche Produkte münden – und die Forschung zeigt, dass dies häufig der Fall ist – kann dies zu Frustration und Zynismus gegenüber partizipativen Prozessen führen. Deshalb die Warnung vor „leerer Partizipation“: Ohne klare Kommunikation über die Grenzen der Mitgestaltung und ohne verbindliche Implementierungszusagen droht das Toolkit zu einem Instrument symbolischer, nicht substanzieller Beteiligung zu werden.</p>
+        </div>
+        <div class="box">
+          <h3>II. Epistemische Vereinfachung und Verzerrung</h3>
+          <p>Die Kartenkategorien sind notwendigerweise reduktionistisch. Reale KI-Systeme existieren in komplexen soziotechnischen Gefügen, die sich nicht vollständig innerhalb eines einfachen Toolkits abbilden lassen.</p>
+          <p><strong>Lernziel-Karten als exemplarisches Problem</strong><br>Die Reduktion maschinellen Lernens auf zu wenige Kategorien (Klassifikation, Prognose, Generierung, Erkennung, Empfehlung, Clustering) verschleiert die technische Komplexität, algorithmische Vielfalt und die oft hybriden Architekturen realer KI-Systeme. Dies könnte zu naiven Konzepten führen, die technisch nicht umsetzbar sind.</p>
+          <p><strong>Gefahr der „Gamification“ ernster Probleme</strong><br>Die spielerische Ästhetik könnte dazu führen, dass die existenziellen ethischen Dimensionen von KI (Bias, Diskriminierung, Autonomieverlust u.&nbsp;v.&nbsp;m.) trivialisiert werden.</p>
+        </div>
+        <div class="box">
+          <h3>III. Fehlende Situierung in Machtstrukturen</h3>
+          <p>Das Toolkit operiert auf der Mikro-Ebene individueller Workshops, ignoriert jedoch die Makro-Ebene struktureller Machtasymmetrien in der KI-Industrie. Auch wenn ältere Menschen in einem Workshop Ideen entwickeln: Wer entscheidet letztendlich, welche Ideen umgesetzt werden? Wer kontrolliert die Daten? Wer profitiert ökonomisch?</p>
+          <p>Die Kritische Gerontologie würde hier einwenden: Ohne Adressierung dieser strukturellen Fragen bleibt Partizipation kosmetisch. Das Toolkit enthält keine Mechanismen zur Machtkontrolle oder -umverteilung nach dem Workshop.</p>
+        </div>
+        <div class="box">
+          <h3>IV. Problematische Voraussetzungen</h3>
+          <p>Das Toolkit setzt implizit voraus:</p>
+          <p><strong>Sprachliche Kompetenz</strong><br>Trotz Haptik erfordern die Phasen verbale Diskussion und Argumentation. Menschen mit sprachlichen Einschränkungen (z.&nbsp;B. Aphasie nach Schlaganfall) oder nicht-deutscher Muttersprache könnten benachteiligt sein.</p>
+          <p><strong>Gruppenkompatibilität</strong><br>Die Methode funktioniert nur, wenn die Gruppendynamik positiv ist. Dominante Teilnehmende können den Prozess kapern, während introvertierte marginalisiert werden. Hier fehlen explizite Moderationshinweise.</p>
+          <p><strong>Zeit</strong><br>Die vorgeschlagene Minimalzeit von 90 Minuten ist für einen so komplexen Prozess ambitioniert bzw. voraussetzungsreich. Die Forschung zu partizipativen Projekten mit z.&nbsp;B. älteren Menschen betont die Notwendigkeit längerer Zeiträume, häufiger Pausen und iterativer Prozesse. Dies gilt es bei der Ausgestaltung des Workshops zu bedenken.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wichtig">
+      <div class="container">
+        <h2 class="page-title">Wichtig!</h2>
+        <div class="box">
+          <h3>Folgende Szenarien sind nicht das Ziel des KI-Toolkits</h3>
+          <ul>
+            <li>KI als Pflicht im Pitch oder Story oder als „Showcase um jeden Preis“<br>→ verfehlt die Möglichkeit KI nicht zu nutzen.</li>
+            <li>Überfrachtete Hardware und Robotik (Kamera-Gimbals, mobile Plattformen)<br>→ Kosten/Nutzen kippen.</li>
+            <li>„Black-box-Pitches“ ohne plausible Datenbestände, Label-Plan oder Governance<br>→ methodisch unsauber.</li>
+          </ul>
+          <p>Das KI-Toolkit sollte nicht als Stand-alone-Lösung, sondern als Einstiegsmodul in einen längerfristigen, ressourcenintensiven Co-Design-Prozess verstanden werden.</p>
+          <p>Seine wahre Stärke entfaltet es als Katalysator für Dialog und Bewusstseinsbildung.<br>Nicht um strittigen KI-Einsatz zu kaschieren!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <h2 class="page-title">Tipps zur Durchführung</h2>
+        <div class="box">
+          <h3>0. Grundsätzliches</h3>
+          <ul>
+            <li>Keine Methode ist für alle gleich gut. Zu viele Einschränkungen können die Sicht der Workshopteilnehmer*innen beeinträchtigen. Andererseits braucht es ein Mindestmaß an Struktur und inspirierenden Beispielen. Deshalb macht es Sinn, diese Methode soweit möglich, an die Teilnehmer*innen und ihre Kontexte anzupassen – ob Verwaltung, Bildung, Zivilgesellschaft oder Wirtschaft. Bereits das Durchsuchen der Karten ohne strikte Anleitung könnte ein ausreichender Anreiz für kritisches und gemeinschaftliches Denken sein.</li>
+            <li>Manche Workshopteilnehmer*innen werden empfindlicher gegenüber Stress und Zeitdruck sein. Ebenso verhält es sich mit Einschränkungen: Einige können diese als störend empfinden, während sich andere nach mehr Struktur wünschen.</li>
+          </ul>
+          <h3>I. Anpassungen</h3>
+          <ul>
+            <li>Karten in Großdruck (mindestens 18pt)</li>
+            <li>Glossar mit Alltagssprache-Übersetzungen technischer Begriffe, visuelle Piktogramme ergänzend zum Text, Beispiel-Karten mit konkreten Szenarien statt abstrakter Kategorien.</li>
+            <li>Optionen für individuelle, schriftliche oder asynchrone Beiträge für Menschen, denen die Gruppensituation nicht liegt.</li>
+            <li>Die 90-Minuten-Version sollte als „Sprint“-Format verstanden werden, ergänzt durch ein „Deep-Dive“-Format über mehrere Sitzungen.</li>
+          </ul>
+          <h3>II. Integration einer Machtkritik</h3>
+          <ul>
+            <li>Vor Workshop-Beginn schriftliche Fixierung, welche Entscheidungen tatsächlich von den Teilnehmenden beeinflusst werden können und welche bereits gesetzt sind. Dies adressiert die Warnung vor symbolischer Partizipation.</li>
+            <li>Explizite Diskussion über Budgets und Timelines. Wenn Partizipation ernst gemeint ist, müssen Ressourcen für die Umsetzung der Ergebnisse bereitgestellt werden.</li>
+          </ul>
+          <h3>III. Explizite Moderationsrichtlinien</h3>
+          <ul>
+            <li>Techniken zur Sicherstellung, dass alle Stimmen gehört werden (z.&nbsp;B. „stummes Brainstorming“ mit Post-its vor verbaler Diskussion).</li>
+            <li>Konfliktmoderation: Umgang mit Meinungsverschiedenheiten oder dominanten Persönlichkeiten.</li>
+            <li>Strukturierte Pausen alle 45 Minuten, informelle Kaffeepausen als Beziehungsaufbau-Gelegenheiten.</li>
+          </ul>
+          <h3>IV. Theoretische Einbettung und Reflexivität</h3>
+          <ul>
+            <li>Toolkit-Dokumentation: Explizite Darstellung der theoretischen Grundlagen (VSD, Co-Design, Boundary Objects etc.) im Begleitmaterial, nicht nur als implizite Designentscheidungen.</li>
+            <li>Reflexionsprotokoll: Template für Moderatoren zur Dokumentation von Prozessbeobachtungen, Machtverhältnissen, entstandenen Spannungen – als Grundlage für kontinuierliche Methodenverbesserung.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="container-wide">
+        <h2>KI-Toolkit ausprobieren</h2>
+        <div class="try-grid">
+          <img class="frame" src="../svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
+          <div class="try-text">
+            <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
+            <p>Sie können das Toolkit als Online-Version direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+            <div class="btn-row">
+              <a href="../download/" class="btn btn-black">herunterladen</a>
+              <a href="../ki-toolkit-online/" class="btn">online testen</a>
+            </div>
           </div>
         </div>
-
-        <div class="prinzip-card">
-          <div class="prinzip-bar" style="background:#15803D;"></div>
-          <div class="prinzip-body">
-            <span class="prinzip-tag" style="background:#15803D;">Entmystifizierung</span>
-            <h3>KI begreifbar machen</h3>
-            <p>Die „Blackbox KI" wird in verständliche Bausteine zerlegt. Teilnehmer:innen diskutieren konkrete Funktionen und Auswirkungen – nicht abstrakte Algorithmen oder Fachbegriffe.</p>
-          </div>
-        </div>
-
-        <div class="prinzip-card">
-          <div class="prinzip-bar" style="background:#374151;"></div>
-          <div class="prinzip-body">
-            <span class="prinzip-tag" style="background:#374151;">Value-Sensitive Design</span>
-            <h3>Werte von Anfang an</h3>
-            <p>Ethische Reflexion ist kein nachgelagerter Schritt, sondern gleichwertiger Designparameter. Fairness, Transparenz und Datenschutz entstehen im Konzept – nicht erst in der Umsetzung.</p>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- KONZEPT -->
-  <section>
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-24">Konzept</h2>
-        <p style="font-size:20px; font-weight:600; font-family:'Aleo',serif; margin-bottom:1.5em;">Die Entwicklung von KI-Technologie findet in geschlossenen Expertenzirkeln statt. Für die meisten Menschen bleibt KI eine abstrakte „Blackbox" – schwer verständlich und noch schwerer mitzugestalten.</p>
-
-        <h3 class="mb-8">Von der Nutzung zur Mitgestaltung</h3>
-        <p>Das KI-Toolkit überbrückt die Kluft zwischen Laien und Expert:innen. Es übersetzt komplexe Konzepte in greifbare, spielerische Formate und ermöglicht so Ko-Kreation. In 90 Minuten bis 3 Stunden entwickeln diverse Kleingruppen konkrete KI-Ideen.</p>
-
-        <h3 class="mb-8">Von Abstrakt zu Konkret</h3>
-        <p>Die „Blackbox KI" wird in verständliche Bausteine zerlegt, die als Kartenstapel dargestellt werden. Die Diskussion dreht sich um konkrete Funktionen und ihre Auswirkungen – nicht um abstrakte Algorithmen.</p>
-
-        <h3 class="mb-8">Vom Problem zum Konzept</h3>
-        <p>Ziel ist ein gemeinsam erarbeiteter Konzept-Prototyp: eine visualisierte, ganzheitliche Idee (oft als Storyboard), die das gelöste Problem, die Datenlogik, die Mensch-Maschine-Interaktion und ethische Überlegungen beschreibt.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HINTERGRUND -->
-  <section>
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-24">Hintergrund</h2>
-        <p>Das wissenschaftliche Fundament des Toolkits basiert auf drei Konzepten:</p>
-
-        <h3 class="mb-8 mt-24">Co-Design &amp; Hands-on-Activities (HoA)</h3>
-        <p>Physische Karten als soziale Objekte schaffen eine gemeinsame Sprache zwischen Fachleuten und Laien. Hands-on-Aktivitäten mit greifbaren Artefakten senken die Einstiegshürde und fördern kreatives Denken, weil Teilnehmer*innen durch Anfassen, Verschieben und Kombinieren von Karten abstrakte KI-Konzepte intuitiv begreifen.</p>
-
-        <h3 class="mb-8 mt-24">Value-Sensitive Design (VSD)</h3>
-        <p>Die Methode integriert ethische Reflexion direkt in den Designprozess. Karten wie „Fairness", „Transparenz" oder „Datenschutz" sind keine nachträglichen Checklisten, sondern gleichwertige Gestaltungsparameter – so entstehen Ideen, die von Anfang an gesellschaftliche Werte berücksichtigen.</p>
-
-        <h3 class="mb-8 mt-24">Partizipatives Design</h3>
-        <p>Nutzende sind keine passiven Konsument*innen, sondern aktive Mitgestalter*innen. Das Toolkit gibt ihnen eine Sprache und Struktur, um fundierte Meinungen zu KI-Konzepten zu entwickeln und diese in den Designprozess einzubringen – unabhängig von technischem Vorwissen.</p>
-
-        <h3 class="mb-8 mt-24">Herkunft: Tiles</h3>
-        <p>Das KI-Toolkit baut auf den <a href="https://www.tilestoolkit.io/" target="_blank" rel="noopener">Tiles-Karten</a> auf. Das Kartenset entstand an der NTNU in Trondheim und hilft Laien, Ideen für das Internet der Dinge zu entwerfen. Beschrieben ist es in: Mora, Gianni und Divitini, <a href="https://doi.org/10.1145/3064663.3064699" target="_blank" rel="noopener">Tiles: A Card-based Ideation Toolkit for the Internet of Things</a> (DIS 2017). Tiles steht unter der <a href="../lizenz-tiles.txt">MIT-Lizenz</a>, Copyright (c) 2019 Tiles Technologies AS.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIE KARTEN -->
-  <section>
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-24">Die Karten</h2>
-        <p>Das KI-Toolkit besteht aus verschiedenen Kartentypen, die unterschiedliche Aspekte eines KI-Systems repräsentieren. Jede Karte steht für einen Baustein, den Teilnehmer*innen kombinieren und diskutieren können.</p>
-
-        <h3 class="mb-16 mt-32">Kontext</h3>
-        <p>Kontext-Karten beschreiben Einsatzszenarien und Umgebungen: Wo und für wen soll die KI-Lösung entwickelt werden? Sie helfen dabei, den konkreten Anwendungsfall zu definieren und mögliche Betroffene zu identifizieren.</p>
-
-        <h3 class="mb-16 mt-24">Input, Motor, Output</h3>
-        <p>Diese Karten zerlegen die KI in drei Bausteine. Der Input zeigt, mit welchen Daten sie arbeitet und wie sie erfasst werden (Datenquellen und physische Interaktion). Der Motor beschreibt ihre Kernfähigkeit (KI-Lernziel), etwa Klassifikation, Prognose oder Generierung. Der Output legt fest, wie das Ergebnis beim Menschen ankommt, digital oder physisch.</p>
-
-        <h3 class="mb-16 mt-24">Reflexion</h3>
-        <p>Reflexions-Karten regen zur kritischen Auseinandersetzung an: Welche Werte werden durch das System gestärkt oder verletzt? Wie werden Entscheidungen getroffen? Diese Karten sind kein Anhang, sondern ein integraler Teil des Designprozesses.</p>
-
-        <div class="mt-32">
-          <img src="../pics/karten-board.png" alt="Das KI-Toolkit Kartenboard" style="width:100%; border-radius:12px; border:3px solid var(--black); box-shadow:var(--shadow);" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STÄRKEN -->
-  <section>
-    <div class="container">
-      <h2 class="mb-32 text-center">Stärken</h2>
-      <div class="three-col">
-        <div class="card">
-          <h4>Geringe Einstiegshürden</h4>
-          <p>Das Toolkit erfordert keinerlei technisches Vorwissen. Alle Teilnehmer*innen – unabhängig von Hintergrund oder Erfahrung – können sofort produktiv mitwirken.</p>
-        </div>
-        <div class="card">
-          <h4>Fokussierung auf Zielgruppe</h4>
-          <p>Durch die Persona-Karten und Kontext-Szenarien bleibt der Workshop stets auf die tatsächlichen Bedürfnisse der Nutzer*innen fokussiert – nicht auf technische Möglichkeiten.</p>
-        </div>
-        <div class="card">
-          <h4>Ethik als integraler Bestandteil</h4>
-          <p>Dank der Reflexions-Karten werden ethische Überlegungen nicht nachgelagert, sondern bereits während der Konzeptentwicklung eingebettet. Das führt zu robusteren und verantwortungsvolleren Ideen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIMITIERUNGEN -->
-  <section>
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-24">Limitierungen</h2>
-
-        <h4 class="mb-8">1. Die Breite reduziert die Tiefe</h4>
-        <p>Das Toolkit ist auf Breite ausgelegt: Es ermöglicht einer vielfältigen Gruppe, schnell viele verschiedene Ideen zu erkunden. Dies geht zwangsläufig auf Kosten der technischen Tiefe. Die entstehenden Konzepte sind Ausgangspunkte, keine fertigen Spezifikationen.</p>
-
-        <h4 class="mb-8 mt-24">2. Systematische Vereinfachung und Verzerrung</h4>
-        <p>Um KI greifbar zu machen, werden Komplexitäten reduziert. Bestimmte technische Nuancen oder aktuelle Forschungsergebnisse lassen sich nicht vollständig auf Karten abbilden.</p>
-
-        <h4 class="mb-8 mt-24">3. Primäre Orientierung in Richtung Mehrheitsentscheidungen</h4>
-        <p>Gruppenworkshops neigen dazu, Mehrheitsmeinungen zu stärken. Es bedarf einer aktiven Moderation, um sicherzustellen, dass auch Minderheitsperspektiven gehört und wertgeschätzt werden.</p>
-
-        <h4 class="mb-8 mt-24">4. Eingeschränkter Praxistransfer ohne Anschluss</h4>
-        <p>Ein KI-Toolkit-Workshop erzeugt Ideen und Bewusstsein. Die eigentliche Herausforderung – die Umsetzung dieser Ideen in funktionierende Systeme – erfordert anschließend die Einbindung von technischen Expert*innen und organisatorische Unterstützung.</p>
-
-        <h4 class="mb-8 mt-24">5. Fehlende Situierung in Machtstrukturen</h4>
-        <p>Das Toolkit operiert auf der Mikro-Ebene individueller Workshops, ignoriert jedoch die Makro-Ebene struktureller Machtasymmetrien in der KI-Industrie. Auch wenn ältere Menschen in einem Workshop Ideen entwickeln: Wer entscheidet letztendlich, welche Ideen umgesetzt werden? Wer kontrolliert die Daten? Wer profitiert ökonomisch?</p>
-        <p>Die Kritische Gerontologie würde hier einwenden: Ohne Adressierung dieser strukturellen Fragen bleibt Partizipation kosmetisch. Das Toolkit enthält keine Mechanismen zur Machtkontrolle oder -umverteilung nach dem Workshop.</p>
-
-        <h4 class="mb-8 mt-24">6. Problematische Voraussetzungen</h4>
-        <p>Das Toolkit setzt implizit voraus:</p>
-        <ul class="content-list mt-16">
-          <li><strong>Sprachliche Kompetenz:</strong> Trotz Haptik erfordern die Phasen verbale Diskussion und Argumentation. Menschen mit sprachlichen Einschränkungen (z. B. Aphasie nach Schlaganfall) oder nicht-deutscher Muttersprache könnten benachteiligt sein.</li>
-          <li><strong>Gruppenkompatibilität:</strong> Dominante Teilnehmende können den Prozess kapern, während introvertierte marginalisiert werden.</li>
-          <li><strong>Zeit:</strong> Die Minimalzeit von 90 Minuten ist für einen so komplexen Prozess ambitioniert. Längere Zeiträume, häufige Pausen und iterative Prozesse sind bei der Ausgestaltung zu bedenken.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- WICHTIG! YELLOW SECTION -->
-  <section class="section-yellow">
-    <div class="container">
-      <div class="section-box">
-        <h2 class="mb-16">Wichtig!</h2>
-        <p>Folgende Grenzen und Nicht-Ziele des KI-Toolkits sollte man im Blick behalten:</p>
-        <ul class="content-list mt-16">
-          <li>Das KI-Toolkit ersetzt keine technische Ausbildung oder Machine-Learning-Expertise.</li>
-          <li>Die erzeugten Konzepte sind Prototypen, keine produktionsreifen Systeme.</li>
-          <li>Es eignet sich nicht für hochspezialisierte technische Entscheidungen.</li>
-          <li>Es ist kein Ersatz für Nutzungsforschung oder umfassende Stakeholder-Analyse.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIPPS ZUR DURCHFÜHRUNG -->
-  <section>
-    <div class="container">
-      <h2 class="mb-32 text-center">Tipps zur Durchführung</h2>
-      <div class="three-col">
-        <div class="card">
-          <h4>Grundlagen</h4>
-          <p>Stellen Sie sicher, dass alle Teilnehmer*innen ein grundlegendes Verständnis von KI haben. Eine kurze Einführung (10–15 Minuten) zu Beginn des Workshops hilft, eine gemeinsame Ausgangsbasis zu schaffen.</p>
-        </div>
-        <div class="card">
-          <h4>Anleitung</h4>
-          <p>Gehen Sie vor dem Workshop die Karten durch und machen Sie sich mit den Begriffen vertraut. Die Anleitung enthält alle notwendigen Informationen zu Ablauf, Timing und Moderation.</p>
-        </div>
-        <div class="card">
-          <h4>Anpassung eines Szenarios</h4>
-          <p>Wählen Sie ein Szenario, das zu Ihrer Zielgruppe und dem Kontext Ihres Workshops passt. Ein spezifisches, greifbares Szenario führt zu fokussierteren und relevanteren Ergebnissen.</p>
-        </div>
-        <div class="card">
-          <h4>Tipps zur Diskussion</h4>
-          <p>Ermutigen Sie die Gruppen, unterschiedliche Perspektiven einzubringen. Achten Sie darauf, dass introvertierte Teilnehmer*innen ebenfalls zu Wort kommen. Stellen Sie offene Fragen, um die Diskussion zu vertiefen.</p>
-        </div>
-        <div class="card">
-          <h4>Machen Sie es zur Reflexion</h4>
-          <p>Reservieren Sie am Ende jeder Phase und insbesondere am Ende des Workshops Zeit für Reflexion. Die Reflexions-Karten sind besonders wertvoll, wenn Sie aktiv Fragen zur ethischen Dimension der Ideen stellen.</p>
-        </div>
-        <div class="card">
-          <h4>Anpassungen für die Gruppe</h4>
-          <p>Drucken Sie Karten in Großdruck (mindestens 18 pt). Legen Sie ein Glossar mit Alltagssprache und Piktogrammen bereit. Bieten Sie individuelle, schriftliche oder asynchrone Beiträge für Menschen an, denen die Gruppensituation nicht liegt.</p>
-        </div>
-        <div class="card">
-          <h4>Integration einer Machtkritik</h4>
-          <p>Halten Sie vor Beginn schriftlich fest, welche Entscheidungen die Teilnehmenden tatsächlich beeinflussen können und welche bereits gesetzt sind. Sprechen Sie offen über Budgets und Zeitpläne.</p>
-        </div>
-        <div class="card">
-          <h4>Moderation</h4>
-          <p>Beginnen Sie mit stummem Brainstorming auf Post-its, bevor gesprochen wird. Planen Sie alle 45 Minuten eine Pause ein und klären Sie, wie Sie mit Meinungsverschiedenheiten umgehen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KI-TOOLKIT AUSPROBIEREN -->
-  <section class="section-ausprobieren">
-    <div class="container">
-      <h2 class="mb-32 text-center">KI-Toolkit ausprobieren</h2>
-      <div class="ausprobieren-grid">
-        <div>
-          <img src="../svg/Tisch.svg" alt="KI-Toolkit Tisch mit Karten" loading="lazy">
-        </div>
-        <div>
-          <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
-          <p>Sie können das Toolkit als Online-Version direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
-          <div class="btn-row mt-24">
-            <a href="../download/" class="btn">herunterladen</a>
-            <a href="../ki-toolkit-online/" class="btn btn-outline">online testen</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
+  </main>
 
 <footer class="site-footer">
   <div class="container">
