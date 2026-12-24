@@ -117,41 +117,8 @@
     .outcome-body p { font-size: 15px; color: var(--dark); margin: 0; line-height: 1.6; }
 
     /* QUOTE */
-    .ws-quote {
-      border-left: 6px solid var(--yellow);
-      padding: 24px 32px;
-      background: var(--white);
-      border-radius: 0 14px 14px 0;
-      box-shadow: var(--shadow);
-    }
-    .ws-quote blockquote {
-      font-size: 20px; font-family: 'Aleo', serif; font-weight: 400;
-      font-style: italic; line-height: 1.55; color: var(--black);
-      margin: 0 0 12px; padding: 0;
-    }
-    .ws-quote cite { font-size: 14px; color: #888; font-style: normal; }
-    .ws-quote-link { font-size: 15px; color: var(--dark); margin-top: 12px; }
-    .ws-quote-link a { font-weight: 600; }
-
-    /* CTA SECTION */
-    .section-cta-ws { background: var(--yellow); }
-    .section-cta-ws h2 { margin-bottom: 16px; }
-    .section-cta-ws p { font-size: 18px; max-width: 600px; margin-bottom: 32px; }
-
-    /* AUSPROBIEREN */
-    .ausprobieren-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .ausprobieren-grid img { width: 100%; border-radius: 14px; border: 3px solid var(--black); box-shadow: var(--shadow); }
-
-    @media (max-width: 980px) {
-      .why-grid { grid-template-columns: 1fr; gap: 24px; }
-      .process-row { grid-template-columns: 1fr 1fr; gap: 32px; }
-      .process-step + .process-step::before,
-      .process-step::after { display: none; }
-      .ausprobieren-grid { grid-template-columns: 1fr; gap: 24px; }
-    }
     @media (max-width: 640px) {
       .process-row { grid-template-columns: 1fr; gap: 20px; }
-      .ws-quote { padding: 18px 20px; }
     }
   </style>
 </head>
@@ -337,14 +304,10 @@
     </div>
   </section>
 
-  <!-- TESTIMONIAL -->
+  <!-- BEISPIELE -->
   <section>
     <div class="container">
-      <div class="ws-quote">
-        <blockquote>„Erst als wir die Datenschutzbeauftragte mit der Persona-Karte ‚Rentnerin, kein Smartphone' konfrontiert haben, wurde uns klar: Ein Chatbot, der nur per App erreichbar ist, löst unser Problem nicht."</blockquote>
-        <cite>— Teilnehmerin aus dem Bürgeramt, Workshop Kreisstadt Nordtal</cite>
-      </div>
-      <p class="ws-quote-link"><a href="praxisbeispiele-verwaltung.html">Zur vollständigen Fallstudie →</a></p>
+      <p class="ws-quote-link">Wie ein Workshop ablaufen kann, zeigen drei erfundene <a href="praxisbeispiele.html">Beispielszenarien →</a></p>
     </div>
   </section>
 
@@ -396,7 +359,7 @@
       <nav class="footer-nav" aria-label="Footer Navigation 1">
         <a href="kontakt.html">Kontakt</a>
         <a href="ki-toolkit-online.html">Online-Tool</a>
-        <a href="../kartengenerator/">Kartengenerator</a>
+        <a href="kartengenerator/">Kartengenerator</a>
         <a href="praxisbeispiele.html">Praxisbeispiele</a>
       </nav>
       <nav class="footer-nav" aria-label="Footer Navigation 2">
@@ -405,10 +368,10 @@
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
       <div class="footer-badge">
-        <a href="#">
+        <a href="https://nozilla.de/ueber/arbeitsweise/manifest-ethischen-designs/" target="_blank" rel="noopener">
           <img src="svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
         </a>
-        <a href="#">We practice Ethical Design.</a>
+        <a href="https://nozilla.de/ueber/arbeitsweise/manifest-ethischen-designs/" target="_blank" rel="noopener">We practice Ethical Design.</a>
       </div>
     </div>
   </div>
