@@ -135,6 +135,21 @@ const kartenData = [
   },
   {
     "set": "Mission",
+    "titel": "Bürger:innenservice entlasten",
+    "beschreibung": "Wiederkehrende Anfragen automatisieren, Wartezeiten reduzieren, Tickets priorisieren."
+  },
+  {
+    "set": "Mission",
+    "titel": "Pflege-Doku vereinfachen",
+    "beschreibung": "Diktat → strukturierte Akte, weniger Klicks, mehr Zeit am Menschen."
+  },
+  {
+    "set": "Mission",
+    "titel": "ÖPNV in Echtzeit steuern",
+    "beschreibung": "Verspätungen vorhersagen, Anschlüsse sichern, Push-Infos am Halt."
+  },
+  {
+    "set": "Mission",
     "titel": "Anträge verständlich machen",
     "beschreibung": "Menschen verstehen, was in Bescheiden und Formularen steht. Erreicht, wenn sie den nächsten Schritt ohne Rückfrage kennen."
   },

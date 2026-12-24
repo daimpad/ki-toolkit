@@ -515,20 +515,36 @@
 (function () {
   'use strict';
 
+  // Die Farben des gedruckten Kartensatzes, damit eigene Karten dazu passen.
   const SET_COLORS = {
-    'Szenario':               '#1A56A4',
-    'Persona':                '#6B21A8',
-    'Mission':                '#BE185D',
-    'Datenquelle':            '#15803D',
-    'KI-Lernziel':            '#0E7490',
-    'Interaktion (Digital)':  '#C2410C',
-    'Interaktion (Physisch)': '#B91C1C',
-    'Ethik-Reflexion':        '#374151',
+    'Szenario':               '#4B4697',
+    'Persona':                '#FCC145',
+    'Mission':                '#E52525',
+    'Datenquelle':            '#55B791',
+    'KI-Lernziel':            '#010102',
+    'Interaktion (Digital)':  '#63BAE9',
+    'Interaktion (Physisch)': '#E49BC4',
+    'Ethik-Reflexion':        '#818282',
   };
 
   function color(set) {
     return SET_COLORS[set] || '#374151';
   }
+
+  // Kontrast einer Farbe zu Weiß nach WCAG. Ab 4,5 bleibt Schrift lesbar.
+  function kontrastZuWeiss(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => {
+      const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  }
+
+  const DUNKEL = '#111111';
+  // Titel auf der Farbfläche: weiß, auf hellen Farben dunkel.
+  const titelFarbe = c => (kontrastZuWeiss(c) >= 4.5 ? '#FFFFFF' : DUNKEL);
+  // Kategorie auf weißem Grund: in der Kartenfarbe, bei hellen Farben dunkel.
+  const typFarbe = c => (kontrastZuWeiss(c) >= 4.5 ? c : DUNKEL);
 
   if (typeof kartenData === 'undefined' || !kartenData.length) {
     document.querySelector('.page-hero p').textContent = 'Fehler beim Laden der Kartendaten. Bitte Seite neu laden.';
@@ -560,9 +576,10 @@
     const set = typSel.value;
     const c   = color(set);
     prevHeader.style.backgroundColor = c;
+    prevTitel.style.color  = titelFarbe(c);
     prevTitel.textContent  = titelIn.value  || 'Titel';
     prevTyp.textContent    = set;
-    prevTyp.style.color    = c;
+    prevTyp.style.color    = typFarbe(c);
     prevBeschr.textContent = beschrIn.value || 'Beschreibung erscheint hier…';
   }
 
@@ -591,9 +608,9 @@
     const c   = color(card.set);
     const cls = forPrint ? 'karte' : 'karte-screen';
     return `<div class="${cls}">
-      <div class="karten-header" style="background-color:${c}"><h1>${esc(card.titel)}</h1></div>
+      <div class="karten-header" style="background-color:${c}"><h1 style="color:${titelFarbe(c)}">${esc(card.titel)}</h1></div>
       <div class="karten-inhalt">
-        <div class="kategorie-text" style="color:${c}">${esc(card.set)}</div>
+        <div class="kategorie-text" style="color:${typFarbe(c)}">${esc(card.set)}</div>
         <div class="beschreibung">${esc(card.beschreibung)}</div>
       </div>
     </div>`;
@@ -690,9 +707,9 @@
       return `<div class="browse-thumb" data-set="${esc(card.set)}" data-titel="${esc(card.titel)}" data-beschr="${esc(card.beschreibung)}">
         <div class="browse-tooltip"><strong>${esc(card.titel)}</strong>${esc(card.beschreibung)}</div>
         <div class="karte-screen">
-          <div class="karten-header" style="background-color:${c}"><h1>${esc(card.titel)}</h1></div>
+          <div class="karten-header" style="background-color:${c}"><h1 style="color:${titelFarbe(c)}">${esc(card.titel)}</h1></div>
           <div class="karten-inhalt">
-            <div class="kategorie-text" style="color:${c}">${esc(card.set)}</div>
+            <div class="kategorie-text" style="color:${typFarbe(c)}">${esc(card.set)}</div>
             <div class="beschreibung">${esc(card.beschreibung)}</div>
           </div>
         </div>
