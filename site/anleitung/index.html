@@ -38,6 +38,7 @@
     .step ol, .step ul { padding-left: 44px; line-height: 1.6; }
     .step p + ol, .step p + ul { margin-top: -1em; }
     .step code { padding: 1px 4px; background: #000; color: #fff; font-family: Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size: 14px; }
+    .step code + strong { white-space: nowrap; }
     .step-side > img { display: block; margin: 0 auto 40px; }
     .step-side .strip { height: 200px; width: auto; }
     .step-side .playcard { width: 143px; }
@@ -61,11 +62,36 @@
       .step-side > img { margin-bottom: 24px; }
     }
 
+    @page { size: A4; margin: 14mm 14mm 16mm; }
     @media print {
-      .site-header, .site-footer, .try { display: none; }
-      body, main > section, main > section.steps, .page-hero { background: none; padding: 0; }
-      main > section.prep { background: none; }
-      .step, .prep-box { box-shadow: none; break-inside: avoid; }
+      .site-footer, .skip-link, .try, .nav-links, .nav-toggle { display: none; }
+      .site-header { position: absolute; top: 0; left: 0; padding: 0; background: none; }
+      .site-header .nav-wrap { min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+      .site-header .nav-logo img { width: 32mm; }
+      html { scroll-padding: 0; }
+      body { font-size: 9.5pt; line-height: 1.4; }
+      body, main > section, main > section.prep, main > section.steps, .page-hero { background: none; padding: 0; }
+      .container, .container-wide { max-width: none; width: auto; padding: 0; }
+      .page-hero h1 { font-size: 26pt; }
+      .page-title { font-size: 17pt; margin-top: 5mm; break-after: avoid; }
+      .step, .prep-box { box-shadow: none; break-inside: avoid; border-width: 1.5pt; border-radius: 4mm; margin: 3mm 0 0; padding: 4mm 5mm; gap: 7mm; }
+      .prep-box { grid-template-columns: 2fr 3fr; }
+      .prep-box h3 { margin-bottom: 1mm; }
+      .prep-box h3 + ul { margin-top: 0; }
+      .step { grid-template-columns: 1.15fr 1fr; }
+      .step h3 { font-size: 15pt; margin-bottom: 1mm; }
+      .step h4 { font-size: 11.5pt; margin-bottom: 2mm; }
+      .step p { margin-bottom: 2.5mm; }
+      .step > div > :last-child, .prep-box > div > :last-child { margin-bottom: 0; }
+      .step ol, .step ul, .prep-box ul { padding-left: 5mm; line-height: 1.4; }
+      .step p + ol, .step p + ul { margin-top: 0; }
+      .step li { margin-bottom: 1mm; }
+      .step code { font-size: 8pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .step-side > img { margin-bottom: 4mm; }
+      .step-side .strip { height: 29mm; }
+      .step-side .playcard { width: 24mm; }
+      .step-side .story { width: 26mm; }
+      .pitch { border-width: 1.5pt; padding: 4mm; }
     }
   </style>
 </head>
@@ -110,8 +136,8 @@
             <h3>Setup</h3>
             <ul>
               <li>3–5 Personen pro Team</li>
-              <li>1 Kartendeck (A1-Poster) als Arbeitsfläche</li>
-              <li>8 Karten-Sets, sortiert</li>
+              <li>1 Karten-Board, am besten auf A1 gedruckt</li>
+              <li>8 Kartensets, sortiert</li>
               <li>Stifte und Post-its</li>
               <li>Timer</li>
             </ul>
@@ -126,44 +152,44 @@
 
         <article class="step" id="phase-1">
           <div>
-            <h3>1. Schritt</h3>
+            <h3>1. Phase</h3>
             <h4>Den Kontext definieren</h4>
             <p><strong>Ziel:</strong> Ein gemeinsames Verständnis für das Problem und den Menschen schaffen.<br><strong>Dauer:</strong> 15 Min.</p>
-            <p>Legt die folgenden Karten in die „Kontext“-Zone eures Spielbretts:</p>
+            <p>Legt die folgenden Karten in die „Kontext“-Zone eures Karten-Boards:</p>
             <ol>
-              <li><code style="color:#b9a4ff">Szenario-Karte</code> <strong>(1x):</strong> Wählt ein Szenario aus. Wo spielt eure Idee? <em>(z.&nbsp;B. Gesundheit &amp; Pflege)</em></li>
-              <li><code style="color:#ffcc00">Persona-Karte</code> <strong>(1-2x):</strong> Wählt die wichtigste(n) Persona(s) aus. Für wen gestaltet ihr? <em>(z.&nbsp;B. „Alleinlebende Seniorin“, „Pflegekraft“)</em></li>
-              <li><code style="color:#ff5c5c">Missions-Karte</code> <strong>(1x):</strong> Wählt die übergeordnete Mission. Was ist das Hauptziel? <em>(z.&nbsp;B. „Autonomie steigern“)</em></li>
+              <li><code style="color:#b9a4ff">Szenario-Karte</code> <strong>(1×):</strong> Wählt ein Szenario aus. Wo spielt eure Idee? <em>(z.&nbsp;B. Gesundheit &amp; Pflege)</em></li>
+              <li><code style="color:#ffcc00">Persona-Karte</code> <strong>(1–2×):</strong> Wählt die wichtigste(n) Persona(s) aus. Für wen gestaltet ihr? <em>(z.&nbsp;B. „Die ältere Person“, „Die Pflegekraft“)</em></li>
+              <li><code style="color:#ff5c5c">Missions-Karte</code> <strong>(1×):</strong> Wählt die übergeordnete Mission. Was ist das Hauptziel? <em>(z.&nbsp;B. „Selbstständig wohnen“)</em></li>
             </ol>
           </div>
           <div class="step-side">
             <img class="strip" src="../pics/Kontextkarten.png" alt="Karten Persona, Szenario und Mission" width="1555" height="631">
-            <p><strong>Diskutiert im Team:</strong> <em>Was sind die größten Herausforderungen für diese Persona in diesem Szenario, um diese Mission zu erfüllen? Schreibt 1-2 Kernprobleme auf Post-its.</em></p>
+            <p><strong>Diskutiert im Team:</strong> <em>Was sind die größten Herausforderungen für diese Persona in diesem Szenario, um diese Mission zu erfüllen? Schreibt 1–2 Kernprobleme auf Post-its.</em></p>
           </div>
         </article>
 
         <article class="step" id="phase-2">
           <div>
-            <h3>2. Schritt</h3>
+            <h3>2. Phase</h3>
             <h4>Den Input wählen</h4>
             <p><strong>Ziel:</strong> Festlegen, welche Informationen die KI „sehen“ und „hören“ darf.<br><strong>Dauer:</strong> 10 Min.</p>
             <p>Legt die folgenden Karten in die „Input“-Zone:</p>
             <ol>
-              <li><code style="color:#4fc58b">Datenquellen-Karte</code> <strong>(1-2x):</strong> Was ist der digitale Rohstoff, mit dem die KI „denkt“? <em>(z.&nbsp;B. Sprache &amp; Audio)</em></li>
-              <li><code style="color:#ccffff">Interaktions-Karte (Physisch - Input)</code> <strong>(1x):</strong> Wie wird dieser Rohstoff in der echten Welt erfasst? <em>(z.&nbsp;B. Mikrofon)</em></li>
+              <li><code style="color:#4fc58b">Datenquellen-Karte</code> <strong>(1–2×):</strong> Was ist der digitale Rohstoff, mit dem die KI „denkt“? <em>(z.&nbsp;B. „Audio (Sprache)“)</em></li>
+              <li><code style="color:#ccffff">Interaktions-Karte II (physisch, Input)</code> <strong>(1×):</strong> Wie wird dieser Rohstoff in der echten Welt erfasst? <em>(z.&nbsp;B. Mikrofon)</em></li>
             </ol>
           </div>
           <div class="step-side">
-            <img class="strip" src="../pics/karten_2.png" alt="Karten Datenquellen und Interaktion" width="1012" height="612" loading="lazy">
+            <img class="strip" src="../pics/karten_2.png" alt="Karten Datenquellen und Interaktion II" width="1012" height="612" loading="lazy">
             <p><strong>Diskutiert im Team:</strong> <em>Welche Daten fallen hier an? Ist das für die Persona einfach zu bedienen? (z.&nbsp;B. „Die KI hört einfach zu“ vs. „Man muss einen Knopf drücken“).</em></p>
           </div>
         </article>
 
         <article class="step" id="phase-3">
           <div>
-            <h3>3. Schritt</h3>
-            <h4>Die KI-Fähigkeit bestimmen</h4>
-            <p><strong>Ziel:</strong> Die „Blackbox“ KI entmystifizieren und eine Kernfähigkeit auswählen.<br><strong>Dauer:</strong> 10 Min.</p>
+            <h3>3. Phase</h3>
+            <h4>Das KI-Lernziel bestimmen</h4>
+            <p><strong>Ziel:</strong> Die „Blackbox“ KI entmystifizieren und festlegen, was die KI können soll.<br><strong>Dauer:</strong> 10 Min.</p>
             <p>Wählt <strong>eine</strong> <code>KI-Lernziel-Karte</code> aus und legt sie in die „Motor“-Zone. Das ist, was die KI <em>tut</em>.</p>
             <ul>
               <li><em>(z.&nbsp;B. <code>Klassifikation</code> → „Die KI erkennt, ob die Stimme traurig, panisch oder normal klingt“).</em></li>
@@ -173,19 +199,19 @@
           </div>
           <div class="step-side">
             <img class="playcard" src="../svg/Zeichenflaeche-17.svg" alt="Karte KI-Lernziel" loading="lazy">
-            <p><strong>Diskutiert im Team:</strong> Passt diese KI-Fähigkeit (z.&nbsp;B. „Prognose“) zum Problem? Was bedeutet diese Wahl für die Persona? (z.&nbsp;B. „Eine Prognose könnte falsch sein, wie gehen wir damit um?“).</p>
+            <p><strong>Diskutiert im Team:</strong> Passt dieses KI-Lernziel (z.&nbsp;B. „Prognose“) zum Problem? Was bedeutet diese Wahl für die Persona? (z.&nbsp;B. „Eine Prognose könnte falsch sein, wie gehen wir damit um?“).</p>
           </div>
         </article>
 
         <article class="step" id="phase-4">
           <div>
-            <h3>4. Schritt</h3>
+            <h3>4. Phase</h3>
             <h4>Die Interaktion gestalten</h4>
             <p><strong>Ziel:</strong> Definieren, wie die KI-Lösung mit dem Menschen kommuniziert.<br><strong>Dauer:</strong> 10 Min.</p>
             <p>Wählt die passenden Karten aus und legt sie in die „Output“-Zone:</p>
             <ol>
-              <li><code style="color:#ff99cc">Interaktions-Karte (Digital)</code> <strong>(1-2x):</strong> Wie sieht das digitale Ergebnis aus? <em>(z.&nbsp;B. App-Benachrichtigung an Angehörige)</em></li>
-              <li><code style="color:#ccffff">Interaktions-Karte (Physisch - Output)</code> <strong>(1-2x):</strong> Wie reagiert die KI in der echten Welt? <em>(z.&nbsp;B. Lautsprecher – „Die KI stellt eine beruhigende Rückfrage“).</em></li>
+              <li><code style="color:#ff99cc">Interaktions-Karte (digital)</code> <strong>(1–2×):</strong> Wie sieht das digitale Ergebnis aus? <em>(z.&nbsp;B. App-Benachrichtigung an Angehörige)</em></li>
+              <li><code style="color:#ccffff">Interaktions-Karte II (physisch, Output)</code> <strong>(1–2×):</strong> Wie reagiert die KI in der echten Welt? <em>(z.&nbsp;B. Lautsprecher – „Die KI stellt eine beruhigende Rückfrage“).</em></li>
             </ol>
           </div>
           <div class="step-side">
@@ -196,49 +222,49 @@
 
         <article class="step" id="phase-5">
           <div>
-            <h3>5. Schritt</h3>
+            <h3>5. Phase</h3>
             <h4>Die Idee skizzieren</h4>
             <p><strong>Ziel:</strong> Die ausgewählten Karten zu einer verständlichen Geschichte verbinden.<br><strong>Dauer:</strong> 15 Min.</p>
-            <p>Nutzt den „Drehbuch“-Bereich auf dem Spielbrett.</p>
-            <p>Zeichnet in die Kästchen den Ablauf (wie bei einem Drehbuch):</p>
+            <p>Nutzt den „Storyboard“-Bereich auf dem Karten-Board.</p>
+            <p>Zeichnet in die Kästchen den Ablauf eurer Idee:</p>
             <ol>
-              <li><strong>Situation:</strong> Persona hat ein Problem (aus Schritt 1).</li>
-              <li><strong>Input:</strong> Persona interagiert / liefert Daten (aus Schritt 2).</li>
-              <li><strong>Blackbox:</strong> Die KI verarbeitet die Daten (aus Schritt 3).</li>
-              <li><strong>Output:</strong> Die KI liefert das Ergebnis (aus Schritt 4).</li>
+              <li><strong>Situation:</strong> Persona hat ein Problem (aus Phase 1).</li>
+              <li><strong>Input:</strong> Persona interagiert / liefert Daten (aus Phase 2).</li>
+              <li><strong>Blackbox:</strong> Die KI verarbeitet die Daten (aus Phase 3).</li>
+              <li><strong>Output:</strong> Die KI liefert das Ergebnis (aus Phase 4).</li>
               <li><strong>Reaktion:</strong> Die Persona (oder eine andere) reagiert auf den Output.</li>
             </ol>
           </div>
           <div class="step-side">
             <img class="story" src="../pics/storyboard.png" alt="Storyboard mit neun leeren Feldern" width="993" height="1522" loading="lazy">
-            <p><strong>Diskutiert im Team:</strong> Ist unsere gezeichnete Geschichte (das Drehbuch) logisch und verständlich? Erzählt sie eine komplette Interaktion vom Problem bis zur Lösung?</p>
+            <p><strong>Diskutiert im Team:</strong> Ist unsere gezeichnete Geschichte logisch und verständlich? Erzählt sie eine komplette Interaktion vom Problem bis zur Lösung?</p>
           </div>
         </article>
 
         <article class="step" id="phase-6">
           <div>
-            <h3>6. Schritt</h3>
+            <h3>6. Phase</h3>
             <h4>Die Idee reflektieren</h4>
             <p><strong>Ziel:</strong> Die entwickelte Idee kritisch auf Risiken und Akzeptanz prüfen.<br><strong>Dauer:</strong> 20 Min.</p>
-            <p>Nehmt euch nacheinander die <code style="color:#b5b5b5">Reflexions-Karten</code> vor. Diskutiert jede Karte und macht Notizen:</p>
+            <p>Wählt drei <code style="color:#b5b5b5">Reflexions-Karten</code>, die zu eurer Idee passen. Diskutiert jede Karte und macht Notizen, zum Beispiel:</p>
             <ul>
-              <li><code style="color:#b5b5b5">Bias &amp; Fairness</code>: Könnte die KI jemanden benachteiligen? (z.&nbsp;B. „Versteht sie Dialekte oder leise Stimmen schlechter?“)</li>
-              <li><code style="color:#b5b5b5">Nachvollziehbarkeit</code>: Versteht die Persona, <em>warum</em> die KI etwas tut? (z.&nbsp;B. „Warum schlägt sie jetzt Alarm? Ist das bevormundend?“)</li>
+              <li><code style="color:#b5b5b5">Fairness &amp; Bias</code>: Könnte die KI jemanden benachteiligen? (z.&nbsp;B. „Versteht sie Dialekte oder leise Stimmen schlechter?“)</li>
+              <li><code style="color:#b5b5b5">Erklärbarkeit</code>: Versteht die Persona, <em>warum</em> die KI etwas tut? (z.&nbsp;B. „Warum schlägt sie jetzt Alarm? Ist das bevormundend?“)</li>
               <li><code style="color:#b5b5b5">Datenschutz</code>: Fühlt sich die Persona überwacht? Wer hat Zugriff auf die (Sprach-)Daten?</li>
             </ul>
           </div>
           <div class="step-side">
             <img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="Karte Reflexion" loading="lazy">
-            <p><strong>Diskutiert im Team:</strong> Passt eure Idee basierend auf dieser Diskussion an! (z.&nbsp;B. „Okay, die Daten werden nur lokal verarbeitet und nicht gespeichert.“ oder „Die KI fragt immer nach, bevor sie Angehörige informiert.“)</p>
+            <p><strong>Überarbeitet eure Idee:</strong> Was ändert ihr nach dieser Diskussion? (z.&nbsp;B. „Okay, die Daten werden nur lokal verarbeitet und nicht gespeichert.“ oder „Die KI fragt immer nach, bevor sie Angehörige informiert.“)</p>
           </div>
         </article>
 
         <article class="step" id="phase-7">
           <div>
-            <h3>7. Schritt</h3>
+            <h3>7. Phase</h3>
             <h4>Die Präsentation der Idee</h4>
             <p><strong>Ziel:</strong> Die verbesserte Idee klar und verständlich zusammenfassen.<br><strong>Dauer:</strong> 10 Min. (5 Min. Vorbereitung + 5 Min. Pitch)</p>
-            <p>Füllt das „Elevator Pitch“-Feld auf eurem Spielbrett aus. Nutzt die Vorlage. Stellt eure Idee dem Rest der Gruppe vor!</p>
+            <p>Füllt das „Elevator Pitch“-Feld auf eurem Karten-Board aus. Nutzt die Vorlage. Stellt eure Idee dem Rest der Gruppe vor!</p>
           </div>
           <div class="pitch">
             <p><strong>Vorlage</strong></p>
@@ -256,10 +282,10 @@
           <img class="frame" src="../svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
           <div class="try-text">
             <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
-            <p>Sie können das Toolkit als Online-Version direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+            <p>Sie können das Online-Tool direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
             <div class="btn-row">
-              <a href="../download/" class="btn btn-black">herunterladen</a>
-              <a href="../ki-toolkit-online/" class="btn">online testen</a>
+              <a href="../download/" class="btn btn-black">Materialien herunterladen</a>
+              <a href="../ki-toolkit-online/" class="btn">Online ausprobieren</a>
             </div>
           </div>
         </div>

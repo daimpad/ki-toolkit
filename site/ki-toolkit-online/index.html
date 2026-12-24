@@ -221,10 +221,10 @@
           <ol>
             <li><strong>Kontext (15 Min.)</strong><br>Szenario, Persona und Mission wählen. Das Team notiert ein bis zwei Kernprobleme der Persona.</li>
             <li><strong>Input (10 Min.)</strong><br>Festlegen, welche Daten die KI nutzt und wie sie erfasst werden.</li>
-            <li><strong>KI-Fähigkeit (10 Min.)</strong><br>Ein KI-Lernziel wählen, etwa Klassifikation, Prognose oder Generierung. Passt es zum Problem?</li>
+            <li><strong>KI-Lernziel (10 Min.)</strong><br>Festlegen, was die KI können soll, etwa Klassifikation, Prognose oder Generierung. Passt das zum Problem?</li>
             <li><strong>Interaktion (10 Min.)</strong><br>Bestimmen, wie das Ergebnis bei der Persona ankommt, digital oder physisch.</li>
             <li><strong>Storyboard (15 Min.)</strong><br>Die Karten zu einer Geschichte verbinden: Situation, Input, Blackbox, Output, Reaktion.</li>
-            <li><strong>Reflexion (20 Min.)</strong><br>Die Idee mit den Reflexions-Karten prüfen und danach ändern. Wen könnte sie benachteiligen? Ist sie nachvollziehbar? Welche Daten braucht sie wirklich?</li>
+            <li><strong>Reflexion (20 Min.)</strong><br>Die Idee mit drei Reflexions-Karten prüfen und danach ändern. Wen könnte sie benachteiligen? Ist sie nachvollziehbar? Welche Daten braucht sie wirklich?</li>
             <li><strong>Pitch (10 Min.)</strong><br>Die Idee mit der Vorlage zusammenfassen und der Gruppe vorstellen.</li>
           </ol>
           <p>Alle Schritte mit Karten und Leitfragen stehen in der <a href="../anleitung/">Anleitung</a>.</p>
@@ -257,9 +257,9 @@
               <option value="k-persona">Persona</option>
               <option value="k-mission">Mission</option>
               <option value="k-daten">Datenquelle</option>
-              <option value="k-physisch">Interaktion Physisch</option>
+              <option value="k-physisch">Interaktion physisch</option>
               <option value="k-lernziel">KI-Lernziel</option>
-              <option value="k-digital">Interaktion Digital</option>
+              <option value="k-digital">Interaktion digital</option>
               <option value="k-reflexion">Reflexion</option>
               <option value="k-story">Storyboard</option>
             </select>
@@ -281,7 +281,7 @@
               <p>Welche Daten verarbeitet die KI?</p>
               <div class="brett-plaetze">
                 <div class="brett-platz k-daten">Datenquellen</div>
-                <div class="brett-platz k-physisch">Interaktion Physisch</div>
+                <div class="brett-platz k-physisch">Interaktion physisch</div>
               </div>
             </div>
             <div class="brett-feld" data-ziel>
@@ -297,8 +297,8 @@
               <h3>Output</h3>
               <p>Wie präsentiert sich das Ergebnis?</p>
               <div class="brett-plaetze">
-                <div class="brett-platz k-digital">Interaktion Digital</div>
-                <div class="brett-platz k-physisch">Interaktion Physisch</div>
+                <div class="brett-platz k-digital">Interaktion digital</div>
+                <div class="brett-platz k-physisch">Interaktion physisch</div>
               </div>
             </div>
           </div>
@@ -319,7 +319,7 @@
             <h3>Reflexion</h3>
             <p>Ethische Dimensionen</p>
             <div class="brett-plaetze">
-              <div class="brett-platz k-reflexion">Ethik-Reflexion</div>
+              <div class="brett-platz k-reflexion">Reflexion</div>
             </div>
           </div>
 
@@ -334,7 +334,7 @@
               <span class="brett-nr">7</span>
               <h3>Elevator Pitch</h3>
               <p>Pitch-Template:</p>
-              <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über ein <strong>[Physischer Input]</strong> aufnimmt. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digital/Physischer Output]</strong> aus. Unser größtes ethisches Bedenken (<strong>[Ethik-Thema]</strong>) lösen wir, indem wir <strong>[Lösung]</strong>.“</div>
+              <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über ein <strong>[Physischer Input]</strong> aufnimmt. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digital/Physischer Output]</strong> aus. Unser größtes ethisches Bedenken (<strong>[Reflexion]</strong>) lösen wir, indem wir <strong>[Lösung]</strong>.“</div>
             </div>
             <div class="brett-feld">
               <h3><label for="brett-pitchtext">Ausgefüllter Pitch:</label></h3>
@@ -398,7 +398,7 @@
             </div>
           </div>
 
-          <!-- Interaktion / Ethik-Reflexion -->
+          <!-- Interaktion / Reflexion -->
           <div class="proto-2col">
             <div class="proto-phase">
               <div class="proto-phase-label">
@@ -410,7 +410,7 @@
             <div class="proto-phase">
               <div class="proto-phase-label">
                 <span class="proto-phase-dot" style="background:#374151;"></span>
-                Ethik-Reflexion
+                Reflexion
               </div>
               <textarea id="p-ethik" class="proto-input" placeholder="Wo könnte die Idee Schaden anrichten? Wessen Daten werden genutzt – und ist das fair? Ist die Entscheidung der KI nachvollziehbar?" data-proto="ethik"></textarea>
             </div>
@@ -467,7 +467,7 @@
           <button class="btn btn-outline" id="proto-reset-btn">Zurücksetzen</button>
           <span class="proto-saved" id="proto-saved" aria-live="polite">✓ Automatisch gespeichert</span>
         </div>
-        <p class="proto-print-hint">Im Browser-Druckdialog „<strong>Als PDF speichern</strong>" (oder Drucker „PDF") auswählen, um eine PDF-Datei zu erzeugen.</p>
+        <p class="proto-print-hint">Im Browser-Druckdialog „<strong>Als PDF speichern</strong>“ (oder Drucker „PDF“) auswählen, um eine PDF-Datei zu erzeugen.</p>
       </div>
     </section>
 

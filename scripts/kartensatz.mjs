@@ -31,11 +31,11 @@ if (!ausgabe) {
 const RUECKSEITEN = {
   vollfarbe: {
     Szenario: 11, Persona: 10, Mission: 12, Datenquelle: 13, 'KI-Lernziel': 17,
-    'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, 'Ethik-Reflexion': 15,
+    'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, Reflexion: 15,
   },
   farbschonend: {
     Szenario: 5, Persona: 2, Mission: 4, Datenquelle: 3, 'KI-Lernziel': 9,
-    'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, 'Ethik-Reflexion': 8,
+    'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, Reflexion: 8,
   },
 };
 const art = process.argv[3];

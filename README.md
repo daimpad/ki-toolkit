@@ -8,9 +8,9 @@ Das KI-Toolkit ist eine partizipative Workshop-Methode, die es Menschen ohne tec
 
 ## Was ist das KI-Toolkit?
 
-Die Entwicklung von KI-Technologie findet häufig in geschlossenen Expertenzirkeln statt. Für die meisten Menschen bleibt KI eine abstrakte „Blackbox" – schwer verständlich und noch schwerer mitzugestalten.
+Die Entwicklung von KI-Technologie findet häufig in geschlossenen Expertenzirkeln statt. Für die meisten Menschen bleibt KI eine abstrakte „Blackbox“ – schwer verständlich und noch schwerer mitzugestalten.
 
-Das KI-Toolkit überbrückt diese Kluft: Es übersetzt komplexe KI-Konzepte in greifbare, spielerische Kartenformate und ermöglicht echte Ko-Kreation. Teilnehmende – egal ob Verwaltungsmitarbeiter:innen, Schüler:innen, Bürger:innen oder Unternehmensangehörige – entwickeln gemeinsam ganzheitliche KI-Ideen, ohne Programmierkenntnisse zu benötigen.
+Das KI-Toolkit überbrückt diese Kluft: Es übersetzt komplexe KI-Konzepte in greifbare, spielerische Kartenformate und ermöglicht echte Ko-Kreation. Teilnehmende – egal ob Verwaltungsmitarbeiter:innen, Schüler:innen, Bürger:innen oder Unternehmensangehörige – entwickeln gemeinsam ganzheitliche KI-Ideen, ohne Programmierkenntnisse.
 
 Das Ergebnis ist ein **Konzept-Prototyp**: eine visualisierte Idee, die das gelöste Problem, die Datenlogik, die Mensch-Maschine-Interaktion und ethische Überlegungen beschreibt – oft als Storyboard.
 
@@ -30,9 +30,9 @@ Das Ergebnis ist ein **Konzept-Prototyp**: eine visualisierte Idee, die das gel�
 
 Das KI-Toolkit basiert auf drei Grundprinzipien:
 
-**Ko-Design** – Alle Stimmen zählen. Diverse Perspektiven führen zu besseren, inklusiveren KI-Ideen.
+**Co-Design** – Alle Stimmen zählen. Diverse Perspektiven führen zu besseren, inklusiveren KI-Ideen.
 
-**Entmystifizierung** – Die „Blackbox KI" wird in verständliche Bausteine zerlegt: Datenquellen, Lernziele, Interaktionen, Outputs. Das macht KI diskutierbar.
+**Entmystifizierung** – Die „Blackbox KI“ wird in verständliche Bausteine zerlegt: Datenquellen, Lernziele, Interaktionen, Outputs. Das macht KI diskutierbar.
 
 **Value-Sensitive Design** – Ethische Fragen sind kein Anhang, sondern von Anfang an Teil des Designprozesses.
 
@@ -44,10 +44,10 @@ Ein typischer KI-Toolkit-Workshop läuft in 7 Phasen ab:
 
 1. **Kontext definieren** – Szenario, Persona und Mission wählen, ein bis zwei Kernprobleme notieren (15 min)
 2. **Input wählen** – Welche Daten nutzt die KI, und wie werden sie erfasst? (10 min)
-3. **KI-Fähigkeit bestimmen** – Ein KI-Lernziel wählen (10 min)
+3. **KI-Lernziel bestimmen** – Festlegen, was die KI können soll (10 min)
 4. **Interaktion gestalten** – Wie kommt das Ergebnis bei der Persona an? (10 min)
 5. **Idee skizzieren** – Die Idee als Storyboard zeichnen (15 min)
-6. **Idee reflektieren** – Risiken, Akzeptanz und ethische Fragen prüfen, danach die Idee ändern (20 min)
+6. **Idee reflektieren** – Mit drei Reflexions-Karten Risiken und Akzeptanz prüfen, danach die Idee ändern (20 min)
 7. **Idee pitchen** – Die Idee der Gruppe vorstellen (10 min)
 
 Zusammen sind das 90 Minuten.
@@ -56,20 +56,20 @@ Zusammen sind das 90 Minuten.
 
 ## Die Karten
 
-Das Kartendeck besteht aus verschiedenen Kategorien:
+Die 109 Karten gehören zu acht Kategorien:
 
 | Kategorie | Beschreibung |
 |-----------|-------------|
 | **Persona** | Wer nutzt die KI-Anwendung? |
 | **Szenario** | In welchem Kontext findet die Nutzung statt? |
 | **Mission** | Was ist das übergeordnete Ziel? |
-| **Datenquellen** | Welche Daten lernt die KI aus? |
-| **Interaktion** | Wie kommuniziert der Mensch mit der KI? |
-| **KI-Lernziel** | Was soll die KI erkennen oder vorhersagen? |
+| **Datenquellen** | Mit welchen Daten arbeitet die KI? |
+| **Interaktion** (digital) | Wie erhält der Mensch das Ergebnis auf einer digitalen Oberfläche? |
+| **Interaktion II** (physisch) | Womit nimmt die KI etwas auf, und wie reagiert sie in der echten Welt? |
+| **KI-Lernziel** | Was soll die KI können? |
 | **Reflexion** | Welche ethischen Fragen entstehen? |
-| **Interaktion II** | Welche Ausgaben produziert die KI? |
 
-Zusätzlich gibt es das **Karten-Board** – eine großformatige Spielfläche (A1), auf der alle Karten strukturiert angeordnet werden.
+Zusätzlich gibt es das **Karten-Board** – eine großformatige Arbeitsfläche (A1), auf der alle Karten strukturiert angeordnet werden.
 
 ---
 
@@ -79,10 +79,10 @@ Alle Materialien sind kostenlos und stehen unter der **Creative Commons BY 4.0 L
 
 | Material | Inhalt |
 |----------|--------|
-| [KI-Toolkit (Karten-Inhalte)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Inhalte.pdf) | Alle 109 Karten als druckfertiges PDF, nach Kategorien geordnet |
+| [Karten-Vorderseiten](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Inhalte.pdf) | Alle 109 Karten als druckfertiges PDF, nach Kategorien geordnet |
 | [Karten beidseitig (Vollfarbe)](pdf/KI-Toolkit.de_Karten-beidseitig.pdf) | Vorder- und Rückseiten zum beidseitigen Druck auf A4, über die lange Kante gespiegelt |
 | [Karten beidseitig (farbschonend)](pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf) | Dasselbe mit Rückseiten auf weißem Grund |
-| [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Das A1-Poster als Spielfläche |
+| [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Die Arbeitsfläche zum Ausdrucken, am besten auf A1 |
 | [Anleitung](https://ki-toolkit.de/pdf/KI-Toolkit.de_Anleitung.pdf) | Die vollständige Workshop-Anleitung mit Zeitplan |
 | [Karten-Rückseiten (Vollfarbe)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite.pdf) | Farbenfrohe Rückseiten für lebendige Workshops |
 | [Karten-Rückseiten (farbschonend)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf) | Druckerfreundliche Version mit reduzierten Farben |
@@ -138,6 +138,16 @@ node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf
 ```
 
 `Karten-Inhalte.pdf` gibt es, weil ältere Verweise diesen Namen benutzen. Die drei PDFs mit `KI-Toolkit.de_` im Namen liegen auch in `KI-Toolkit.de_.zip` und werden dort mit ausgetauscht.
+
+Die Anleitung zum Ausdrucken entsteht aus der Seite `site/anleitung/index.html`. Nach einer Änderung dort:
+
+```bash
+bash scripts/bauen.sh _build
+node scripts/anleitung.mjs _build pdf/KI-Toolkit.de_Anleitung.pdf
+cp pdf/KI-Toolkit.de_Anleitung.pdf pdf/Anleitung-KI-Toolkit.pdf
+```
+
+Auch diese Datei liegt im ZIP. Das Karten-Board gibt es nur als fertiges PDF.
 
 ---
 
