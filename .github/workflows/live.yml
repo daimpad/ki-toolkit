@@ -1,0 +1,73 @@
+# Prüft die Website und schreibt den gebauten Stand in den Zweig `live`.
+#
+# Der eigene Server holt sich diesen Zweig mit git. Darin stehen nur die
+# fertigen Dateien, der Docroot ist die Wurzel des Zweigs. GitHub Pages
+# (deploy.yml) bleibt die Vorschau für die Entwicklung.
+#
+# Der Zweig bekommt bei jedem Lauf einen frischen Verlauf ohne Vorgänger. Er
+# ist ein Stand, keine Geschichte. Auf dem Server deshalb nicht `git pull`,
+# sondern `git fetch` und `git reset --hard origin/live`.
+name: Website prüfen und live schreiben
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/bauen.sh _build
+      - run: python3 scripts/pruefen.py _build
+
+  live:
+    needs: pruefen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/bauen.sh _build
+
+      - name: Zweig live schreiben
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd _build
+          git init -q -b live
+          git config user.name 'ki-toolkit-deploy'
+          git config user.email 'contact@nozilla.de'
+          git add -A
+          git commit -q -m "Stand ${GITHUB_SHA:0:7}"
+          git push -q --force \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
+          echo "Zweig live steht auf dem Stand ${GITHUB_SHA:0:7}"
+
+      # Der Server fragt nicht von selbst nach. Bietet er eine Webhook-Adresse,
+      # gehört sie in das Secret DEPLOY_WEBHOOK. Ohne Secret wird von Hand geholt.
+      - name: Server anstoßen
+        env:
+          HOOK: ${{ secrets.DEPLOY_WEBHOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Kein DEPLOY_WEBHOOK hinterlegt. Der Zweig live steht bereit, der Server holt ihn von Hand."
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$HOOK" || echo 000)
+          case "$code" in
+            200|201|202|204) echo "Der Server holt den Zweig live ($code)." ;;
+            *) echo "::warning::Der Server hat nicht bestätigt ($code). Dort nachsehen und notfalls von Hand holen." ;;
+          esac

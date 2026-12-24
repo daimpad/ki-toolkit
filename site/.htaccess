@@ -1,0 +1,22 @@
+# Für den eigenen Server (Apache). GitHub Pages liest diese Datei nicht, dort
+# leiten die kleinen index.html in den Ordnern weiter.
+
+ErrorDocument 404 /404.html
+
+# Liegt der Docroot in einem git-Klon, bleibt dessen Verwaltung verborgen.
+RedirectMatch 404 /\.git
+
+# Adressen der früheren WordPress-Seite
+RedirectMatch 301 ^/(?:home|startseite)/?$ /
+RedirectMatch 301 ^/methode/?$ /methode.html
+RedirectMatch 301 ^/anleitung/?$ /anleitung.html
+RedirectMatch 301 ^/workshop/?$ /workshop.html
+RedirectMatch 301 ^/(?:ueber|motivation)/?$ /ueber.html
+RedirectMatch 301 ^/download/?$ /download.html
+RedirectMatch 301 ^/faq/?$ /faq.html
+RedirectMatch 301 ^/(?:kontakt|termin-anfragen)/?$ /kontakt.html
+RedirectMatch 301 ^/impressum/?$ /impressum.html
+RedirectMatch 301 ^/datenschutz/?$ /datenschutz.html
+RedirectMatch 301 ^/(?:ki-toolkit-online|karten-board)/?$ /ki-toolkit-online.html
+RedirectMatch 301 ^/karten/?$ /kartengenerator/
+RedirectMatch 301 ^/ethical-design/?$ https://nozilla.de/ueber/arbeitsweise/manifest-ethischen-designs/
