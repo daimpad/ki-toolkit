@@ -20,6 +20,7 @@
     /* PAGE-SPECIFIC */
     .ausprobieren-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .ausprobieren-grid img { width: 100%; border-radius: 14px; border: 3px solid var(--black); box-shadow: var(--shadow); }
+    @media (max-width: 980px) { .ausprobieren-grid { grid-template-columns: 1fr; gap: 24px; } }
 
     /* PRINZIPIEN CARDS */
     .prinzip-card { background: var(--white); border: 3px solid var(--black); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
@@ -149,8 +150,8 @@
         <h3 class="mb-16 mt-32">Kontext</h3>
         <p>Kontext-Karten beschreiben Einsatzszenarien und Umgebungen: Wo und für wen soll die KI-Lösung entwickelt werden? Sie helfen dabei, den konkreten Anwendungsfall zu definieren und mögliche Betroffene zu identifizieren.</p>
 
-        <h3 class="mb-16 mt-24">Akteur, Aktion, Output</h3>
-        <p>Diese Karten beschreiben die Interaktionen: Wer agiert (Akteur), was passiert (Aktion) und was das System produziert (Output). Zusammen bilden sie die Grundstruktur jedes KI-Konzepts.</p>
+        <h3 class="mb-16 mt-24">Input, Motor, Output</h3>
+        <p>Diese Karten zerlegen die KI in drei Bausteine. Der Input zeigt, mit welchen Daten sie arbeitet und wie sie erfasst werden (Datenquellen und physische Interaktion). Der Motor beschreibt ihre Kernfähigkeit (KI-Lernziel), etwa Klassifikation, Prognose oder Generierung. Der Output legt fest, wie das Ergebnis beim Menschen ankommt, digital oder physisch.</p>
 
         <h3 class="mb-16 mt-24">Reflexion</h3>
         <p>Reflexions-Karten regen zur kritischen Auseinandersetzung an: Welche Werte werden durch das System gestärkt oder verletzt? Wie werden Entscheidungen getroffen? Diese Karten sind kein Anhang, sondern ein integraler Teil des Designprozesses.</p>
@@ -200,6 +201,18 @@
 
         <h4 class="mb-8 mt-24">4. Eingeschränkter Praxistransfer ohne Anschluss</h4>
         <p>Ein KI-Toolkit-Workshop erzeugt Ideen und Bewusstsein. Die eigentliche Herausforderung – die Umsetzung dieser Ideen in funktionierende Systeme – erfordert anschließend die Einbindung von technischen Expert*innen und organisatorische Unterstützung.</p>
+
+        <h4 class="mb-8 mt-24">5. Fehlende Situierung in Machtstrukturen</h4>
+        <p>Das Toolkit operiert auf der Mikro-Ebene individueller Workshops, ignoriert jedoch die Makro-Ebene struktureller Machtasymmetrien in der KI-Industrie. Auch wenn ältere Menschen in einem Workshop Ideen entwickeln: Wer entscheidet letztendlich, welche Ideen umgesetzt werden? Wer kontrolliert die Daten? Wer profitiert ökonomisch?</p>
+        <p>Die Kritische Gerontologie würde hier einwenden: Ohne Adressierung dieser strukturellen Fragen bleibt Partizipation kosmetisch. Das Toolkit enthält keine Mechanismen zur Machtkontrolle oder -umverteilung nach dem Workshop.</p>
+
+        <h4 class="mb-8 mt-24">6. Problematische Voraussetzungen</h4>
+        <p>Das Toolkit setzt implizit voraus:</p>
+        <ul class="content-list mt-16">
+          <li><strong>Sprachliche Kompetenz:</strong> Trotz Haptik erfordern die Phasen verbale Diskussion und Argumentation. Menschen mit sprachlichen Einschränkungen (z. B. Aphasie nach Schlaganfall) oder nicht-deutscher Muttersprache könnten benachteiligt sein.</li>
+          <li><strong>Gruppenkompatibilität:</strong> Dominante Teilnehmende können den Prozess kapern, während introvertierte marginalisiert werden.</li>
+          <li><strong>Zeit:</strong> Die Minimalzeit von 90 Minuten ist für einen so komplexen Prozess ambitioniert. Längere Zeiträume, häufige Pausen und iterative Prozesse sind bei der Ausgestaltung zu bedenken.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -244,6 +257,18 @@
         <div class="card">
           <h4>Machen Sie es zur Reflexion</h4>
           <p>Reservieren Sie am Ende jeder Phase und insbesondere am Ende des Workshops Zeit für Reflexion. Die Reflexions-Karten sind besonders wertvoll, wenn Sie aktiv Fragen zur ethischen Dimension der Ideen stellen.</p>
+        </div>
+        <div class="card">
+          <h4>Anpassungen für die Gruppe</h4>
+          <p>Drucken Sie Karten in Großdruck (mindestens 18 pt). Legen Sie ein Glossar mit Alltagssprache und Piktogrammen bereit. Bieten Sie individuelle, schriftliche oder asynchrone Beiträge für Menschen an, denen die Gruppensituation nicht liegt.</p>
+        </div>
+        <div class="card">
+          <h4>Integration einer Machtkritik</h4>
+          <p>Halten Sie vor Beginn schriftlich fest, welche Entscheidungen die Teilnehmenden tatsächlich beeinflussen können und welche bereits gesetzt sind. Sprechen Sie offen über Budgets und Zeitpläne.</p>
+        </div>
+        <div class="card">
+          <h4>Moderation</h4>
+          <p>Beginnen Sie mit stummem Brainstorming auf Post-its, bevor gesprochen wird. Planen Sie alle 45 Minuten eine Pause ein und klären Sie, wie Sie mit Meinungsverschiedenheiten umgehen.</p>
         </div>
       </div>
     </div>

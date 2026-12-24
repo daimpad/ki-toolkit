@@ -42,13 +42,15 @@ Das KI-Toolkit basiert auf drei Grundprinzipien:
 
 Ein typischer KI-Toolkit-Workshop läuft in 7 Phasen ab:
 
-1. **Kennenlernen** – Vorstellungsrunde und kurze Einführung in das Thema KI (ca. 10 min)
-2. **Problemdefinition** – Welches Problem soll gelöst werden? Wer sind die Nutzer:innen? (ca. 15 min)
-3. **Kartenerkundung** – Das Kartendeck kennenlernen: Persona, Szenario, Datenquellen, Interaktionen, KI-Lernziele, Reflexionskarten (ca. 15 min)
-4. **Ideenentwicklung** – Karten kombinieren und eine Kern-KI-Idee formulieren (ca. 20 min)
-5. **Idee skizzieren** – Die Idee als Storyboard visualisieren: Wie funktioniert sie im Alltag? (ca. 20 min)
-6. **Idee reflektieren** – Risiken, Akzeptanz und ethische Fragen kritisch prüfen (ca. 10 min)
-7. **Idee pitchen** – Die fertige Idee der Gruppe vorstellen (ca. 10 min)
+1. **Kontext definieren** – Szenario, Persona und Mission wählen, ein bis zwei Kernprobleme notieren (15 min)
+2. **Input wählen** – Welche Daten nutzt die KI, und wie werden sie erfasst? (10 min)
+3. **KI-Fähigkeit bestimmen** – Ein KI-Lernziel wählen (10 min)
+4. **Interaktion gestalten** – Wie kommt das Ergebnis bei der Persona an? (10 min)
+5. **Idee skizzieren** – Die Idee als Storyboard zeichnen (15 min)
+6. **Idee reflektieren** – Risiken, Akzeptanz und ethische Fragen prüfen, danach die Idee ändern (20 min)
+7. **Idee pitchen** – Die Idee der Gruppe vorstellen (10 min)
+
+Zusammen sind das 90 Minuten.
 
 ---
 

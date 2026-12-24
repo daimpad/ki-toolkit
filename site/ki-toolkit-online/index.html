@@ -15,6 +15,7 @@
   <link rel="canonical" href="https://ki-toolkit.de/ki-toolkit-online/">
   <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="../spielbrett.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* PAGE-SPECIFIC */
@@ -40,7 +41,8 @@
     .hinweis-box p { font-size: 17px; line-height: 1.6; margin: 0; }
 
     /* KURZANLEITUNG (dark section) */
-    .section-kurzanleitung { background: var(--black); }
+    /* So genau, weil shared.css jeden zweiten Abschnitt weiß färbt. */
+    main > section.section-kurzanleitung { background: var(--black); }
     .section-kurzanleitung,
     .section-kurzanleitung h1, .section-kurzanleitung h2, .section-kurzanleitung h3,
     .section-kurzanleitung h4, .section-kurzanleitung h5,
@@ -265,7 +267,7 @@
         <h1>KI-Toolkit Online</h1>
         <h2>Das digitale Werkzeug für partizipative KI-Ideenfindung</h2>
         <h3>Das KI-Toolkit kann hier direkt im Browser getestet werden – optimiert für größere Bildschirme (&gt;800px Breite).</h3>
-        <a href="board/" target="_blank" class="btn btn-lg btn-center">Online-Tool starten</a>
+        <a href="#spielbrett" class="btn btn-lg btn-center">Zum Karten-Board</a>
         <div style="margin-top:16px;">
           <a href="#protokoll" class="hero-scroll-link">Direkt zum Workshop-Protokoll ↓</a>
         </div>
@@ -281,92 +283,213 @@
       </div>
     </section>
 
-    <!-- SECTION 3: KURZANLEITUNG -->
+    <!-- SECTION 3: SPIELBRETT -->
+    <section class="section-brett" id="spielbrett">
+      <div class="brett-kopf">
+        <h2 class="mb-16">Karten-Board</h2>
+        <p>Karten im Generator anlegen und auf das passende Feld ziehen. Mit der Tastatur geht es auch: Karte auswählen, mit den Pfeiltasten verschieben, mit Entf löschen.</p>
+      </div>
+      <div class="brett-rahmen" tabindex="0" role="region" aria-label="Karten-Board, seitlich verschiebbar">
+        <div class="brett" id="brett">
+
+          <div class="brett-feld brett-kontext" data-ziel>
+            <span class="brett-nr">1</span>
+            <h3>Kontext</h3>
+            <p>Verstehen Sie die Situation: Für wen? Wo? Was ist die zentrale Aufgabe?</p>
+            <div class="brett-plaetze">
+              <div class="brett-platz k-szenario">Szenario-Karten</div>
+              <div class="brett-platz k-persona">Persona-Karten</div>
+              <div class="brett-platz k-mission">Missions-Karten</div>
+            </div>
+          </div>
+
+          <form class="brett-feld brett-generator" id="brett-form">
+            <h3>Generator</h3>
+            <p>Erstellen Sie neue Karten:</p>
+            <label for="brett-typ">Kartentyp</label>
+            <select id="brett-typ">
+              <option value="k-szenario">Szenario</option>
+              <option value="k-persona">Persona</option>
+              <option value="k-mission">Mission</option>
+              <option value="k-daten">Datenquelle</option>
+              <option value="k-physisch">Interaktion Physisch</option>
+              <option value="k-lernziel">KI-Lernziel</option>
+              <option value="k-digital">Interaktion Digital</option>
+              <option value="k-reflexion">Reflexion</option>
+              <option value="k-story">Storyboard</option>
+            </select>
+            <label for="brett-titel">Titel</label>
+            <input id="brett-titel" type="text" maxlength="50" autocomplete="off" placeholder="z. B. Selbstständig wohnen">
+            <label for="brett-text">Beschreibung</label>
+            <textarea id="brett-text" maxlength="170" placeholder="Kurzbeschreibung der Karte …"></textarea>
+            <div class="brett-knoepfe">
+              <button type="submit" class="btn btn-black">Karte generieren</button>
+              <button type="button" class="btn" id="brett-pdf">Board als PDF</button>
+            </div>
+            <p class="brett-meldung" id="brett-meldung" role="status"></p>
+          </form>
+
+          <div class="brett-ablauf">
+            <div class="brett-feld" data-ziel>
+              <span class="brett-nr">2</span>
+              <h3>Input</h3>
+              <p>Welche Daten verarbeitet die KI?</p>
+              <div class="brett-plaetze">
+                <div class="brett-platz k-daten">Datenquellen</div>
+                <div class="brett-platz k-physisch">Interaktion Physisch</div>
+              </div>
+            </div>
+            <div class="brett-feld" data-ziel>
+              <span class="brett-nr">3</span>
+              <h3>Motor</h3>
+              <p>Was soll das System lernen?</p>
+              <div class="brett-plaetze">
+                <div class="brett-platz k-lernziel">KI-Lernziel</div>
+              </div>
+            </div>
+            <div class="brett-feld brett-output" data-ziel>
+              <span class="brett-nr">4</span>
+              <h3>Output</h3>
+              <p>Wie präsentiert sich das Ergebnis?</p>
+              <div class="brett-plaetze">
+                <div class="brett-platz k-digital">Interaktion Digital</div>
+                <div class="brett-platz k-physisch">Interaktion Physisch</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-storyboard" data-ziel>
+            <span class="brett-nr">5</span>
+            <h3>Storyboard</h3>
+            <p>Die Geschichte in 9 Schritten:</p>
+            <div class="brett-storyfelder" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span>
+              <span>4</span><span>5</span><span>6</span>
+              <span>7</span><span>8</span><span>9</span>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-reflexion" data-ziel>
+            <span class="brett-nr">6</span>
+            <h3>Reflexion</h3>
+            <p>Ethische Dimensionen</p>
+            <div class="brett-plaetze">
+              <div class="brett-platz k-reflexion">Ethik-Reflexion</div>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-redesign" data-ziel>
+            <h3><label for="brett-redesign">Redesign</label></h3>
+            <p>Welche Anpassungen vornehmen?</p>
+            <textarea id="brett-redesign"></textarea>
+          </div>
+
+          <div class="brett-pitch">
+            <div class="brett-feld">
+              <span class="brett-nr">7</span>
+              <h3>Elevator Pitch</h3>
+              <p>Pitch-Template:</p>
+              <div class="brett-vorlage">„Für <strong>[Persona]</strong> im Szenario <strong>[Szenario]</strong>, die <strong>[Problem]</strong> hat, schafft unsere Idee <strong>[Mission]</strong>, indem sie <strong>[Datenquelle]</strong> über ein <strong>[Physischer Input]</strong> aufnimmt. Die KI kann <strong>[KI-Lernziel]</strong> und gibt das Ergebnis als <strong>[Digital/Physischer Output]</strong> aus. Unser größtes ethisches Bedenken (<strong>[Ethik-Thema]</strong>) lösen wir, indem wir <strong>[Lösung]</strong>.“</div>
+            </div>
+            <div class="brett-feld">
+              <h3><label for="brett-pitchtext">Ausgefüllter Pitch</label></h3>
+              <textarea id="brett-pitchtext" placeholder="Geben Sie hier Ihren ausgefüllten Pitch ein …"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="brett-hinweis">Das Board wird nicht gespeichert. Wer es behalten will, wählt „Board als PDF“ und im Druckdialog „Als PDF speichern“. Das Blatt hat das Format A0.</p>
+    </section>
+
+    <!-- SECTION 4: KURZANLEITUNG -->
     <section class="section-kurzanleitung">
       <div class="container">
         <h2 class="mb-32">Kurzanleitung – 90-Minuten-Workshop</h2>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 1</span>
+            <span class="phase-number">Schritt 1</span>
+            <span class="phase-duration">15 min</span>
+            <span class="phase-title">Kontext</span>
+          </div>
+          <div class="phase-content">
+            <p>Szenario, Persona und Mission wählen. Das Team notiert ein bis zwei Kernprobleme der Persona.</p>
+          </div>
+        </div>
+
+        <div class="phase-row">
+          <div class="phase-left">
+            <span class="phase-number">Schritt 2</span>
             <span class="phase-duration">10 min</span>
-            <span class="phase-title">Einführung &amp; Warm-Up</span>
+            <span class="phase-title">Input</span>
           </div>
           <div class="phase-content">
-            <p>Der Moderator stellt das Ziel des Workshops vor: Gemeinsam eine KI-Idee zu entwickeln, die nicht nur „smart", sondern auch „sinnvoll" ist. Eine kurze Warm-Up-Frage bricht das Eis.</p>
+            <p>Festlegen, welche Daten die KI nutzt und wie sie erfasst werden.</p>
           </div>
         </div>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 2</span>
-            <span class="phase-duration">15 min</span>
-            <span class="phase-title">Szenario &amp; Persona</span>
+            <span class="phase-number">Schritt 3</span>
+            <span class="phase-duration">10 min</span>
+            <span class="phase-title">KI-Fähigkeit</span>
           </div>
           <div class="phase-content">
-            <p>Jedes Team wählt ein Szenario (das „Wo") und eine Persona (das „Wer"). Aufgabe: Ein klares Problem oder einen ungedeckten Bedarf für diese Persona formulieren.</p>
+            <p>Ein KI-Lernziel wählen, etwa Klassifikation, Prognose oder Generierung. Passt es zum Problem?</p>
           </div>
         </div>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 3</span>
-            <span class="phase-duration">20 min</span>
-            <span class="phase-title">Daten &amp; KI-Lernziel</span>
-          </div>
-          <div class="phase-content">
-            <p>Welche Datenquellen könnten helfen? Aufbauend darauf wird das KI-Lernziel gewählt: Soll die KI etwas erkennen (Klassifikation), vorhersagen (Prognose) oder Neues erschaffen (Generierung)?</p>
-          </div>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-left">
-            <span class="phase-number">Phase 4</span>
-            <span class="phase-duration">15 min</span>
+            <span class="phase-number">Schritt 4</span>
+            <span class="phase-duration">10 min</span>
             <span class="phase-title">Interaktion</span>
           </div>
           <div class="phase-content">
-            <p>Wie interagiert die Persona mit dem System? Digital über Dashboard oder Chatbot? Oder mit physischen Interfaces wie Kamera und LED-Signal?</p>
+            <p>Bestimmen, wie das Ergebnis bei der Persona ankommt, digital oder physisch.</p>
           </div>
         </div>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 5</span>
+            <span class="phase-number">Schritt 5</span>
             <span class="phase-duration">15 min</span>
             <span class="phase-title">Storyboard</span>
           </div>
           <div class="phase-content">
-            <p>Das Team visualisiert die gesamte Nutzererfahrung als Storyboard in 4–6 Schritten – von der Datenerfassung bis zur finalen Entscheidung.</p>
+            <p>Die Karten zu einer Geschichte verbinden: Situation, Input, Blackbox, Output, Reaktion.</p>
           </div>
         </div>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 6</span>
-            <span class="phase-duration">10 min</span>
-            <span class="phase-title">Ethik-Reflexion</span>
+            <span class="phase-number">Schritt 6</span>
+            <span class="phase-duration">20 min</span>
+            <span class="phase-title">Reflexion</span>
           </div>
           <div class="phase-content">
-            <p>Das Team diskutiert: Wo könnte die Idee Schaden anrichten? Wessen Daten nutzen wir und ist das fair? Ist die Entscheidung der KI nachvollziehbar?</p>
+            <p>Die Idee mit den Reflexions-Karten prüfen und danach ändern. Wen könnte sie benachteiligen? Ist sie nachvollziehbar? Welche Daten braucht sie wirklich?</p>
           </div>
         </div>
 
         <div class="phase-row">
           <div class="phase-left">
-            <span class="phase-number">Phase 7</span>
+            <span class="phase-number">Schritt 7</span>
             <span class="phase-duration">10 min</span>
             <span class="phase-title">Pitch</span>
           </div>
           <div class="phase-content">
-            <p>Jedes Team hat 3 Minuten, um seine Idee dem Rest der Gruppe vorzustellen: Problem, KI-Kern, Interaktion und wichtigste ethische Erkenntnis.</p>
+            <p>Die Idee mit der Vorlage zusammenfassen und der Gruppe vorstellen.</p>
           </div>
         </div>
+
+        <p style="margin-top:24px;">Alle Schritte mit Karten und Leitfragen stehen in der <a href="../anleitung/" style="color:inherit;text-decoration:underline;">Anleitung</a>.</p>
 
       </div>
     </section>
 
-    <!-- SECTION 4: WORKSHOP-PROTOKOLL -->
+    <!-- SECTION 5: WORKSHOP-PROTOKOLL -->
     <section class="section-protokoll" id="protokoll">
       <div class="container">
         <h2 class="mb-16">Workshop-Protokoll</h2>
@@ -488,7 +611,7 @@
       </div>
     </section>
 
-    <!-- SECTION 5: DOWNLOAD ALTERNATIVE -->
+    <!-- SECTION 6: DOWNLOAD ALTERNATIVE -->
     <section class="section-download">
       <div class="container">
         <h2 class="mb-16">Lieber offline arbeiten?</h2>
@@ -599,6 +722,7 @@
       });
     })();
   </script>
+  <script src="../spielbrett.js"></script>
 
 </body>
 </html>
