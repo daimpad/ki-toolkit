@@ -151,6 +151,17 @@ Auch diese Datei liegt im ZIP. Das Karten-Board gibt es nur als fertiges PDF.
 
 ---
 
+## Offene Ideen
+
+Diese Materialien gibt es noch nicht. Sie standen bisher als Tipps auf der Methode-Seite:
+
+- Karten in Großdruck (mindestens 18 pt)
+- Glossar, das technische Begriffe in Alltagssprache erklärt
+- Begleitheft zu den theoretischen Grundlagen (Value-Sensitive Design, Co-Design, Boundary Objects)
+- Vorlage für ein Reflexionsprotokoll: Was lief im Workshop gut, wo gab es Spannungen oder Machtgefälle?
+
+---
+
 ## Herkunft
 
 Das KI-Toolkit baut auf den [Tiles-Karten](https://www.tilestoolkit.io/) auf, einem Kartenset für das Internet der Dinge, das an der NTNU in Trondheim entstand. Beschrieben ist es in: Mora, Gianni und Divitini, [Tiles: A Card-based Ideation Toolkit for the Internet of Things](https://doi.org/10.1145/3064663.3064699), DIS 2017. Tiles steht unter der [MIT-Lizenz](site/lizenz-tiles.txt), Copyright (c) 2019 Tiles Technologies AS.
