@@ -134,6 +134,46 @@ const kartenData = [
     "beschreibung": "Möchte so lange wie möglich selbstständig leben. Sucht nach unauffälliger technischer Unterstützung, die Sicherheit gibt, ohne zu bevormunden."
   },
   {
+    "set": "Mission",
+    "titel": "Anträge verständlich machen",
+    "beschreibung": "Menschen verstehen, was in Bescheiden und Formularen steht. Erreicht, wenn sie den nächsten Schritt ohne Rückfrage kennen."
+  },
+  {
+    "set": "Mission",
+    "titel": "Passende Hilfe finden",
+    "beschreibung": "Ratsuchende kommen gleich zu der Stelle, die zuständig ist. Erreicht, wenn niemand mehrfach weitergeschickt wird."
+  },
+  {
+    "set": "Mission",
+    "titel": "In eigener Sprache beraten",
+    "beschreibung": "Beratung gelingt auch ohne gemeinsame Sprache. Erreicht, wenn beide Seiten dasselbe verstanden haben und Vertrauliches vertraulich bleibt."
+  },
+  {
+    "set": "Mission",
+    "titel": "Selbstständig wohnen",
+    "beschreibung": "Menschen bekommen im Alltag so viel Unterstützung, wie sie selbst wollen. Erreicht, wenn sie in ihrer Wohnung leben und selbst entscheiden."
+  },
+  {
+    "set": "Mission",
+    "titel": "Einsamkeit früh bemerken",
+    "beschreibung": "Kontakt entsteht, bevor sich jemand ganz zurückzieht. Erreicht, wenn aus einem Hinweis ein Gespräch wird, ohne dass jemand überwacht wird."
+  },
+  {
+    "set": "Mission",
+    "titel": "Barrieren melden und beheben",
+    "beschreibung": "Hindernisse in Gebäuden, auf Wegen und in Texten werden bekannt. Erreicht, wenn jemand zuständig ist und das Hindernis verschwindet."
+  },
+  {
+    "set": "Mission",
+    "titel": "Ehrenamtliche passend einsetzen",
+    "beschreibung": "Aufgaben passen zu Zeit, Können und Wünschen der Freiwilligen. Erreicht, wenn sie wiederkommen und keine Aufgabe liegen bleibt."
+  },
+  {
+    "set": "Mission",
+    "titel": "Wissen im Team halten",
+    "beschreibung": "Erfahrung bleibt in der Einrichtung, auch wenn jemand geht. Erreicht, wenn Neue die wichtigsten Antworten finden, ohne lange zu suchen."
+  },
+  {
     "set": "Datenquelle",
     "titel": "Bilder & Fotos",
     "beschreibung": "Statische visuelle Daten. (z.B. Porträts, medizinische Scans (MRT, Röntgen), Satellitenbilder, Produktfotos)."
