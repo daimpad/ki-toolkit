@@ -33,6 +33,10 @@ jobs:
           [ -d fonts ]         && cp -r fonts         _build/fonts
           [ -d kartengenerator ] && cp -r kartengenerator _build/kartengenerator
           [ -d pdf ]           && cp -r pdf           _build/pdf
+          # Die Downloads lagen in WordPress unter dieser Adresse. Verweise von
+          # anderen Websites sollen weiter funktionieren.
+          mkdir -p _build/wp-content/uploads
+          cp pdf/KI-Toolkit.de_*.pdf KI-Toolkit.de_.zip _build/wp-content/uploads/
 
       - name: Configure Pages
         uses: actions/configure-pages@v4
