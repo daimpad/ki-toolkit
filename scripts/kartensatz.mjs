@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Setzt den druckfertigen Kartensatz aus kartengenerator/karten-data.js.
 //
-//     node scripts/kartensatz.mjs <ausgabe.pdf>
+//     node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend]
+//
+// Ohne zweite Angabe entstehen nur die Vorderseiten. Mit ihr folgt auf jedes
+// Blatt die passende Rückseite, zum beidseitigen Druck über die lange Kante.
 //
 // Maße, Schriften und Aufbau folgen der ersten Auflage: neun Karten je
 // A4-Blatt, jede 63 x 88 mm. Farben und Texte kommen aus dem Kartengenerator,
 // damit gedruckte und selbst erzeugte Karten zusammenpassen.
 //
-// Jedes Blatt trägt nur eine Kategorie. So lassen sich die passenden
-// Rückseiten aufdrucken, und der Stapel ist nach dem Schneiden sortiert.
+// Jedes Blatt trägt nur eine Kategorie. So hat es eine einheitliche Rückseite,
+// und der Stapel ist nach dem Schneiden sortiert.
 //
 // Braucht Playwright mit Chromium (npm i playwright).
 import fs from 'node:fs';
@@ -20,7 +23,24 @@ import { createRequire } from 'node:module';
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ausgabe = process.argv[2];
 if (!ausgabe) {
-  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf>');
+  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend]');
+  process.exit(1);
+}
+
+// Zeichnungen der Rückseiten in svg/Zeichenflaeche-<Nummer>.svg
+const RUECKSEITEN = {
+  vollfarbe: {
+    Szenario: 11, Persona: 10, Mission: 12, Datenquelle: 13, 'KI-Lernziel': 17,
+    'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, 'Ethik-Reflexion': 15,
+  },
+  farbschonend: {
+    Szenario: 5, Persona: 2, Mission: 4, Datenquelle: 3, 'KI-Lernziel': 9,
+    'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, 'Ethik-Reflexion': 8,
+  },
+};
+const art = process.argv[3];
+if (art && !RUECKSEITEN[art]) {
+  console.error(`Unbekannte Rückseite: ${art}`);
   process.exit(1);
 }
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), 'utf8');
@@ -50,8 +70,19 @@ const karte = (k, i) => {
   </article>`;
 };
 
+// Von hinten gesehen sind die Spalten vertauscht. Die Vollfarbe läuft 1,5 mm
+// über die Schnittkante hinaus, damit ein leicht versetzter Druck keinen weißen
+// Rand hinterlässt. Eine eigene Schnittlinie hat die Rückseite nicht.
+const rueckseite = (set, i) => {
+  const x = 4.8 + (2 - (i % 3)) * 68.6;
+  const y = 4.2 + Math.floor(i / 3) * 92.3;
+  const farbe = art === 'vollfarbe' ? farben[set] : '#fff';
+  return `<div class="rueck" style="left:${x - 1.5}mm;top:${y - 1.5}mm;background:${farbe}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
+};
+
 const zahlen = [];
 const blaetter = [];
+let vorn = 0;
 for (const set of Object.keys(farben)) {
   const satz = karten.filter((k) => k.set === set);
   zahlen.push([set, satz.length]);
@@ -59,6 +90,8 @@ for (const set of Object.keys(farben)) {
   for (let b = 0; b < n; b++) {
     blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map(karte).join('')}
       <footer>KI-Toolkit · ${esc(set)} · Blatt ${b + 1} von ${n} · ki-toolkit.de · CC BY 4.0, Damian Paderta</footer></section>`);
+    vorn += 1;
+    if (art) blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map((_, i) => rueckseite(set, i)).join('')}</section>`);
   }
 }
 if (zahlen.reduce((s, [, n]) => s + n, 0) !== karten.length) {
@@ -89,6 +122,10 @@ const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>
   header { height: 36mm; padding: 6mm 5mm 0; font: 700 14pt/1.2 'Aleo'; hyphens: manual; }
   h2 { margin: 7mm 5mm 0; font-size: 7.5pt; line-height: 1; font-weight: 700; text-transform: uppercase; }
   article p { margin: 2.8mm 5mm 0; font-size: 10pt; line-height: 4.6mm; }
+  .rueck { position: absolute; width: 66.2mm; height: 91.2mm; }
+  /* Die Zeichnungen haben teils einen Rahmen, teils farbige Ecken. Beides
+     schneidet clip-path ab, die Fläche darunter trägt die Farbe. */
+  .rueck img { position: absolute; left: 50%; top: 50%; height: 88.2mm; transform: translate(-50%, -50%); clip-path: inset(6%); }
   .fest { white-space: nowrap; }
   footer { position: absolute; left: 4.8mm; bottom: 9mm; font-size: 7pt; color: #767676; }
   .impressum { padding: 20mm; font-size: 10.5pt; line-height: 1.5; }
@@ -122,4 +159,4 @@ try {
   await browser.close();
   fs.rmSync(vorlage);
 }
-console.log(`${karten.length} Karten auf ${blaetter.length - 1} Blättern, dazu eine Seite mit Lizenz und Herkunft: ${ausgabe}`);
+console.log(`${karten.length} Karten auf ${vorn} Blättern${art ? ` mit Rückseiten (${art})` : ''}, dazu eine Seite mit Lizenz und Herkunft: ${ausgabe}`);
