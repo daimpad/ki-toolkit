@@ -30,9 +30,6 @@
   <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    :root { --case-accent: #1A56A4; }
-  </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -57,67 +54,65 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="case">
 
-    <section class="case-hero">
-      <div class="container">
-        <div class="case-breadcrumb">
-          <a href="../praxisbeispiele/">← Alle Praxisbeispiele</a>
-        </div>
-        <span class="case-sector-badge">Öffentliche Verwaltung</span>
+    <section class="page-hero case-hero">
+      <div class="container-wide">
+        <p class="case-path"><a href="../praxisbeispiele/">Praxisbeispiele</a> · Öffentliche Verwaltung</p>
         <h1>Bürger-Chatbot für die Kreisstadt Nordtal</h1>
-        <p class="case-hero-lead">Sechs Abteilungen, vier Stunden, drei ausgearbeitete KI-Konzepte – wie eine Stadtverwaltung mit dem KI-Toolkit den Grundstein für ihren ersten KI-Einsatz gelegt hat.</p>
-        <div class="case-meta-bar">
-          <div class="case-meta-item"><span class="val">6</span><span class="label">Teilnehmende</span></div>
-          <div class="case-meta-item"><span class="val">4 Std.</span><span class="label">Workshop-Dauer</span></div>
-          <div class="case-meta-item"><span class="val">3</span><span class="label">KI-Konzepte</span></div>
-          <div class="case-meta-item"><span class="val">1</span><span class="label">Pilotprojekt</span></div>
-        </div>
+        <p>Sechs Abteilungen, vier Stunden, drei ausgearbeitete KI-Konzepte – wie eine Stadtverwaltung mit dem KI-Toolkit den Grundstein für ihren ersten KI-Einsatz gelegt hat.</p>
       </div>
     </section>
 
     <section>
+      <div class="container-wide">
+        <div class="case-start">
+          <img class="frame" src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" width="1152" height="896">
+          <dl class="case-facts">
+            <div><dt>Teilnehmende</dt><dd>6</dd></div>
+            <div><dt>Workshop-Dauer</dt><dd>4 Std.</dd></div>
+            <div><dt>KI-Konzepte</dt><dd>3</dd></div>
+            <div><dt>Pilotprojekt</dt><dd>1</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-text">
       <div class="container">
 
-        <div class="case-img">
-          <img src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" loading="lazy">
-        </div>
-
-        <!-- AUSGANGSSITUATION -->
-        <div class="section-box mb-32">
-          <h2 class="mb-16">Ausgangssituation</h2>
+        <div class="box">
+          <h2>Ausgangssituation</h2>
           <p>Die Kreisstadt Nordtal (fiktiv, ca. 45.000 Einwohnende) stand vor einer typischen Herausforderung: Das Bürgeramt verzeichnete täglich über 200 Telefonanfragen zu Standardthemen – Öffnungszeiten, Antragsvoraussetzungen, Wartezeiten. Das IT-Referat hatte bereits erste KI-Tools evaluiert, ohne dass die Fachabteilungen eingebunden waren.</p>
           <p>Ziel des Workshops war es nicht, sofort eine technische Lösung zu wählen, sondern <strong>Klarheit darüber zu schaffen, was eine KI überhaupt leisten soll – und was nicht</strong>. Dazu wurden Vertreter:innen aus sechs Bereichen eingeladen: Bürgeramt, IT, Datenschutz, Kommunikation, Personalrat und Stadtplanung.</p>
         </div>
 
-        <!-- VORGEHEN -->
-        <div class="section-box mb-32">
-          <h2 class="mb-16">Vorgehen</h2>
+        <div class="box">
+          <h2>Vorgehen</h2>
           <p>Der Workshop folgte der KI-Toolkit-Anleitung in sieben Phasen. Besonders intensiv wurden die Phasen <em>Persona</em> und <em>Reflexion</em> bearbeitet – da sich hier schnell zeigte, dass die Vorstellungen über Bürger:innen als Nutzende weit auseinandergingen.</p>
 
-          <h3 class="mb-16 mt-24">Eingesetzte Kartentypen</h3>
-          <div class="cards-used">
-            <span class="card-tag">Szenario</span>
-            <span class="card-tag">Persona</span>
-            <span class="card-tag">Datenquelle</span>
-            <span class="card-tag">Reflexion</span>
-          </div>
+          <h3>Eingesetzte Kartentypen</h3>
+          <ul class="case-cards" role="list">
+            <li><img class="playcard" src="../svg/Zeichenflaeche-11.svg" alt="" width="558" height="748" loading="lazy">Szenario</li>
+            <li><img class="playcard" src="../svg/Zeichenflaeche-10.svg" alt="" width="560" height="747" loading="lazy">Persona</li>
+            <li><img class="playcard" src="../svg/Zeichenflaeche-13.svg" alt="" width="560" height="748" loading="lazy">Datenquelle</li>
+            <li><img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="" width="558" height="752" loading="lazy">Reflexion</li>
+          </ul>
 
-          <p class="mt-16">Die Gruppe erarbeitete zunächst drei Szenarien: (1) einen reaktiven FAQ-Chatbot, (2) einen proaktiven Terminassistenten und (3) eine interne Wissenssuche für Sachbearbeiter:innen. Jedes Szenario wurde mit je zwei Persona-Karten (ältere Bürger:in ohne Smartphone-Erfahrung; technikaffine junge Person) gespiegelt.</p>
+          <p>Die Gruppe erarbeitete zunächst drei Szenarien: (1) einen reaktiven FAQ-Chatbot, (2) einen proaktiven Terminassistenten und (3) eine interne Wissenssuche für Sachbearbeiter:innen. Jedes Szenario wurde mit je zwei Persona-Karten (ältere Bürger:in ohne Smartphone-Erfahrung; technikaffine junge Person) gespiegelt.</p>
 
-          <div class="quote-box">
-            <p>„Erst als wir die Datenschutzbeauftragte mit der Persona-Karte ‚Rentnerin, kein Smartphone‘ konfrontiert haben, wurde uns klar: Ein Chatbot, der nur per App erreichbar ist, löst unser Problem nicht.“</p>
-            <cite>— Teilnehmerin aus dem Bürgeramt (fiktiv)</cite>
-          </div>
+          <figure class="case-quote">
+            <blockquote><p>„Erst als wir die Datenschutzbeauftragte mit der Persona-Karte ‚Rentnerin, kein Smartphone‘ konfrontiert haben, wurde uns klar: Ein Chatbot, der nur per App erreichbar ist, löst unser Problem nicht.“</p></blockquote>
+            <figcaption>Teilnehmerin aus dem Bürgeramt (fiktiv)</figcaption>
+          </figure>
 
           <p>In der Reflexionsphase identifizierte die Gruppe drei kritische Punkte: Datensparsamkeit, Transparenz gegenüber Bürger:innen (KI erkennbar machen) und die Frage, bei welchen Anliegen menschliche Intervention zwingend sein muss.</p>
         </div>
 
-        <!-- ERGEBNIS -->
-        <div class="section-box mb-32">
-          <h2 class="mb-16">Ergebnis</h2>
+        <div class="box">
+          <h2>Ergebnis</h2>
           <p>Am Ende des Workshops standen drei ausformulierte KI-Konzepte als Storyboards, bewertet nach Machbarkeit, Datenschutzkonformität und erwartetem Nutzen. Das Team entschied sich einstimmig für Szenario 3 – die <strong>interne Wissenssuche für Sachbearbeiter:innen</strong> – als Pilotprojekt, da es:</p>
-          <ul class="takeaway-list">
+          <ul>
             <li>keine personenbezogenen Bürger:innendaten erfordert</li>
             <li>unmittelbar zur Entlastung des Bürgeramts beiträgt</li>
             <li>ohne externe IT-Vergabe zunächst intern erprobt werden kann</li>
@@ -126,10 +121,9 @@
           <p>Das ausgearbeitete Storyboard diente direkt als Grundlage für eine interne Projektskizze und einen Förderantrag beim kommunalen Digitalisierungsfonds.</p>
         </div>
 
-        <!-- LEARNINGS -->
-        <div class="section-box mb-32">
-          <h2 class="mb-16">Was andere daraus lernen können</h2>
-          <ul class="takeaway-list">
+        <div class="box">
+          <h2>Was andere daraus lernen können</h2>
+          <ul>
             <li>Datenschutz früh einbinden – nicht als Bremse, sondern als Designparameter</li>
             <li>Mit internen Anwendungsfällen starten, bevor KI nach außen kommuniziert wird</li>
             <li>Persona-Karten helfen, abstrakte Zielgruppen konkret zu machen</li>
@@ -137,25 +131,21 @@
           </ul>
         </div>
 
-        <!-- NAV -->
-        <div class="case-nav">
-          <a href="../praxisbeispiele/" class="btn btn-outline">← Alle Beispiele</a>
-          <a href="../praxisbeispiele-hochschule/" class="btn">Nächstes Beispiel →</a>
+        <div class="btn-row case-nav">
+          <a href="../praxisbeispiele/" class="btn btn-outline">Alle Beispiele</a>
+          <a href="../praxisbeispiele-hochschule/" class="btn">Nächstes Beispiel</a>
         </div>
 
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section-ausprobieren">
+    <section class="section-yellow case-end text-center">
       <div class="container">
-        <div class="section-box text-center">
-          <h2 class="mb-16">Für Ihre Organisation</h2>
-          <p style="max-width:560px; margin:0 auto 32px;">Das KI-Toolkit steht kostenlos zum Download bereit – oder buchen Sie einen professionell moderierten Workshop für Ihr Team.</p>
-          <div class="btn-row" style="justify-content:center;">
-            <a href="../download/" class="btn">Materialien herunterladen</a>
-            <a href="../workshop/" class="btn btn-outline">Workshop anfragen</a>
-          </div>
+        <h2>Für Ihre Organisation</h2>
+        <p>Das KI-Toolkit steht kostenlos zum Download bereit – oder buchen Sie einen professionell moderierten Workshop für Ihr Team.</p>
+        <div class="btn-row">
+          <a href="../download/" class="btn">Materialien herunterladen</a>
+          <a href="../workshop/" class="btn btn-outline">Workshop anfragen</a>
         </div>
       </div>
     </section>
