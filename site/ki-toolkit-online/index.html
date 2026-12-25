@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KI-Toolkit Online – KI-Toolkit</title>
-  <meta name="description" content="Das KI-Toolkit als interaktives Online-Tool direkt im Browser testen – für digitale Workshops und remote Teams.">
-  <meta property="og:title" content="KI-Toolkit Online – KI-Toolkit">
-  <meta property="og:description" content="Das KI-Toolkit als interaktives Online-Tool direkt im Browser testen – für digitale Workshops und remote Teams.">
+  <title>Online-Board – KI-Toolkit</title>
+  <meta name="description" content="Das Karten-Board des KI-Toolkits im Browser: aus 109 Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
+  <meta property="og:title" content="Online-Board – KI-Toolkit">
+  <meta property="og:description" content="Das Karten-Board des KI-Toolkits im Browser: aus 109 Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/ki-toolkit-online/">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -200,6 +200,8 @@
         <ul class="nav-links" id="navLinks" role="list">
           <li><a href="../methode/">Methode</a></li>
           <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../ki-toolkit-online/">Online-Board</a></li>
+          <li><a href="../kartengenerator/">Kartengenerator</a></li>
           <li><a href="../workshop/">Workshop</a></li>
           <li><a href="../ueber/">Über</a></li>
           <li><a href="../download/">Download</a></li>
@@ -211,14 +213,14 @@
   <main id="main-content">
 
     <section class="page-hero">
-      <div class="container-wide"><h1>KI-Toolkit online</h1></div>
+      <div class="container-wide"><h1>Online-Board</h1></div>
     </section>
 
     <section class="einstieg">
       <div class="container">
         <p class="lead">Das KI-Toolkit kann hier getestet werden.</p>
         <p class="lead">Es ist grundsätzlich für die Zusammenarbeit vor Ort mit Printmaterialien ausgerichtet.</p>
-        <p class="lead">Das Tool ist zur Arbeit an größeren Bildschirmen (&gt;&nbsp;800&nbsp;px Breite) optimiert. Auf dem Handy stehen die Felder untereinander.</p>
+        <p class="lead">Das Online-Board ist zur Arbeit an größeren Bildschirmen (&gt;&nbsp;800&nbsp;px Breite) optimiert. Auf dem Handy stehen die Felder untereinander.</p>
 
         <details class="klapp kurz">
           <summary><h2>Kurzanleitung</h2> <svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1.5 12.5 7 18l5.5-5.5"/></svg></summary>
@@ -262,9 +264,9 @@
               <button type="button" class="k-persona" data-kategorie="k-persona">Persona</button>
               <button type="button" class="k-mission" data-kategorie="k-mission">Mission</button>
               <button type="button" class="k-daten" data-kategorie="k-daten">Datenquelle</button>
-              <button type="button" class="k-physisch" data-kategorie="k-physisch">Interaktion physisch</button>
+              <button type="button" class="k-physisch" data-kategorie="k-physisch">Interaktion II (physisch)</button>
               <button type="button" class="k-lernziel" data-kategorie="k-lernziel">KI-Lernziel</button>
-              <button type="button" class="k-digital" data-kategorie="k-digital">Interaktion digital</button>
+              <button type="button" class="k-digital" data-kategorie="k-digital">Interaktion (digital)</button>
               <button type="button" class="k-reflexion" data-kategorie="k-reflexion">Reflexion</button>
             </div>
             <div class="brett-knoepfe">
@@ -281,7 +283,7 @@
               <p>Welche Daten verarbeitet die KI?</p>
               <div class="brett-plaetze">
                 <button type="button" class="brett-platz k-daten" data-typ="k-daten" data-platz="daten">Datenquelle</button>
-                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-input">Interaktion physisch</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-input">Interaktion II (physisch)</button>
               </div>
             </div>
             <div class="brett-feld" data-ziel>
@@ -297,8 +299,8 @@
               <h3>Output</h3>
               <p>Wie präsentiert sich das Ergebnis?</p>
               <div class="brett-plaetze">
-                <button type="button" class="brett-platz k-digital" data-typ="k-digital" data-platz="digital">Interaktion digital</button>
-                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-output">Interaktion physisch</button>
+                <button type="button" class="brett-platz k-digital" data-typ="k-digital" data-platz="digital">Interaktion (digital)</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-output">Interaktion II (physisch)</button>
               </div>
             </div>
           </div>
@@ -377,9 +379,9 @@
               <option value="k-persona">Persona</option>
               <option value="k-mission">Mission</option>
               <option value="k-daten">Datenquelle</option>
-              <option value="k-physisch">Interaktion physisch</option>
+              <option value="k-physisch">Interaktion II (physisch)</option>
               <option value="k-lernziel">KI-Lernziel</option>
-              <option value="k-digital">Interaktion digital</option>
+              <option value="k-digital">Interaktion (digital)</option>
               <option value="k-reflexion">Reflexion</option>
               <option value="k-story">Storyboard</option>
             </select>
@@ -538,7 +540,7 @@
         </div>
         <nav class="footer-nav" aria-label="Footer Navigation 1">
           <a href="../kontakt/">Kontakt</a>
-          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../ki-toolkit-online/">Online-Board</a>
           <a href="../kartengenerator/">Kartengenerator</a>
           <a href="../praxisbeispiele/">Praxisbeispiele</a>
         </nav>
