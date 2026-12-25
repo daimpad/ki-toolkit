@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KI-Toolkit Karten-Board</title>
+<!-- Vorlage für das Karten-Board zum Ausdrucken, in echter Größe: 1 mm hier ist
+     1 mm auf A1. Setzen mit scripts/karten-board.mjs. -->
+<style>
+  @font-face { font-family: 'Albert Sans'; font-weight: 400 700; src: url('../site/fonts/Albert-Sans-normal.woff2'); }
+  @font-face { font-family: 'Aleo'; font-weight: 400 700; src: url('../site/fonts/Aleo-normal.woff2'); }
+  @page { size: 594mm 841mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 594mm; height: 840.5mm; overflow: hidden; padding: 20mm 24mm 0; background: #eeedeb; color: #111; font: 18.5pt/1.32 'Albert Sans', sans-serif; }
+
+  header { display: flex; align-items: center; gap: 8mm; height: 34mm; margin-bottom: 8mm; }
+  h1 { margin-right: auto; font: 700 78pt/1 'Aleo', serif; }
+  h1 sup { margin-left: 3mm; font-size: 28pt; vertical-align: 13mm; }
+  .kopf { height: 26mm; padding: 3mm 4mm; font: 700 17pt/1 'Aleo', serif; color: #6b6b6b; }
+
+  .reihe { display: grid; gap: 7mm; margin-bottom: 7mm; }
+  .feld { display: grid; overflow: hidden; padding: 8mm 9mm; background: #fff; border: 1mm solid #111; border-radius: 11mm; }
+  h2 { display: flex; align-items: center; gap: 5mm; margin-bottom: 4mm; font: 700 46pt/1 'Aleo', serif; white-space: nowrap; }
+  h2 b { flex: none; width: 18mm; height: 18mm; border-radius: 50%; background: #111; color: #fff; font: 700 28pt/18mm 'Albert Sans', sans-serif; text-align: center; }
+  h2.neben { color: #6b6b6b; }
+  p + p, ul + p, p + ul { margin-top: 3mm; }
+  .dauer, .ziel { font-weight: 700; }
+  .fest { white-space: nowrap; }
+  ul { list-style: none; }
+
+  /* Karten messen 63 x 88 mm. Der Platz ist ringsum 2 mm größer. */
+  .plaetze { display: flex; justify-content: center; gap: 6mm; }
+  .platz { flex: none; display: flex; flex-direction: column; align-items: center; width: 67mm; height: 92mm; padding: 5mm 3mm 3mm; border: 1mm solid var(--f); border-radius: 4mm; text-align: center; }
+  .platz i { position: relative; flex: none; width: 50mm; height: 32mm; margin-bottom: 2mm; }
+  /* Der weiße Rahmen deckt die Schnittkante der Zeichnung ab, sonst bleiben feine Linien. */
+  .platz i::after { content: ''; position: absolute; inset: -1mm; border: 2.5mm solid #fff; }
+  .platz img { position: absolute; left: 50%; top: -17mm; height: 82mm; transform: translateX(-50%); clip-path: inset(17mm 5mm 33mm); }
+  .platz strong { font-size: 19pt; line-height: 1.15; }
+  .platz span { font-size: 16pt; font-weight: 700; color: #595959; }
+  .platz em { margin-top: 1.5mm; font-size: 16.5pt; line-height: 1.2; font-style: normal; }
+
+  .zone { padding: 3mm 4mm; border: .8mm dashed #111; border-radius: 4mm; background: #fafafa; font: 700 17pt/1.2 'Aleo', serif; color: #6b6b6b; }
+
+  .kontext { grid-template-columns: 1fr auto 158mm; gap: 8mm; height: 124mm; align-items: center; }
+  .kontext .zone { height: 100%; }
+  .kontext > div:first-child { align-self: start; }
+
+  .mitte { grid-template-columns: 276mm 1fr; height: 330mm; }
+  .bau { grid-template-rows: repeat(3, 1fr); gap: 5mm; }
+  .phase { display: grid; grid-template-columns: 1fr 140mm; gap: 6mm; align-items: center; }
+  .phase > div:first-child { align-self: start; }
+
+  .story { grid-template-rows: auto 1fr; gap: 6mm; padding: 8mm; }
+  .story .text { display: grid; grid-template-columns: 1fr 127mm; gap: 8mm; }
+  .bilder { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5mm; }
+  .bilder .zone { font-size: 22pt; }
+
+  .pruefen { grid-template-columns: 338mm 1fr; height: 146mm; }
+  .reflexion { grid-template-columns: 1fr auto; gap: 8mm; }
+  .reflexion .plaetze { display: grid; grid-template-columns: repeat(3, 67mm); grid-template-rows: 92mm 1fr; gap: 4mm 5mm; }
+  .redesign { grid-template-rows: auto 1fr; gap: 5mm; }
+
+  .pitch { grid-template-columns: 236mm 1fr; gap: 9mm; height: 128mm; }
+  .vorlage { margin-top: 4mm; padding: 4mm 5mm; border: .6mm solid #bbb; border-radius: 4mm; background: #fafafa; }
+  .vorlage p + p { margin-top: 2mm; }
+
+  footer { display: flex; justify-content: space-between; align-items: center; height: 14mm; font-size: 13pt; line-height: 1.3; }
+  footer b { margin-right: auto; font-size: 26pt; font-weight: 400; }
+  footer img { height: 10mm; margin-right: 4mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KI-Toolkit<sup>v1.1</sup></h1>
+  <div class="zone kopf" style="width:122mm">Titel</div>
+  <div class="zone kopf" style="width:98mm">Gruppenname</div>
+  <div class="zone kopf" style="width:50mm">Version</div>
+</header>
+
+<section class="feld reihe kontext">
+  <div>
+    <h2><b>1</b>Kontext</h2>
+    <p class="ziel">Ziel: Ein gemeinsames Verständnis für das Problem und den Menschen schaffen.</p>
+    <p class="dauer">Dauer: 15 Min.</p>
+    <p>Legt eure Karten auf die Felder, eine zweite versetzt darüber.</p>
+    <p>Diskutiert im Team: Was sind die größten Herausforderungen für diese Persona in diesem Szenario?</p>
+  </div>
+  <div class="plaetze">
+    <div class="platz" data-set="Szenario"><i></i><strong>Szenario</strong><span>1 Karte</span><em>Wo spielt eure Idee?</em></div>
+    <div class="platz" data-set="Persona"><i></i><strong>Persona</strong><span>1–2 Karten</span><em>Für wen gestaltet ihr?</em></div>
+    <div class="platz" data-set="Mission"><i></i><strong>Mission</strong><span>1 Karte</span><em>Was ist das Hauptziel?</em></div>
+  </div>
+  <div class="zone">Kernprobleme (1–2 Post-its)</div>
+</section>
+
+<div class="reihe mitte">
+  <section class="feld bau">
+    <div class="phase">
+      <div>
+        <h2><b>2</b>Input</h2>
+        <p class="ziel">Ziel: Festlegen, welche Informationen die KI „sehen“ und „hören“ darf.</p>
+        <p class="dauer">Dauer: 10 Min.</p>
+        <p>Diskutiert im Team: Ist das für die Persona einfach zu bedienen?</p>
+      </div>
+      <div class="plaetze">
+        <div class="platz" data-set="Datenquelle"><i></i><strong>Datenquelle</strong><span>1–2 Karten</span><em>Was ist der digitale Rohstoff, mit dem die KI „denkt“?</em></div>
+        <div class="platz" data-set="Interaktion (Physisch)"><i></i><strong>Interaktion II (physisch)</strong><span>1 Karte</span><em>Wie wird der Rohstoff in der echten Welt erfasst?</em></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div>
+        <h2><b>3</b>Motor</h2>
+        <p class="ziel">Ziel: Die „Blackbox“ KI entmystifizieren und festlegen, was die KI können soll.</p>
+        <p class="dauer">Dauer: 10 Min.</p>
+        <p>Diskutiert im Team: Passt dieses <span class="fest">KI-Lernziel</span> zum Problem?</p>
+      </div>
+      <div class="plaetze">
+        <div class="platz" data-set="KI-Lernziel"><i></i><strong>KI-Lernziel</strong><span>1 Karte</span><em>Was tut die KI?</em></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div>
+        <h2><b>4</b>Output</h2>
+        <p class="ziel">Ziel: Definieren, wie die KI-Lösung mit dem Menschen kommuniziert.</p>
+        <p class="dauer">Dauer: 10 Min.</p>
+        <p>Diskutiert im Team: Versteht die Persona, was passiert und was sie tun soll?</p>
+      </div>
+      <div class="plaetze">
+        <div class="platz" data-set="Interaktion (Digital)"><i></i><strong>Interaktion (digital)</strong><span>1–2 Karten</span><em>Wie sieht das digitale Ergebnis aus?</em></div>
+        <div class="platz" data-set="Interaktion (Physisch)"><i></i><strong>Interaktion II (physisch)</strong><span>1–2 Karten</span><em>Wie reagiert die KI in der echten Welt?</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feld story">
+    <div class="text">
+      <div>
+        <h2><b>5</b>Storyboard</h2>
+        <p class="ziel">Ziel: Die ausgewählten Karten zu einer verständlichen Geschichte verbinden.</p>
+        <p class="dauer">Dauer: 15 Min.</p>
+        <p>Diskutiert im Team: Ist unsere Geschichte logisch und vollständig, vom Problem bis zur Lösung?</p>
+      </div>
+      <div>
+        <p>Zeichnet den Ablauf in die Felder:</p>
+        <ul>
+          <li><b>Situation:</b> Persona hat ein Problem <span class="fest">(Phase 1)</span>.</li>
+          <li><b>Input:</b> Persona interagiert oder liefert Daten <span class="fest">(Phase 2)</span>.</li>
+          <li><b>Blackbox:</b> Die KI verarbeitet die Daten <span class="fest">(Phase 3)</span>.</li>
+          <li><b>Output:</b> Die KI liefert das Ergebnis <span class="fest">(Phase 4)</span>.</li>
+          <li><b>Reaktion:</b> Die Persona (oder eine andere) reagiert auf den Output.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bilder">
+      <div class="zone">1</div><div class="zone">2</div><div class="zone">3</div>
+      <div class="zone">4</div><div class="zone">5</div><div class="zone">6</div>
+      <div class="zone">7</div><div class="zone">8</div><div class="zone">9</div>
+    </div>
+  </section>
+</div>
+
+<div class="reihe pruefen">
+  <section class="feld reflexion">
+    <div>
+      <h2><b>6</b>Reflexion</h2>
+      <p class="ziel">Ziel: Die entwickelte Idee kritisch auf Risiken und Akzeptanz prüfen.</p>
+      <p class="dauer">Dauer: 20 Min.</p>
+      <p>Wählt drei Reflexions-Karten, die zu eurer Idee passen. Diskutiert jede Karte und macht Notizen.</p>
+    </div>
+    <div class="plaetze">
+      <div class="platz" data-set="Reflexion"><i></i><strong>Reflexion</strong><span>1. Karte</span></div>
+      <div class="platz" data-set="Reflexion"><i></i><strong>Reflexion</strong><span>2. Karte</span></div>
+      <div class="platz" data-set="Reflexion"><i></i><strong>Reflexion</strong><span>3. Karte</span></div>
+      <div class="zone">Notizen</div><div class="zone">Notizen</div><div class="zone">Notizen</div>
+    </div>
+  </section>
+  <section class="feld redesign">
+    <div>
+      <h2 class="neben">Redesign</h2>
+      <p>Diskutiert im Team: Was ändert ihr jetzt an eurer Idee?</p>
+    </div>
+    <div class="zone"></div>
+  </section>
+</div>
+
+<section class="feld reihe pitch">
+  <div>
+    <h2><b>7</b>Elevator Pitch</h2>
+    <p class="ziel">Ziel: Die verbesserte Idee klar und verständlich zusammenfassen.</p>
+    <p class="dauer">Dauer: 10 Min.</p>
+    <div class="vorlage">
+      <p><b>Vorlage:</b> Für [Persona] im Szenario [Szenario], die [Problem] hat, schafft unsere Idee [Mission], indem sie [Datenquelle] über ein [Physischer Input] aufnimmt.</p>
+      <p>Die KI kann [KI-Lernziel] und gibt das Ergebnis als [Digital/Physischer Output] aus. Unser größtes ethisches Bedenken [Reflexion] lösen wir, indem wir [Lösung].</p>
+    </div>
+  </div>
+  <div class="zone">Unser Pitch</div>
+</section>
+
+<footer>
+  <b>ki-toolkit.de</b>
+  <img src="../pics/cc-by.png" alt="CC BY 4.0">
+  <span>Creative Commons Namensnennung 4.0 International (CC BY 4.0)<br>Namensnennung: Damian Paderta | ki-toolkit.de</span>
+</footer>
+
+</body>
+</html>

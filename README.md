@@ -82,7 +82,7 @@ Alle Materialien sind kostenlos und stehen unter der **Creative Commons BY 4.0 L
 | [Karten-Vorderseiten](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Inhalte.pdf) | Alle 109 Karten als druckfertiges PDF, nach Kategorien geordnet |
 | [Karten beidseitig (Vollfarbe)](pdf/KI-Toolkit.de_Karten-beidseitig.pdf) | Vorder- und Rückseiten zum beidseitigen Druck auf A4, über die lange Kante gespiegelt |
 | [Karten beidseitig (farbschonend)](pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf) | Dasselbe mit Rückseiten auf weißem Grund |
-| [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Die Arbeitsfläche zum Ausdrucken, am besten auf A1 |
+| [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Die Arbeitsfläche zum Ausdrucken auf A1, mit Plätzen in Kartengröße |
 | [Anleitung](https://ki-toolkit.de/pdf/KI-Toolkit.de_Anleitung.pdf) | Die vollständige Workshop-Anleitung mit Zeitplan |
 | [Karten-Rückseiten (Vollfarbe)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite.pdf) | Farbenfrohe Rückseiten für lebendige Workshops |
 | [Karten-Rückseiten (farbschonend)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf) | Druckerfreundliche Version mit reduzierten Farben |
@@ -151,7 +151,16 @@ node scripts/anleitung.mjs _build pdf/KI-Toolkit.de_Anleitung.pdf
 cp pdf/KI-Toolkit.de_Anleitung.pdf pdf/Anleitung-KI-Toolkit.pdf
 ```
 
-Auch diese Datei liegt im ZIP. Das Karten-Board gibt es nur als fertiges PDF.
+Auch diese Datei liegt im ZIP.
+
+Das Karten-Board entsteht aus `scripts/karten-board.html`. Dort stehen Texte und Maße, 1 mm in der Vorlage ist 1 mm auf A1. Das Skript bricht ab, wenn Text übersteht oder ein Platz kleiner als eine Karte ist:
+
+```bash
+node scripts/karten-board.mjs pdf/KI-Toolkit.de_Karten-Board.pdf pics/karten-board.png
+cp pdf/KI-Toolkit.de_Karten-Board.pdf pdf/kartenboard.pdf
+```
+
+Das PDF liegt ebenfalls im ZIP.
 
 ---
 
