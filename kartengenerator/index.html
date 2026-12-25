@@ -95,6 +95,7 @@
           </div>
         </div>
         <p id="queue-text"></p>
+        <p id="speicher-text" hidden></p>
         <fieldset class="rueck-wahl" id="rueck-wahl" hidden>
           <legend>Rückseiten</legend>
           <label><input type="radio" name="rueck" value="" checked><span class="rueck-leer"></span>Ohne</label>
@@ -304,6 +305,7 @@
       return;
     }
     liste.push({ set: typ.value, titel: t, beschreibung: beschr.value.trim() });
+    speichere();
     zeichneListe();
     melde(`„${t}“ ist in der Druckliste.`, '#druckliste', 'Zur Druckliste');
   });
@@ -327,6 +329,48 @@
   const JE_BLATT = 9;
   const liste = [];
   const rueckArt = () => $('rueck-wahl').querySelector('input:checked').value;
+
+  // Die Liste bleibt im Browser, bis sie geleert wird.
+  const SPEICHER = 'ki-druckliste-v1';
+  let speicherGeht = true;
+
+  function speichere() {
+    try {
+      if (liste.length) localStorage.setItem(SPEICHER, JSON.stringify({ karten: liste, rueck: rueckArt() }));
+      else localStorage.removeItem(SPEICHER);
+      speicherGeht = true;
+    } catch {
+      speicherGeht = false;
+    }
+  }
+
+  // Der Speicher kann alt oder beschädigt sein. Übernommen wird nur, was passt.
+  function lade() {
+    let daten = null;
+    try { daten = JSON.parse(localStorage.getItem(SPEICHER)); } catch { /* leer beginnen */ }
+    const karten = Array.isArray(daten?.karten) ? daten.karten : [];
+    liste.length = 0;
+    karten.forEach(k => {
+      if (!k || !typen.includes(k.set) || typeof k.titel !== 'string' || !k.titel.trim()) return;
+      liste.push({ set: k.set, titel: k.titel, beschreibung: typeof k.beschreibung === 'string' ? k.beschreibung : '' });
+    });
+    const art = liste.length && Object.keys(RUECKSEITEN).includes(daten.rueck) ? daten.rueck : '';
+    $('rueck-wahl').querySelector(`input[value="${art}"]`).checked = true;
+  }
+
+  // Ein zweites Fenster hat die Liste geändert: denselben Stand zeigen, sonst
+  // würde das nächste Speichern hier die Karten von dort überschreiben.
+  function gleicheAb() {
+    if (!speicherGeht) return;
+    lade();
+    zeichneListe();
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === SPEICHER || e.key === null) gleicheAb();
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) gleicheAb();
+  });
 
   function zeichneListe() {
     const n = liste.length;
@@ -355,6 +399,10 @@
     $('queue-text').textContent = n
       ? `Das ergibt ${blaetter} ${blaetter === 1 ? 'Blatt' : 'Blätter'} A4. Drucken Sie in Originalgröße (100 Prozent), dann sind Ihre Karten so groß wie die fertigen: 63 × 88 mm.`
       : 'Noch keine Karten in der Druckliste.';
+    $('speicher-text').hidden = !n;
+    $('speicher-text').textContent = speicherGeht
+      ? 'Die Druckliste bleibt in diesem Browser gespeichert, bis Sie sie leeren.'
+      : 'Dieser Browser speichert die Druckliste nicht. Drucken Sie Ihre Karten, bevor Sie die Seite schließen.';
     const hinweis = n && art ? 'Wählen Sie im Druckdialog beidseitigen Druck, über die lange Kante gespiegelt.' : '';
     if ($('rueck-hinweis').textContent !== hinweis) $('rueck-hinweis').textContent = hinweis;
 
@@ -373,13 +421,17 @@
     document.body.classList.toggle('druckbereit', n > 0);
   }
 
-  $('rueck-wahl').addEventListener('change', zeichneDruck);
+  $('rueck-wahl').addEventListener('change', () => {
+    speichere();
+    zeichneDruck();
+  });
 
   $('queue-grid').addEventListener('click', e => {
     const knopf = e.target.closest('button[data-i]');
     if (!knopf) return;
     const i = Number(knopf.dataset.i);
     liste.splice(i, 1);
+    speichere();
     zeichneListe();
     melde('');
     // Der Knopf ist weg. Ohne neues Ziel begänne die Tastatur wieder oben.
@@ -405,6 +457,7 @@
     const n = liste.length;
     if (!confirm(n === 1 ? 'Die Karte aus der Druckliste entfernen?' : `Alle ${n} Karten aus der Druckliste entfernen?`)) return;
     liste.length = 0;
+    speichere();
     zeichneListe();
     melde('');
     $('liste-titel').focus();
@@ -455,8 +508,12 @@
   });
 
   zeichne();
+  lade();
   zeichneListe();
   zeichneVorlagen();
+  if (liste.length) {
+    melde(`Ihre Druckliste mit ${liste.length} ${liste.length === 1 ? 'Karte' : 'Karten'} ist noch da.`, '#druckliste', 'Zur Druckliste');
+  }
 })();
   </script>
 
