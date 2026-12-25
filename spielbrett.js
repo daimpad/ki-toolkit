@@ -387,7 +387,7 @@
   }
 
   function fertige(typ, platz) {
-    if (typeof kartenData === 'undefined') return [];
+    if (typeof kartenData === 'undefined' || !TYPEN[typ].set) return [];
     return kartenData.filter(function (k) {
       if (k.set !== TYPEN[typ].set) return false;
       return !FRAGE_AM_PLATZ[platz] || /Output/.test(k.titel) === (platz === 'physisch-output');
@@ -475,6 +475,48 @@
     k.addEventListener('click', function () { zeigeWahl(k.dataset.kategorie); });
   });
   $('brett-eigene').addEventListener('click', function () { zeigeForm('k-szenario'); });
+
+  /* === Inhalt für das Protokoll === */
+
+  // Text je Protokollfeld. Von fertigen Karten steht nur der Titel da, von
+  // eigenen und angepassten auch die Beschreibung.
+  function inhalt() {
+    const zeile = function (k) {
+      const fertig = fertige(k.typ).some(function (v) { return v.titel === k.titel && v.beschreibung === k.text; });
+      return k.text && !fertig ? k.titel + ': ' + k.text : k.titel;
+    };
+    const liste = function (typ) {
+      return karten.filter(function (k) { return k.typ === typ; }).map(zeile).join('\n');
+    };
+    const istOutput = function (k) {
+      return k.platz === 'physisch-output' || (k.platz !== 'physisch-input' && /Output/.test(k.titel));
+    };
+    const physisch = karten.filter(function (k) { return k.typ === 'k-physisch'; });
+    const digital = karten.filter(function (k) { return k.typ === 'k-digital'; });
+    const text = {
+      szenario: liste('k-szenario'),
+      persona: liste('k-persona'),
+      mission: liste('k-mission'),
+      daten: liste('k-daten'),
+      lernziel: liste('k-lernziel'),
+      interaktion: physisch.filter(function (k) { return !istOutput(k); }).map(function (k) { return 'Input: ' + zeile(k); })
+        .concat(digital.concat(physisch.filter(istOutput)).map(function (k) { return 'Output: ' + zeile(k); })).join('\n'),
+      ethik: liste('k-reflexion'),
+      redesign: notizen.redesign.value.trim(),
+      pitch: notizen.pitch.value.trim(),
+    };
+    const bilder = [[], [], [], [], [], [], [], [], []];
+    const lose = [];
+    karten.filter(function (k) { return k.typ === 'k-story'; }).forEach(function (k) {
+      const nr = /^story-(\d)$/.exec(k.platz);
+      if (nr) bilder[nr[1] - 1].push(zeile(k)); else lose.push(zeile(k));
+    });
+    // Bilder, die in einem anderen Feld liegen, kommen in den nächsten leeren Schritt.
+    lose.forEach(function (z) { (bilder.find(function (b) { return !b.length; }) || bilder[8]).push(z); });
+    bilder.forEach(function (b, i) { text['sb' + (i + 1)] = b.join('\n'); });
+    return text;
+  }
+  window.kiBrett = { inhalt: inhalt };
 
   /* === Druck === */
 
