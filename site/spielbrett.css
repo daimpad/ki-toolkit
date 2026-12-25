@@ -248,6 +248,7 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
 .brett-start { margin-bottom: 24px; }
 .brett-hinweis { margin-top: 8px; }
 .brett-hinweis p { max-width: 800px; }
+.brett-hinweis a { font-weight: 600; text-decoration: underline; }
 
 /* Meldung am unteren Rand */
 .brett-leiste {
