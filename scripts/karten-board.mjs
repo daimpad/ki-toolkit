@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Setzt das Karten-Board zum Ausdrucken (A1) aus scripts/karten-board.html.
 //
-//     node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [en]
+//     node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [a4] [en]
 //
-// Mit „en“ entsteht das englische Board, Texte aus uebersetzung/en/.
+// Mit „a4“ verteilt sich dasselbe Board in Originalgröße auf neun A4-Blätter zum
+// Zusammenkleben. Mit „en“ entsteht das englische Board, Texte aus
+// uebersetzung/en/.
 //
 // Farben und Zeichnungen kommen aus dem Kartengenerator, damit Board und
 // Karten zusammenpassen. Braucht Playwright mit Chromium.
@@ -14,11 +16,11 @@ import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-const angaben = process.argv.slice(2);
-const en = angaben.at(-1) === 'en' && Boolean(angaben.pop());
-const [ausgabe, vorschau] = angaben;
+const alle = process.argv.slice(2);
+const [en, a4] = [alle.includes('en'), alle.includes('a4')];
+const [ausgabe, vorschau] = alle.filter((a) => !['en', 'a4'].includes(a));
 if (!ausgabe) {
-  console.error('Aufruf: node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [en]');
+  console.error('Aufruf: node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [a4] [en]');
   process.exit(1);
 }
 
@@ -38,6 +40,45 @@ if (en) {
   execFileSync('python3', [path.join(WURZEL, 'scripts/uebersetzen.py'), '--vorlage', vorlage, englisch], { stdio: 'inherit' });
   vorlage = englisch;
 }
+
+// Neun Ausschnitte von je 198 x 280,3 mm. Die Ränder ringsum reichen für jeden
+// Drucker. Schnittmarken und Beschriftung stehen dort und fallen weg.
+const aufA4 = (englisch) => {
+  const [B, H] = [198, 841 / 3];
+  const [links, oben] = [(210 - B) / 2, (297 - H) / 2];
+  const regel = [...document.styleSheets].flatMap((s) => [...s.cssRules]).find((r) => r.selectorText === 'body').style.cssText;
+  const board = document.createElement('div');
+  board.className = 'a4-board';
+  board.append(...document.body.childNodes);
+  const stil = document.createElement('style');
+  stil.textContent = `@page { size: 210mm 297mm; margin: 0; }
+    body { all: unset; display: block; }
+    .a4-board { ${regel} position: absolute; }
+    .a4-blatt { position: relative; width: 210mm; height: 296.8mm; overflow: hidden; break-after: page; }
+    .a4-blatt:last-child { break-after: auto; }
+    .a4-fenster { position: absolute; left: ${links}mm; top: ${oben}mm; width: ${B}mm; height: ${H}mm; overflow: hidden; contain: strict; }
+    .a4-marke { position: absolute; background: #111; }
+    .a4-text { position: absolute; left: ${links + 8}mm; bottom: 3.2mm; font: 8pt/1 'Albert Sans', sans-serif; color: #444; }`;
+  document.head.append(stil);
+  const marken = [links, links + B].flatMap((x) => [oben, oben + H].map((y) => {
+    const [quer, hoch] = [x === links ? x - 4 : x + 1, y === oben ? y - 5 : y + 1];
+    return `<i class="a4-marke" style="left:${quer}mm;top:${y - 0.05}mm;width:3mm;height:.1mm"></i>
+      <i class="a4-marke" style="left:${x - 0.05}mm;top:${hoch}mm;width:.1mm;height:4mm"></i>`;
+  })).join('');
+  for (let i = 0; i < 9; i++) {
+    const [reihe, spalte] = [Math.floor(i / 3), i % 3];
+    const blatt = document.createElement('section');
+    blatt.className = 'a4-blatt';
+    blatt.innerHTML = `<div class="a4-fenster"></div>${marken}<p class="a4-text">${englisch
+      ? `KI-Toolkit Workshop Board · Sheet ${i + 1} of 9 (row ${reihe + 1}, column ${spalte + 1}) · Print at 100 per cent, cut off the margins at the marks, tape together`
+      : `KI-Toolkit Karten-Board · Blatt ${i + 1} von 9 (Reihe ${reihe + 1}, Spalte ${spalte + 1}) · Mit 100 Prozent drucken, Ränder an den Marken abschneiden, zusammenkleben`}</p>`;
+    const teil = board.cloneNode(true);
+    teil.style.left = `${-spalte * B}mm`;
+    teil.style.top = `${-reihe * H}mm`;
+    blatt.querySelector('.a4-fenster').append(teil);
+    document.body.append(blatt);
+  }
+};
 
 const MM = 96 / 25.4;
 const require = createRequire(import.meta.url);
@@ -82,6 +123,7 @@ try {
   }, { farben, zeichnungen, MM });
   if (fehler.length) throw new Error(fehler.join('\n'));
   if (vorschau) await seite.screenshot({ path: vorschau });
+  if (a4) await seite.evaluate(aufA4, en);
   await seite.pdf({ path: ausgabe, preferCSSPageSize: true, printBackground: true, tagged: true });
 } finally {
   await browser.close();

@@ -117,13 +117,30 @@ const rueckseiteAufBlatt = (set, i) => {
   return rueckseite(set, x, y);
 };
 
+// Chromium rundet Seitengrößen, dann bliebe bei „motive“ am Rand eine helle Kante.
+// Darum liegt das Motiv auf einem größeren Blatt, 9 Punkt von der Ecke unten
+// links, und das fertige PDF wird auf 63 x 88 mm beschnitten.
+const ECKE = 9 / 72 * 25.4;
+const beschneiden = (pdf) => {
+  let seiten = 0;
+  const neu = pdf.toString('latin1').replace(/\/MediaBox \[[^\]]*\]/g, (alt) => {
+    seiten += 1;
+    // gleich lang, damit die Verweise im PDF weiter stimmen
+    const box = `/MediaBox [9 9 ${(9 + 63 / 25.4 * 72).toFixed(2)} ${(9 + 88 / 25.4 * 72).toFixed(2)}]`;
+    if (box.length > alt.length) throw new Error(`Seitengröße passt nicht: ${alt}`);
+    return box.padEnd(alt.length);
+  });
+  if (seiten !== blaetter.length) throw new Error(`${seiten} statt ${blaetter.length} Seiten beschnitten`);
+  return Buffer.from(neu, 'latin1');
+};
+
 const zahlen = [];
 const blaetter = [];
 let vorn = 0;
 for (const set of Object.keys(farben)) {
   if (motive) {
     zahlen.push([set, karten.filter((k) => k.set === set).length]);
-    blaetter.push(`<section>${rueckseite(set, 0, 0)}</section>`);
+    blaetter.push(`<section>${rueckseite(set, ECKE, 100 - ECKE - 88)}</section>`);
     continue;
   }
   const satz = karten.filter((k) => k.set === set);
@@ -155,10 +172,10 @@ if (!motive) blaetter.push(`<section class="impressum">
 const html = `<!DOCTYPE html><html lang="${TEXTE.sprache}"><head><meta charset="utf-8"><title>${TEXTE.titel}</title><style>
   @font-face { font-family: 'Albert Sans'; font-weight: 400 700; src: url('../site/fonts/Albert-Sans-normal.woff2'); }
   @font-face { font-family: 'Aleo'; font-weight: 400 700; src: url('../site/fonts/Aleo-normal.woff2'); }
-  @page { size: ${motive ? '63mm 88mm' : '210mm 297mm'}; margin: 0; }
+  @page { size: ${motive ? '80mm 100mm' : '210mm 297mm'}; margin: 0; }
   * { box-sizing: border-box; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: 'Albert Sans', sans-serif; color: #333; }
-  section { position: relative; width: ${motive ? '63mm' : '210mm'}; height: ${motive ? '88mm' : '297mm'}; overflow: hidden; break-after: page; }
+  section { position: relative; width: ${motive ? '80mm' : '210mm'}; height: ${motive ? '100mm' : '297mm'}; overflow: hidden; break-after: page; }
   section:last-child { break-after: auto; }
   article { position: absolute; width: 63.2mm; height: 88.2mm; border: .18mm dashed #aaa; border-radius: 3mm; overflow: hidden; }
   header { height: 36mm; padding: 6mm 5mm 0; font: 700 14pt/1.2 'Aleo'; hyphens: manual; }
@@ -197,7 +214,8 @@ try {
       .map((a) => a.querySelector('header').textContent),
   );
   if (zuVoll.length) throw new Error(`Text passt nicht auf die Karte: ${zuVoll.join(', ')}`);
-  await seite.pdf({ path: ausgabe, preferCSSPageSize: true, printBackground: true });
+  const pdf = await seite.pdf({ preferCSSPageSize: true, printBackground: true });
+  fs.writeFileSync(ausgabe, motive ? beschneiden(pdf) : pdf);
 } finally {
   await browser.close();
   fs.rmSync(vorlage);

@@ -240,6 +240,12 @@ class Fassung:
                 + [f"{self.name}: übrig: {json.dumps(k, ensure_ascii=False)}" for k in alle if k not in self.benutzt])
 
 
+# Zeichen vor dem Sprachumschalter
+GLOBUS = ('<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" '
+          'aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.9" ry="8.6"/>'
+          '<path d="M1.4 10h17.2"/></svg>')
+
+
 class Website:
     """Kennt beide Fassungen und rechnet Adressen um. Pfade gelten ab der Wurzel
     der gebauten Website, englische beginnen mit en/."""
@@ -338,9 +344,10 @@ class Website:
             sprache, name, ziel = "de", "Deutsch", de
         if de == "404.html":  # Wer hier landet, sucht die Startseite.
             ziel = "en/index.html" if sprache == "en" else "index.html"
-        eintrag = (f'<li class="nav-sprache"><a href="{self.relativ(ziel, hier)}" hreflang="{sprache}" '
-                   f'lang="{sprache}">{name}</a></li>')
-        html, n = re.subn(r'(<ul class="nav-links".*?)(\n[ \t]*)</ul>', rf"\1\2  {eintrag}\2</ul>", html, count=1, flags=re.S)
+        eintrag = (f'<a class="nav-sprache" href="{self.relativ(ziel, hier)}" hreflang="{sprache}" '
+                   f'lang="{sprache}">{GLOBUS}<span class="lang">{name}</span>'
+                   f'<span class="kurz" aria-hidden="true">{sprache.upper()}</span></a>')
+        html, n = re.subn(r'(<ul class="nav-links".*?(\n[ \t]*)</ul>)', rf"\1\2{eintrag}", html, count=1, flags=re.S)
         if not n:
             raise SystemExit(f"{hier}: Navigation nicht gefunden")
         canonical = re.search(r'\n[ \t]*<link rel="canonical"[^>]*>', html)
