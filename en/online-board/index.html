@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Board – KI-Toolkit</title>
+  <meta name="description" content="The KI-Toolkit’s Workshop Board in your browser: choose from 109 cards, develop an AI idea and save it as a PDF.">
+  <meta property="og:title" content="Online Board – KI-Toolkit">
+  <meta property="og:description" content="The KI-Toolkit’s Workshop Board in your browser: choose from 109 cards, develop an AI idea and save it as a PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/en/online-board/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/en/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/en/online-board/">
+  <link rel="alternate" hreflang="de" href="https://ki-toolkit.de/ki-toolkit-online/">
+  <link rel="alternate" hreflang="en" href="https://ki-toolkit.de/en/online-board/">
+  <link rel="alternate" hreflang="x-default" href="https://ki-toolkit.de/en/online-board/">
+  <link rel="icon" href="../../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared.css">
+  <link rel="stylesheet" href="../../spielbrett.css">
+  <link rel="preload" href="../../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { background: var(--white); }
+    .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* EINSTIEG UND KURZANLEITUNG */
+    main > section.einstieg { padding: 74px 0 53px; }
+    .einstieg .container { max-width: 648px; }
+    .einstieg .lead { margin-bottom: 10px; }
+    .kurz { border: 3px solid var(--black); margin-top: 37px; }
+    .kurz summary { align-items: center; padding: 16px 40px 16px 54px; }
+    .kurz summary h2 { flex: 1; font-size: 24px; font-weight: 600; line-height: 1.4; text-align: center; }
+    .kurz > :not(summary) { margin: 0 30px 20px; }
+    .kurz ol { padding-left: 1.4em; }
+    .kurz li + li { margin-top: 12px; }
+    .kurz p a { font-weight: 600; text-decoration: underline; }
+
+    /* === WORKSHOP-PROTOKOLL === */
+    .section-protokoll { background: var(--gray); }
+    .section-protokoll > .container > .section-intro {
+      max-width: 640px; font-size: 17px; color: var(--dark); margin-bottom: 32px;
+    }
+
+    .proto-panel {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .proto-team {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      border-bottom: 2px solid rgba(2,0,0,.1);
+    }
+    .proto-team-field {
+      padding: 14px 20px;
+      border-right: 2px solid rgba(2,0,0,.1);
+    }
+    .proto-team-field:last-child { border-right: none; }
+    .proto-field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .proto-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid rgba(2,0,0,.1);
+    }
+    .proto-2col:last-child { border-bottom: none; }
+    .proto-breit { grid-column: 1 / -1; }
+    .proto-holen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 28px; }
+    .proto-holen p { flex: 1 1 320px; max-width: 560px; font-size: 16px; }
+
+    .proto-phase {
+      padding: 20px 24px;
+      border-right: 2px solid rgba(2,0,0,.1);
+    }
+    .proto-phase:last-child { border-right: none; }
+    .proto-phase-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .proto-phase-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .proto-storyboard {
+      border-bottom: 2px solid rgba(2,0,0,.1);
+      padding: 20px 24px;
+    }
+    .proto-storyboard .proto-phase-label { margin-bottom: 14px; }
+    .sb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sb-step { border: 2px solid rgba(2,0,0,.12); border-radius: 8px; overflow: hidden; }
+    .sb-step-num {
+      display: block;
+      background: var(--black); color: var(--white);
+      font-size: 11px; font-weight: 700; letter-spacing: .05em;
+      padding: 4px 10px;
+    }
+
+    /* Feld und unsichtbare Kopie des Textes liegen übereinander. Die Kopie gibt
+       die Höhe vor, so wird langer Text auch im Druck nicht abgeschnitten. */
+    .waechst { display: grid; font: 15px/1.55 'Albert Sans', sans-serif; }
+    .waechst > textarea, .waechst::after { grid-area: 1 / 1; min-width: 0; font: inherit; overflow-wrap: anywhere; }
+    .waechst > textarea { overflow: hidden; }
+    .waechst::after { content: attr(data-wert) ' '; white-space: pre-wrap; visibility: hidden; }
+    .sb-step .waechst { font-size: 13px; }
+    .sb-step .waechst::after { padding: 8px 10px; }
+
+    .proto-input {
+      width: 100%; box-sizing: border-box;
+      border: none; outline: none;
+      font-family: 'Albert Sans', sans-serif;
+      font-size: 15px; color: var(--black);
+      background: transparent; resize: none;
+    }
+    input.proto-input { height: 26px; }
+    textarea.proto-input { min-height: 80px; }
+    .knapp textarea.proto-input { min-height: 26px; }
+    .waechst + .proto-field-label { margin-top: 14px; }
+    .sb-input {
+      width: 100%; box-sizing: border-box;
+      border: none; outline: none;
+      color: var(--black);
+      background: transparent; resize: none;
+      padding: 8px 10px; min-height: 70px;
+    }
+    .proto-input::placeholder, .sb-input::placeholder { color: #767676; opacity: 1; }
+
+    .proto-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .proto-print-hint { font-size: 13px; color: #666; margin-top: 10px; }
+
+    /* SAVE INDICATOR */
+    .proto-saved {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #15803D;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity .3s;
+      margin-left: 4px;
+    }
+    .proto-saved.visible { opacity: 1; }
+
+    /* DRUCK
+       Statt der Textfelder erscheint die Kopie des Textes. Sie bricht über
+       Seiten um, und leere Felder bleiben ohne Hinweistext. */
+    .proto-print-title { display: none; }
+    @page { margin: 12mm; }
+    @media print {
+      body { background: white; }
+      .site-header, .page-hero, .einstieg, .site-footer,
+      .proto-actions, .proto-holen, .proto-print-hint,
+      .section-protokoll h2, .section-intro { display: none !important; }
+      .section-protokoll { padding: 0 !important; background: white !important; }
+      .section-protokoll > .container { max-width: none; padding: 0; }
+      .proto-panel { box-shadow: none; border: 1px solid #999; border-radius: 0; }
+      .proto-print-title {
+        display: block; text-align: center;
+        font-family: 'Aleo', serif; font-size: 13px; font-weight: 700;
+        letter-spacing: .1em; text-transform: uppercase;
+        padding: 12px 0 10px; border-bottom: 2px solid #000;
+      }
+      .proto-panel input.leer { visibility: hidden; }
+      .proto-panel input::-webkit-calendar-picker-indicator { display: none; }
+      .waechst > textarea { display: none; }
+      .waechst::after { visibility: visible; min-height: 64px; box-sizing: border-box; }
+      .waechst.knapp::after { min-height: 23px; }
+      .waechst.leer::after { content: ' '; }
+      .proto-phase, .proto-storyboard { padding: 14px 20px; }
+      .proto-phase-label { margin-bottom: 8px; break-after: avoid; }
+      .proto-field-label { break-after: avoid; }
+      .sb-step { break-inside: avoid; }
+      .proto-panel * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 640px) {
+      .proto-team { grid-template-columns: 1fr; }
+      .proto-team-field { border-right: none; border-bottom: 2px solid rgba(2,0,0,.1); }
+      .proto-team-field:last-child { border-bottom: none; }
+      .proto-2col { grid-template-columns: 1fr; }
+      .proto-phase { border-right: none; border-bottom: 2px solid rgba(2,0,0,.1); }
+      .proto-phase:last-child { border-bottom: none; }
+      .sb-grid { grid-template-columns: 1fr; }
+    }
+    @media screen and (max-width: 767px) {
+      .proto-field-label, .proto-phase-label { font-size: 13px; }
+      .proto-panel input, .proto-panel .waechst { font-size: 16px; }
+      .knapp textarea.proto-input { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Main navigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit home page">
+          <img src="../../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../method/">Method</a></li>
+          <li><a href="../guide/">Guide</a></li>
+          <li><a href="./">Online Board</a></li>
+          <li><a href="../card-generator/">Card Generator</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../download/">Download</a></li>
+          <li class="nav-sprache"><a href="../../ki-toolkit-online/" hreflang="de" lang="de">Deutsch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container-wide"><h1>Online Board</h1></div>
+    </section>
+
+    <section class="einstieg">
+      <div class="container">
+        <p class="lead">You can try out the KI-Toolkit here.</p>
+        <p class="lead">It is primarily designed for working together on site with printed materials.</p>
+        <p class="lead">The Online Board is optimised for larger screens (more than 800&nbsp;px wide). On a phone, the fields appear one below the other.</p>
+
+        <details class="klapp kurz">
+          <summary><h2>Quick guide</h2> <svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1.5 12.5 7 18l5.5-5.5"/></svg></summary>
+          <h3>90-minute workshop</h3>
+          <ol>
+            <li><strong>Context (15 min.)</strong><br>Choose a scenario, persona and mission. The team notes down one or two core problems of the persona.</li>
+            <li><strong>Input (10 min.)</strong><br>Decide which data the AI uses and how it is captured.</li>
+            <li><strong>AI capability (10 min.)</strong><br>Decide what the AI should be able to do, such as classification, prediction or generation. Does it fit the problem?</li>
+            <li><strong>Interaction (10 min.)</strong><br>Determine how the result reaches the persona, digitally or physically.</li>
+            <li><strong>Storyboard (15 min.)</strong><br>Connect the cards into a story: situation, input, black box, output, reaction.</li>
+            <li><strong>Reflection (20 min.)</strong><br>Examine the idea with three Reflection cards and then change it. Who could it put at a disadvantage? Is it transparent? Which data does it really need?</li>
+            <li><strong>Pitch (10 min.)</strong><br>Summarise the idea using the template and present it to the group.</li>
+          </ol>
+          <p>You will find all the steps with cards and guiding questions in the <a href="../guide/">guide</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-brett" id="spielbrett">
+      <h2 class="nur-vorlesen">Workshop Board</h2>
+      <p class="brett-start">Click a dashed field and choose one of the 109 cards. Click a card on the board to open it. <span class="nur-breit">To move a card, drag it to another place.</span></p>
+      <div class="brett-rahmen" tabindex="0" role="region" aria-label="Workshop Board, scrolls sideways">
+        <div class="brett" id="brett">
+
+          <div class="brett-feld brett-kontext" data-ziel>
+            <span class="brett-nr">1</span>
+            <h3>Context</h3>
+            <p>Understand the situation: For whom? Where? What is the main task?</p>
+            <div class="brett-plaetze">
+              <button type="button" class="brett-platz k-szenario" data-typ="k-szenario" data-platz="szenario">Scenario card</button>
+              <button type="button" class="brett-platz k-persona" data-typ="k-persona" data-platz="persona">Persona card</button>
+              <button type="button" class="brett-platz k-mission" data-typ="k-mission" data-platz="mission">Mission card</button>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-vorrat">
+            <h3>Cards</h3>
+            <p>Choose a card from a category:</p>
+            <div class="brett-kategorien">
+              <button type="button" class="k-szenario" data-kategorie="k-szenario">Scenario</button>
+              <button type="button" class="k-persona" data-kategorie="k-persona">Persona</button>
+              <button type="button" class="k-mission" data-kategorie="k-mission">Mission</button>
+              <button type="button" class="k-daten" data-kategorie="k-daten">Data Source</button>
+              <button type="button" class="k-physisch" data-kategorie="k-physisch">Interaction II (physical)</button>
+              <button type="button" class="k-lernziel" data-kategorie="k-lernziel">AI Capability</button>
+              <button type="button" class="k-digital" data-kategorie="k-digital">Interaction (digital)</button>
+              <button type="button" class="k-reflexion" data-kategorie="k-reflexion">Reflection</button>
+            </div>
+            <div class="brett-knoepfe">
+              <button type="button" class="btn btn-black" id="brett-eigene">Write your own card</button>
+              <button type="button" class="btn" id="brett-pdf">Download board (PDF)</button>
+              <button type="button" class="btn btn-outline" id="brett-leeren">Clear board</button>
+            </div>
+          </div>
+
+          <div class="brett-ablauf">
+            <div class="brett-feld" data-ziel>
+              <span class="brett-nr">2</span>
+              <h3>Input</h3>
+              <p>Which data does the AI process?</p>
+              <div class="brett-plaetze">
+                <button type="button" class="brett-platz k-daten" data-typ="k-daten" data-platz="daten">Data Source</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-input">Interaction II (physical)</button>
+              </div>
+            </div>
+            <div class="brett-feld" data-ziel>
+              <span class="brett-nr">3</span>
+              <h3>Engine</h3>
+              <p>What should the system learn to do?</p>
+              <div class="brett-plaetze">
+                <button type="button" class="brett-platz k-lernziel" data-typ="k-lernziel" data-platz="lernziel">AI Capability</button>
+              </div>
+            </div>
+            <div class="brett-feld brett-output" data-ziel>
+              <span class="brett-nr">4</span>
+              <h3>Output</h3>
+              <p>How is the result presented?</p>
+              <div class="brett-plaetze">
+                <button type="button" class="brett-platz k-digital" data-typ="k-digital" data-platz="digital">Interaction (digital)</button>
+                <button type="button" class="brett-platz k-physisch" data-typ="k-physisch" data-platz="physisch-output">Interaction II (physical)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-storyboard" data-ziel>
+            <span class="brett-nr">5</span>
+            <h3>Storyboard</h3>
+            <p>The story in 9 steps:</p>
+            <div class="brett-storyfelder">
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-1" aria-label="Describe picture 1">1</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-2" aria-label="Describe picture 2">2</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-3" aria-label="Describe picture 3">3</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-4" aria-label="Describe picture 4">4</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-5" aria-label="Describe picture 5">5</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-6" aria-label="Describe picture 6">6</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-7" aria-label="Describe picture 7">7</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-8" aria-label="Describe picture 8">8</button>
+              <button type="button" class="brett-platz k-story" data-typ="k-story" data-platz="story-9" aria-label="Describe picture 9">9</button>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-reflexion" data-ziel>
+            <span class="brett-nr">6</span>
+            <h3>Reflection</h3>
+            <p>Ethical dimensions</p>
+            <div class="brett-plaetze">
+              <button type="button" class="brett-platz k-reflexion" data-typ="k-reflexion" data-platz="reflexion">Reflection card</button>
+            </div>
+          </div>
+
+          <div class="brett-feld brett-redesign" data-ziel>
+            <h3><label for="brett-redesign">Redesign</label></h3>
+            <p>What will you change?</p>
+            <textarea id="brett-redesign"></textarea>
+          </div>
+
+          <div class="brett-pitch">
+            <div class="brett-feld">
+              <span class="brett-nr">7</span>
+              <h3>Elevator Pitch</h3>
+              <p>Pitch template:</p>
+              <div class="brett-vorlage">“For <strong>[Persona]</strong> in the scenario <strong>[Scenario]</strong>, who has <strong>[Problem]</strong>, our idea creates <strong>[Mission]</strong> by capturing <strong>[Data Source]</strong> via <strong>[Physical Input]</strong>. The AI can <strong>[AI Capability]</strong> and delivers the result as <strong>[Digital/Physical Output]</strong>. We address our biggest ethical concern (<strong>[Reflection]</strong>) by <strong>[Solution]</strong>.”</div>
+            </div>
+            <div class="brett-feld">
+              <h3><label for="brett-pitchtext">Completed pitch:</label></h3>
+              <textarea id="brett-pitchtext" placeholder="Enter your completed pitch here …"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="brett-hinweis">
+        <p>Your board stays saved in this browser until you clear it. Nothing is transmitted. To share it, choose “Download board (PDF)” and then “Save as PDF” in the print dialog. The sheet is A0 in size. For a report, copy your cards to the <a href="#notes">Workshop Notes</a>.</p>
+        <p class="nur-breit" id="brett-tasten">Using the keyboard: arrow keys move the selected card, Enter opens it, Delete removes it.</p>
+      </div>
+
+      <div class="brett-leiste">
+        <span id="brett-meldung" role="status"></span>
+        <button type="button" id="brett-zurueck" hidden>Undo</button>
+      </div>
+
+      <dialog class="brett-dialog" id="brett-dialog" aria-labelledby="brett-dialog-titel">
+        <div class="dialog-innen">
+          <div class="dialog-kopf">
+            <h2 id="brett-dialog-titel">Choose a card</h2>
+            <button type="button" class="dialog-zu" id="brett-dialog-zu" aria-label="Close">×</button>
+          </div>
+          <p class="dialog-frage" id="brett-dialog-frage"></p>
+
+          <div id="brett-wahl"><div class="wahl-karten" id="brett-karten"></div></div>
+
+          <form id="brett-form" hidden>
+            <label for="brett-typ">Category</label>
+            <select id="brett-typ">
+              <option value="k-szenario">Scenario</option>
+              <option value="k-persona">Persona</option>
+              <option value="k-mission">Mission</option>
+              <option value="k-daten">Data Source</option>
+              <option value="k-physisch">Interaction II (physical)</option>
+              <option value="k-lernziel">AI Capability</option>
+              <option value="k-digital">Interaction (digital)</option>
+              <option value="k-reflexion">Reflection</option>
+              <option value="k-story">Storyboard</option>
+            </select>
+            <label for="brett-titel">Title</label>
+            <input id="brett-titel" type="text" maxlength="50" autocomplete="off" required>
+            <label for="brett-text">Description</label>
+            <textarea id="brett-text" maxlength="170" rows="4"></textarea>
+            <button type="submit" class="btn btn-black" id="brett-fertig">Add card</button>
+          </form>
+
+          <div id="brett-lesen" hidden>
+            <div id="brett-gross"></div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="brett-andere">Choose another card</button>
+              <button type="button" class="btn btn-outline" id="brett-anpassen">Edit text</button>
+              <button type="button" class="btn btn-outline" id="brett-weitere">Add another card</button>
+              <button type="button" class="btn btn-outline" id="brett-entfernen">Remove</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="section-protokoll" id="notes">
+      <div class="container">
+        <h2 class="mb-16">Workshop Notes</h2>
+        <p class="section-intro">Record the results of your workshop. Copy cards and texts from the board with one click and add to them here. All entries are saved automatically in this browser.</p>
+        <div class="proto-holen">
+          <button type="button" class="btn btn-black" id="proto-holen">Copy from board</button>
+          <p id="proto-meldung" role="status"></p>
+        </div>
+
+        <div class="proto-panel">
+          <div class="proto-print-title">KI-Toolkit – Workshop Notes</div>
+
+          <!-- Team-Info -->
+          <div class="proto-team">
+            <div class="proto-team-field">
+              <label class="proto-field-label" for="p-team">Team / project</label>
+              <input id="p-team" class="proto-input" type="text" placeholder="Enter team name …" data-proto="team">
+            </div>
+            <div class="proto-team-field">
+              <label class="proto-field-label" for="p-date">Date</label>
+              <input id="p-date" class="proto-input" type="date" data-proto="date">
+            </div>
+            <div class="proto-team-field">
+              <label class="proto-field-label" for="p-mod">Facilitator</label>
+              <input id="p-mod" class="proto-input" type="text" placeholder="Name of facilitator …" data-proto="mod">
+            </div>
+          </div>
+
+          <!-- 1 Kontext / 2 bis 4 Input, Motor, Output -->
+          <div class="proto-2col">
+            <div class="proto-phase">
+              <div class="proto-phase-label"><span class="proto-phase-dot" style="background:#4B4697;"></span><span class="proto-phase-dot" style="background:#FCC145;"></span><span class="proto-phase-dot" style="background:#E52525;"></span>Context</div>
+              <label class="proto-field-label" for="p-szenario">Scenario</label>
+              <div class="waechst knapp"><textarea id="p-szenario" class="proto-input" rows="1" placeholder="e.g. City &amp; Administration" data-proto="szenario" data-name="Scenario"></textarea></div>
+              <label class="proto-field-label" for="p-persona">Persona</label>
+              <div class="waechst knapp"><textarea id="p-persona" class="proto-input" rows="1" placeholder="Who is the idea for?" data-proto="persona" data-name="Persona"></textarea></div>
+              <label class="proto-field-label" for="p-mission">Mission</label>
+              <div class="waechst knapp"><textarea id="p-mission" class="proto-input" rows="1" placeholder="What should the idea achieve?" data-proto="mission" data-name="Mission"></textarea></div>
+              <label class="proto-field-label" for="p-problem">Problem</label>
+              <div class="waechst"><textarea id="p-problem" class="proto-input" rows="1" placeholder="Which one or two core problems does the persona have?" data-proto="problem" data-name="Problem"></textarea></div>
+            </div>
+            <div class="proto-phase">
+              <div class="proto-phase-label"><span class="proto-phase-dot" style="background:#55B791;"></span><span class="proto-phase-dot" style="background:#010102;"></span><span class="proto-phase-dot" style="background:#63BAE9;"></span><span class="proto-phase-dot" style="background:#E49BC4;"></span>AI idea</div>
+              <label class="proto-field-label" for="p-daten">Data sources</label>
+              <div class="waechst knapp"><textarea id="p-daten" class="proto-input" rows="1" placeholder="e.g. form data, text, speech" data-proto="daten" data-name="Data sources"></textarea></div>
+              <label class="proto-field-label" for="p-lernziel">AI Capability</label>
+              <div class="waechst knapp"><textarea id="p-lernziel" class="proto-input" rows="1" placeholder="What should the AI be able to do? e.g. classification, prediction, generation" data-proto="lernziel" data-name="AI Capability"></textarea></div>
+              <label class="proto-field-label" for="p-interaktion">Interaction</label>
+              <div class="waechst"><textarea id="p-interaktion" class="proto-input" rows="1" placeholder="How does the AI take something in, and how does the result reach the persona? Digitally (dashboard, chatbot, app) or physically (camera, sensor, LED)?" data-proto="interaktion" data-name="Interaction"></textarea></div>
+            </div>
+          </div>
+
+          <!-- 5 Storyboard -->
+          <div class="proto-storyboard">
+            <div class="proto-phase-label">Storyboard – the idea in nine steps</div>
+            <div class="sb-grid">
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb1">Step 1</label>
+                <div class="waechst"><textarea id="p-sb1" class="sb-input" rows="1" placeholder="Situation: What problem does the persona have?" data-proto="sb1" data-name="Step 1"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb2">Step 2</label>
+                <div class="waechst"><textarea id="p-sb2" class="sb-input" rows="1" placeholder="Input: What does the AI take in?" data-proto="sb2" data-name="Step 2"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb3">Step 3</label>
+                <div class="waechst"><textarea id="p-sb3" class="sb-input" rows="1" placeholder="Black box: What does the AI do with it?" data-proto="sb3" data-name="Step 3"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb4">Step 4</label>
+                <div class="waechst"><textarea id="p-sb4" class="sb-input" rows="1" placeholder="Output: What does the AI return?" data-proto="sb4" data-name="Step 4"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb5">Step 5</label>
+                <div class="waechst"><textarea id="p-sb5" class="sb-input" rows="1" placeholder="Reaction: What does the persona do?" data-proto="sb5" data-name="Step 5"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb6">Step 6</label>
+                <div class="waechst"><textarea id="p-sb6" class="sb-input" rows="1" placeholder="What happens next?" data-proto="sb6" data-name="Step 6"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb7">Step 7</label>
+                <div class="waechst"><textarea id="p-sb7" class="sb-input" rows="1" data-proto="sb7" data-name="Step 7"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb8">Step 8</label>
+                <div class="waechst"><textarea id="p-sb8" class="sb-input" rows="1" data-proto="sb8" data-name="Step 8"></textarea></div>
+              </div>
+              <div class="sb-step">
+                <label class="sb-step-num" for="p-sb9">Step 9</label>
+                <div class="waechst"><textarea id="p-sb9" class="sb-input" rows="1" data-proto="sb9" data-name="Step 9"></textarea></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Reflexion und Redesign -->
+          <div class="proto-2col">
+            <div class="proto-phase">
+              <label class="proto-phase-label" for="p-ethik"><span class="proto-phase-dot" style="background:#818282;"></span>Reflection</label>
+              <div class="waechst"><textarea id="p-ethik" class="proto-input" rows="1" placeholder="Who could the idea put at a disadvantage? Whose data does it use, and is that fair? Is it clear how the AI reaches its decisions?" data-proto="ethik" data-name="Reflection"></textarea></div>
+            </div>
+            <div class="proto-phase">
+              <label class="proto-phase-label" for="p-redesign">Redesign</label>
+              <div class="waechst"><textarea id="p-redesign" class="proto-input" rows="1" placeholder="What will you change about the idea after the reflection?" data-proto="redesign" data-name="Redesign"></textarea></div>
+            </div>
+          </div>
+
+          <!-- 7 Pitch -->
+          <div class="proto-2col">
+            <div class="proto-phase proto-breit">
+              <label class="proto-phase-label" for="p-pitch">Pitch</label>
+              <div class="waechst"><textarea id="p-pitch" class="proto-input" rows="1" placeholder="Your completed pitch based on the template on the board" data-proto="pitch" data-name="Pitch"></textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proto-actions">
+          <button type="button" class="btn" id="proto-export-btn">Export notes as PDF</button>
+          <button type="button" class="btn btn-outline" id="proto-reset-btn">Reset</button>
+          <span class="proto-saved" id="proto-saved" aria-live="polite">✓ Saved automatically</span>
+        </div>
+        <p class="proto-print-hint">Choose “<strong>Save as PDF</strong>” (or the “PDF” printer) in your browser’s print dialog to create a PDF file.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>A product by</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation 1">
+          <a href="../contact/">Contact</a>
+          <a href="./">Online Board</a>
+          <a href="../card-generator/">Card Generator</a>
+          <a href="../examples/">Examples</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../legal-notice/">Legal Notice</a>
+          <a href="../privacy/">Privacy</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>The content of this website is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. Attribution: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Mobile Nav ---
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+  <script src="../card-generator/karten-data.js"></script>
+  <script src="../spielbrett.js"></script>
+  <script src="../protokoll.js"></script>
+
+</body>
+</html>

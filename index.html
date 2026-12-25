@@ -13,6 +13,9 @@
   <meta property="og:site_name" content="KI-Toolkit">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ki-toolkit.de/">
+  <link rel="alternate" hreflang="de" href="https://ki-toolkit.de/">
+  <link rel="alternate" hreflang="en" href="https://ki-toolkit.de/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ki-toolkit.de/en/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,9 +66,9 @@
     .hero .btn-row { justify-content: center; }
     .fan { position: relative; width: 820px; height: 260px; margin: 46px auto 0; left: -10px; transform: rotate(-2deg); }
     .fan img {
-      position: absolute; top: 0; left: 0; width: 180px; height: 260px;
+      position: absolute; top: 9px; left: 0; width: 180px; height: 242px;
       border-radius: 20px; box-shadow: var(--shadow-sm);
-      transform-origin: 36px 234px;
+      transform-origin: 36px 225px;
       transform: translate(calc(var(--i) * 91.43px), var(--arc)) rotate(calc(var(--i) * 5.143deg - 18deg));
       animation: fan 900ms cubic-bezier(.2,.8,.2,1) calc(120ms + var(--i) * 50ms) backwards;
     }
@@ -154,7 +157,7 @@
       .blob-a, .blob-b, .blob-b2 { background-image: none !important; }
       .half { gap: 32px; }
     }
-    @media (max-width: 860px) {
+    @media (max-width: 930px) {
       .fan { display: none; }
       .fan-small { display: block; width: 100%; max-width: 720px; margin: 24px auto 0; }
     }
@@ -214,6 +217,7 @@
           <li><a href="workshop/">Workshop</a></li>
           <li><a href="ueber/">Über</a></li>
           <li><a href="download/">Download</a></li>
+          <li class="nav-sprache"><a href="en/" hreflang="en" lang="en">English</a></li>
         </ul>
       </nav>
     </div>

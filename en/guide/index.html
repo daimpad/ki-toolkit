@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide – KI-Toolkit</title>
+  <meta name="description" content="Step-by-step guide to the KI-Toolkit workshop: from defining the problem to a finished AI idea in 7 phases.">
+  <meta property="og:title" content="Guide – KI-Toolkit">
+  <meta property="og:description" content="Step-by-step guide to the KI-Toolkit workshop: from defining the problem to a finished AI idea in 7 phases.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/en/guide/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/en/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/en/guide/">
+  <link rel="alternate" hreflang="de" href="https://ki-toolkit.de/anleitung/">
+  <link rel="alternate" hreflang="en" href="https://ki-toolkit.de/en/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://ki-toolkit.de/en/guide/">
+  <link rel="icon" href="../../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared.css">
+  <link rel="preload" href="../../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { background: var(--white); }
+    .page-title { margin-bottom: 0; }
+
+    main > section.prep { padding: 88px 0 90px; background: var(--white) url('../../pics/KI-Toolkit-7.png') no-repeat right bottom / min(617px, calc(50vw - 420px)) auto; }
+    .prep-box { display: grid; grid-template-columns: 2fr 3fr; gap: 44px; background: var(--white); border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow); padding: 30px; margin-top: 24px; }
+    .prep-box h3 { font: inherit; font-weight: 700; margin-bottom: 1em; }
+    .prep-box h3 + ul { margin-top: -17px; }
+    .prep-box ul { padding-left: 1em; line-height: 1.7; }
+
+    main > section.steps { background: var(--gray); padding: 84px 0 80px; }
+    .step {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+      background: var(--white); border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow);
+      padding: 30px 30px 52px; margin-top: 40px;
+    }
+    .page-title + .step { margin-top: 24px; }
+    .step h3 { font-size: 32px; margin-bottom: 20px; }
+    .step h4 { font-size: 23px; margin-bottom: 10px; }
+    .step ol, .step ul { padding-left: 44px; line-height: 1.6; }
+    .step p + ol, .step p + ul { margin-top: -1em; }
+    .step code { padding: 1px 4px; background: #000; color: #fff; font-family: Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size: 14px; }
+    .step code + strong { white-space: nowrap; }
+    .step-side > img { display: block; margin: 0 auto 40px; }
+    .step-side .strip { height: 200px; width: auto; }
+    .step-side .playcard { width: 143px; }
+    .step-side .story { width: 200px; }
+    .pitch { border: 3px solid var(--black); border-radius: 3px; padding: 20px; }
+
+    @media (max-width: 1250px) {
+      main > section.prep { background-image: none; }
+    }
+    @media (max-width: 980px) {
+      .step { gap: 32px; }
+      .step-side .strip { height: auto; }
+    }
+    @media (max-width: 767px) {
+      main > section.prep, main > section.steps { padding: 56px 0; }
+      .prep-box, .step { grid-template-columns: 1fr; padding: 20px; gap: 24px; margin-right: 10px; }
+      .step { margin-top: 28px; }
+      .step h3 { font-size: 24px; margin-bottom: 12px; }
+      .step h4 { font-size: 21px; }
+      .step ol, .step ul { padding-left: 24px; }
+      .step-side > img { margin-bottom: 24px; }
+    }
+
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    @media print {
+      .site-footer, .skip-link, .try, .nav-links, .nav-toggle { display: none; }
+      .site-header { position: absolute; top: 0; left: 0; padding: 0; background: none; }
+      .site-header .nav-wrap { min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+      .site-header .nav-logo img { width: 32mm; }
+      html { scroll-padding: 0; }
+      body { font-size: 9.5pt; line-height: 1.4; }
+      body, main > section, main > section.prep, main > section.steps, .page-hero { background: none; padding: 0; }
+      .container, .container-wide { max-width: none; width: auto; padding: 0; }
+      .page-hero h1 { font-size: 26pt; }
+      .page-title { font-size: 17pt; margin-top: 5mm; break-after: avoid; }
+      .step, .prep-box { box-shadow: none; break-inside: avoid; border-width: 1.5pt; border-radius: 4mm; margin: 3mm 0 0; padding: 4mm 5mm; gap: 7mm; }
+      .prep-box { grid-template-columns: 2fr 3fr; }
+      .prep-box h3 { margin-bottom: 1mm; }
+      .prep-box h3 + ul { margin-top: 0; }
+      .step { grid-template-columns: 1.15fr 1fr; }
+      .step h3 { font-size: 15pt; margin-bottom: 1mm; }
+      .step h4 { font-size: 11.5pt; margin-bottom: 2mm; }
+      .step p { margin-bottom: 2.5mm; }
+      .step > div > :last-child, .prep-box > div > :last-child { margin-bottom: 0; }
+      .step ol, .step ul, .prep-box ul { padding-left: 5mm; line-height: 1.4; }
+      .step p + ol, .step p + ul { margin-top: 0; }
+      .step li { margin-bottom: 1mm; }
+      .step code { font-size: 8pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .step-side > img { margin-bottom: 4mm; }
+      .step-side .strip { height: 29mm; }
+      .step-side .playcard { width: 24mm; }
+      .step-side .story { width: 26mm; }
+      .pitch { border-width: 1.5pt; padding: 4mm; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Main navigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit home page">
+          <img src="../../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../method/">Method</a></li>
+          <li><a href="./">Guide</a></li>
+          <li><a href="../online-board/">Online Board</a></li>
+          <li><a href="../card-generator/">Card Generator</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../download/">Download</a></li>
+          <li class="nav-sprache"><a href="../../anleitung/" hreflang="de" lang="de">Deutsch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container-wide"><h1>Guide</h1></div>
+    </section>
+
+    <section class="prep">
+      <div class="container">
+        <h2 class="page-title">Preparation</h2>
+        <div class="prep-box">
+          <div>
+            <h3>Goal</h3>
+            <p>Develop a concrete, people-centred and ethically considered AI idea in 90 minutes, from the problem to the pitch.</p>
+          </div>
+          <div>
+            <h3>Setup</h3>
+            <ul>
+              <li>3–5 people per team</li>
+              <li>1 Workshop Board, ideally printed on A1</li>
+              <li>1 card set, sorted into the eight categories</li>
+              <li>Pens and sticky notes</li>
+              <li>Timer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="container-wide">
+        <h2 class="page-title">Procedure</h2>
+
+        <article class="step" id="phase-1">
+          <div>
+            <h3>Phase 1</h3>
+            <h4>Define the context</h4>
+            <p><strong>Goal:</strong> Create a shared understanding of the problem and the person.<br><strong>Duration:</strong> 15 min.</p>
+            <p>Place the following cards in the “Context” zone of your Workshop Board:</p>
+            <ol>
+              <li><code style="color:#b9a4ff">Scenario card</code> <strong>(1×):</strong> Choose a scenario. Where does your idea take place? <em>(e.g. Health &amp; Care)</em></li>
+              <li><code style="color:#ffcc00">Persona card</code> <strong>(1–2×):</strong> Choose the most important persona(s). Who are you designing for? <em>(e.g. “The Older Person”, “The Nurse”)</em></li>
+              <li><code style="color:#ff5c5c">Mission card</code> <strong>(1×):</strong> Choose the overall mission. What is the main goal? <em>(e.g. “Live Independently”)</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../../pics/en/Kontextkarten.png" alt="Persona, Scenario and Mission cards" width="1555" height="631">
+            <p><strong>Discuss in your team:</strong> <em>What are the biggest challenges this persona faces in this scenario when trying to fulfil this mission? Write 1–2 core problems on sticky notes.</em></p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-2">
+          <div>
+            <h3>Phase 2</h3>
+            <h4>Choose the input</h4>
+            <p><strong>Goal:</strong> Decide what information the AI is allowed to “see” and “hear”.<br><strong>Duration:</strong> 10 min.</p>
+            <p>Place the following cards in the “Input” zone:</p>
+            <ol>
+              <li><code style="color:#4fc58b">Data Source card</code> <strong>(1–2×):</strong> What is the digital raw material the AI “thinks” with? <em>(e.g. “Audio (Speech)”)</em></li>
+              <li><code style="color:#ccffff">Interaction II card (physical, input)</code> <strong>(1×):</strong> How is this raw material captured in the real world? <em>(e.g. microphone)</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../../pics/en/karten_2.png" alt="Data Sources and Interaction II cards" width="1012" height="612" loading="lazy">
+            <p><strong>Discuss in your team:</strong> <em>What data is generated here? Is it easy for the persona to use? (e.g. “The AI simply listens” vs. “You have to press a button”).</em></p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-3">
+          <div>
+            <h3>Phase 3</h3>
+            <h4>Decide on the AI capability</h4>
+            <p><strong>Goal:</strong> Demystify the AI “black box” and decide what the AI should be able to do.<br><strong>Duration:</strong> 10 min.</p>
+            <p>Choose <strong>one</strong> <code>AI Capability card</code> and place it in the “Engine” zone. This is what the AI <em>does</em>.</p>
+            <ul>
+              <li><em>(e.g. <code>Classification</code> → “The AI recognises whether the voice sounds sad, panicked or normal”).</em></li>
+              <li><em>(e.g. <code>Generation</code> → “The AI creates a summary of what was said”).</em></li>
+              <li><em>(e.g. <code>Prediction</code> → “The AI predicts when the person might need help”).</em></li>
+            </ul>
+          </div>
+          <div class="step-side">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-17.svg" alt="AI Capability card" loading="lazy">
+            <p><strong>Discuss in your team:</strong> Does this AI capability (e.g. “prediction”) fit the problem? What does this choice mean for the persona? (e.g. “A prediction could be wrong. How do we deal with that?”).</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-4">
+          <div>
+            <h3>Phase 4</h3>
+            <h4>Design the interaction</h4>
+            <p><strong>Goal:</strong> Define how the AI solution communicates with people.<br><strong>Duration:</strong> 10 min.</p>
+            <p>Choose the right cards and place them in the “Output” zone:</p>
+            <ol>
+              <li><code style="color:#ff99cc">Interaction card (digital)</code> <strong>(1–2×):</strong> What does the digital result look like? <em>(e.g. an app notification to relatives)</em></li>
+              <li><code style="color:#ccffff">Interaction II card (physical, output)</code> <strong>(1–2×):</strong> How does the AI respond in the real world? <em>(e.g. loudspeaker – “The AI asks a reassuring question”).</em></li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="strip" src="../../pics/en/karten_3.png" alt="Interaction and Interaction II cards" width="1048" height="637" loading="lazy">
+            <p><strong>Discuss in your team:</strong> Is this kind of output (e.g. “app notification”) helpful for the persona in this situation? Does the persona understand what to do or what is happening?</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-5">
+          <div>
+            <h3>Phase 5</h3>
+            <h4>Sketch the idea</h4>
+            <p><strong>Goal:</strong> Connect the chosen cards into an understandable story.<br><strong>Duration:</strong> 15 min.</p>
+            <p>Use the “Storyboard” area on the Workshop Board.</p>
+            <p>Draw how your idea unfolds in the boxes:</p>
+            <ol>
+              <li><strong>Situation:</strong> The persona has a problem (from phase 1).</li>
+              <li><strong>Input:</strong> The persona interacts / provides data (from phase 2).</li>
+              <li><strong>Black box:</strong> The AI processes the data (from phase 3).</li>
+              <li><strong>Output:</strong> The AI delivers the result (from phase 4).</li>
+              <li><strong>Reaction:</strong> The persona (or someone else) reacts to the output.</li>
+            </ol>
+          </div>
+          <div class="step-side">
+            <img class="story" src="../../pics/storyboard.png" alt="Storyboard with nine empty fields" width="993" height="1522" loading="lazy">
+            <p><strong>Discuss in your team:</strong> Is the story we have drawn logical and easy to understand? Does it tell a complete interaction from the problem to the solution?</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-6">
+          <div>
+            <h3>Phase 6</h3>
+            <h4>Reflect on the idea</h4>
+            <p><strong>Goal:</strong> Critically examine the idea for risks and acceptance.<br><strong>Duration:</strong> 20 min.</p>
+            <p>Choose three <code style="color:#b5b5b5">Reflection cards</code> that fit your idea. Discuss each card and take notes, for example:</p>
+            <ul>
+              <li><code style="color:#b5b5b5">Fairness &amp; Bias</code>: Could the AI put anyone at a disadvantage? (e.g. “Is it worse at understanding dialects or quiet voices?”)</li>
+              <li><code style="color:#b5b5b5">Explainability</code>: Does the persona understand <em>why</em> the AI does something? (e.g. “Why is it raising the alarm now? Is that patronising?”)</li>
+              <li><code style="color:#b5b5b5">Data Protection</code>: Does the persona feel watched? Who has access to the (voice) data?</li>
+            </ul>
+          </div>
+          <div class="step-side">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-15.svg" alt="Reflection card" loading="lazy">
+            <p><strong>Revise your idea:</strong> What will you change after this discussion? (e.g. “Okay, the data is only processed locally and not stored.” or “The AI always asks before it informs relatives.”)</p>
+          </div>
+        </article>
+
+        <article class="step" id="phase-7">
+          <div>
+            <h3>Phase 7</h3>
+            <h4>Present the idea</h4>
+            <p><strong>Goal:</strong> Summarise the improved idea clearly and simply.<br><strong>Duration:</strong> 10 min. (5 min. preparation + 5 min. pitch)</p>
+            <p>Fill in the “Elevator Pitch” field on your Workshop Board. Use the template. Present your idea to the rest of the group!</p>
+          </div>
+          <div class="pitch">
+            <p><strong>Template</strong></p>
+            <p>For <em>[Persona]</em> in the scenario <em>[Scenario]</em>, who has <em>[Problem]</em>, our idea creates <em>[Mission]</em> by capturing <em>[Data Source]</em> via <em>[Physical Input]</em>.</p>
+            <p>The AI can <em>[AI Capability]</em> and delivers the result as <em>[Digital/Physical Output]</em>. We address our biggest ethical concern <em>[Reflection]</em> by <em>[Solution]</em>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="container-wide">
+        <h2>Try the KI-Toolkit</h2>
+        <div class="try-grid">
+          <img class="frame" src="../../svg/Tisch.svg" alt="Drawing: a woman lays out KI-Toolkit cards on a table" width="600" height="382" loading="lazy">
+          <div class="try-text">
+            <p>Discover how the KI-Toolkit helps you develop new ideas in a participatory and creative way.</p>
+            <p>Use the Online Board right in your browser, or download all the materials for your own workshop.</p>
+            <div class="btn-row">
+              <a href="../download/" class="btn btn-black">Download materials</a>
+              <a href="../online-board/" class="btn">Try it online</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>A product by</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation 1">
+          <a href="../contact/">Contact</a>
+          <a href="../online-board/">Online Board</a>
+          <a href="../card-generator/">Card Generator</a>
+          <a href="../examples/">Examples</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../legal-notice/">Legal Notice</a>
+          <a href="../privacy/">Privacy</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>The content of this website is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. Attribution: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
+</body>
+</html>

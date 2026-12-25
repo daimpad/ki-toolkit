@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Method – KI-Toolkit</title>
+  <meta name="description" content="How the KI-Toolkit works: the 109 cards, the Workshop Board, strengths and limits of the method, and tips for running a workshop.">
+  <meta property="og:title" content="Method – KI-Toolkit">
+  <meta property="og:description" content="How the KI-Toolkit works: the 109 cards, the Workshop Board, strengths and limits of the method, and tips for running a workshop.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/en/method/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/en/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/en/method/">
+  <link rel="alternate" hreflang="de" href="https://ki-toolkit.de/methode/">
+  <link rel="alternate" hreflang="en" href="https://ki-toolkit.de/en/method/">
+  <link rel="alternate" hreflang="x-default" href="https://ki-toolkit.de/en/method/">
+  <link rel="icon" href="../../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared.css">
+  <link rel="preload" href="../../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { padding: 84px 0 80px; background: var(--white); }
+    main > section.gray { background: var(--gray); }
+    main > section.wichtig { padding-top: 57px; background: #ffeeef; }
+    main > section.konzept { background: var(--white) url('../../svg/Tisch-4.svg') no-repeat left -4% top 5% / contain; }
+    .sprung { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; }
+    .sprung a { padding: 4px 0; font-weight: 600; text-decoration: underline; }
+    main h2[id] { scroll-margin-top: 110px; }
+    .wichtig h2 { text-wrap: balance; }
+    .konzept-lead { font-family: 'Aleo', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.3; color: var(--black); padding-bottom: 10px; }
+    .box + .box { margin-top: 60px; }
+
+    .box ul { padding-left: 1em; line-height: 1.41; }
+    .box .absaetze { margin-top: 20px; }
+    .absaetze li + li { margin-top: 1em; }
+    .box li a { font-weight: 600; text-decoration: underline; }
+    .box ul + p { margin-top: 1em; }
+
+    /* KARTEN */
+    .karten .page-title { margin-bottom: 20px; }
+    .karten-intro { text-align: center; }
+    .kartenliste { max-width: 600px; margin: 42px auto 93px; }
+    .kartenliste h3 { font-size: 30px; margin-bottom: 35px; }
+    .karte + h3 { margin-top: 66px; }
+    .karte { display: grid; grid-template-columns: 125px 1fr; gap: 33px; align-items: start; }
+    .karte + .karte { margin-top: 26px; }
+    .karte h4 { font-size: 19px; }
+    .karte p { font-size: 14px; }
+    .karte .playcard { border-radius: 14px; }
+    .karte blockquote { margin: 30px 0; border-left: 4px solid var(--black); padding-left: 20px; font-size: 18px; line-height: 1.1; }
+    .karte ul { padding-left: 1em; line-height: 1.3; }
+    .karte p:has(+ ul) { margin-bottom: 0; }
+    .board { width: 572px; margin: 30px auto; }
+
+    @media (max-width: 1279px) {
+      main > section.konzept { background-image: none; }
+    }
+    @media (max-width: 767px) {
+      main > section, main > section.wichtig { padding: 56px 0; }
+      .konzept-lead { font-size: 20px; }
+      .box + .box { margin-top: 32px; }
+      .karten .page-title { margin-bottom: 16px; }
+      .karten-intro { text-align: left; }
+      .kartenliste { margin: 32px auto 56px; }
+      .kartenliste h3 { font-size: 24px; margin-bottom: 20px; }
+      .karte p, .karte li { font-size: 16px; }
+      .karte + h3 { margin-top: 48px; }
+      .karte { grid-template-columns: 1fr; gap: 20px; }
+      .karte + .karte { margin-top: 40px; }
+      .karte .playcard { width: 125px; }
+      .karte blockquote { margin: 12px 0 16px; padding-left: 16px; }
+      .board { width: calc(100% - 10px); margin: 24px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a href="../" class="nav-logo" aria-label="KI-Toolkit home page">
+        <img src="../../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="./">Method</a></li>
+        <li><a href="../guide/">Guide</a></li>
+        <li><a href="../online-board/">Online Board</a></li>
+        <li><a href="../card-generator/">Card Generator</a></li>
+        <li><a href="../workshop/">Workshop</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../download/">Download</a></li>
+        <li class="nav-sprache"><a href="../../methode/" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Method</h1>
+        <p>From a vague problem to a well-considered AI concept in 90 minutes to 4 hours.</p>
+        <nav class="sprung" aria-label="On this page">
+          <a href="#concept">Concept</a>
+          <a href="#cards">Cards</a>
+          <a href="#workshop-board">Workshop Board</a>
+          <a href="#strengths">Strengths</a>
+          <a href="#limits">Limits</a>
+          <a href="#tips">Tips</a>
+          <a href="#background">Background</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="konzept">
+      <div class="container">
+        <h2 class="page-title" id="concept">Concept</h2>
+        <div class="box">
+          <p class="konzept-lead">AI is usually created in small circles of experts. For everyone else it remains a “black box”: hard to understand and even harder to help shape.</p>
+        </div>
+        <div class="box">
+          <h3>From using to shaping</h3>
+          <p>When people only use a technology and have no part in designing it, it easily misses their needs. Or it violates values that matter to them. With the KI-Toolkit, experts and laypeople develop the idea together, right from the start.</p>
+          <p>The tool for this is a card set, on paper or online. A small, mixed group works through it step by step, ideally with a facilitator.</p>
+          <h3>From the abstract to the concrete</h3>
+          <p>The cards break the “AI black box” down into understandable building blocks. Instead of algorithms, the team talks about what the AI should be able to do and what that means for people. The question “What should become smart?” turns into: “Which decision should the AI support, and with which data?”</p>
+          <h3>From problem to concept</h3>
+          <p>At the end, every team has an idea it can show as a storyboard: which problem it solves, which data it needs, how people and AI work together, and which ethical questions arise.</p>
+          <p>There is no programming. The concept is the basis for a pitch, a project proposal or technical planning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="karten gray">
+      <div class="container">
+        <h2 class="page-title" id="cards">The cards</h2>
+        <p class="karten-intro">109 cards in eight categories. Each category stands for one decision on the way to the idea.</p>
+
+        <div class="kartenliste">
+          <h3>Context</h3>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-10.svg" alt="" width="560.46" height="747.17" loading="lazy">
+            <div>
+              <h4>Persona</h4>
+              <blockquote>Gives the idea a face and reminds the team who it is designing for.</blockquote>
+              <p><strong>Examples:</strong> nurse, patient, teacher, student, farmer, urban planner, case worker, emergency responder, journalist, older person, manager.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-11.svg" alt="" width="558.27" height="748.19" loading="lazy">
+            <div>
+              <h4>Scenario</h4>
+              <blockquote>Sets the playing field.</blockquote>
+              <p><strong>Examples:</strong> Health &amp; Care, City &amp; Administration, Education &amp; Learning, Mobility &amp; Logistics, Environment &amp; Agriculture, Production &amp; Industry, Retail &amp; E-Commerce, Finance &amp; Insurance, Media &amp; Culture, Home &amp; Everyday Life.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-12.svg" alt="" width="558.25" height="747.92" loading="lazy">
+            <div>
+              <h4>Mission</h4>
+              <blockquote>Sets out what the idea should achieve.</blockquote>
+              <p><strong>Examples:</strong> Relieve Public Services, Simplify Care Records, Make Applications Understandable, Find the Right Help, Live Independently, Notice Loneliness Early, Report and Remove Barriers, Keep Knowledge in the Team.</p>
+            </div>
+          </article>
+          <h3>Input, engine, output</h3>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-13.svg" alt="" width="560.5" height="748.44" loading="lazy">
+            <div>
+              <h4>Data Sources</h4>
+              <blockquote>Shows which data the AI works with.</blockquote>
+              <p><strong>Examples:</strong> images (photos, satellite images), video (camera stream), audio (speech, sounds), text (documents, emails, social media), tabular data (statistics, Excel), sensor data (temperature, movement, GPS), user interactions (clicks, form entries).</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-14.svg" alt="" width="560.16" height="752.3" loading="lazy">
+            <div>
+              <h4>Interaction (digital)</h4>
+              <blockquote>Describes how the AI’s result appears on screen.</blockquote>
+              <p><strong>Examples:</strong> dashboard (charts, maps), app notification (push), chatbot / voice assistant, text summary, email or report, API (interface to other software), visual highlighting (e.g. a frame around a detected object).</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-18.svg" alt="" width="558.1" height="749.29" loading="lazy">
+            <div>
+              <h4>Interaction II (physical)</h4>
+              <blockquote>Describes how the AI takes something in and how it responds in the real world.</blockquote>
+              <p><strong>Examples: Input:</strong> camera, microphone, push button, GPS module, environmental sensor.<br><strong>Output:</strong> LED (status light), display (text), loudspeaker (audio warning), motor / servo, gripper (simple robotics), haptic feedback.</p>
+            </div>
+          </article>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-17.svg" alt="" width="560.07" height="749.43" loading="lazy">
+            <div>
+              <h4>AI Capability</h4>
+              <blockquote>Sets out what the AI should be able to do.</blockquote>
+              <p><strong>Examples:</strong></p>
+              <ul>
+                <li>Classification: sort something into categories, e.g. “spam or not spam”</li>
+                <li>Prediction: forecast a value, e.g. tomorrow’s temperature</li>
+                <li>Generation: create something new, e.g. a text or an image</li>
+                <li>Detection: find something, e.g. an object in a photo</li>
+                <li>Recommendation: suggest something, e.g. the next song</li>
+                <li>Clustering: group similar things, e.g. enquiries by topic</li>
+              </ul>
+            </div>
+          </article>
+          <h3>Reflection</h3>
+          <article class="karte">
+            <img class="playcard" src="../../svg/en/Zeichenflaeche-15.svg" alt="" width="558.42" height="752.37" loading="lazy">
+            <div>
+              <h4>Reflection</h4>
+              <blockquote>Puts the idea to the test with critical questions.</blockquote>
+              <p><strong>Examples:</strong></p>
+              <ul>
+                <li>Fairness &amp; bias: Is anyone systematically disadvantaged?</li>
+                <li>Explainability: Can we understand why the AI decides the way it does?</li>
+                <li>Data protection: Is the data secure and its use legitimate?</li>
+                <li>Transparency: Do users know that they are interacting with an AI?</li>
+                <li>Safety &amp; robustness: Does the AI still work when there are faults or wrong inputs?</li>
+                <li>Environmental footprint: How much energy do training and operation use?</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="page-title" id="workshop-board">The Workshop Board</h2>
+        <p class="karten-intro">The team lays out its cards on the Workshop Board. It leads through the workshop step by step.</p>
+        <img class="frame board" src="../../pics/en/karten-board.png" alt="The Workshop Board with the fields Context, Input, Engine, Output, Storyboard, Reflection, Redesign and Elevator Pitch" width="910" height="1289" loading="lazy">
+        <p class="karten-intro">Every card has its place, so everyone can see the idea grow. In the “Storyboard” field, the team turns it into a drawn story and prepares the pitch.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="page-title" id="strengths">Strengths</h2>
+        <div class="box">
+          <h3>AI becomes tangible</h3>
+          <p>AI often seems like magic. The cards divide it into small units with understandable names. The seven phases build on each other, so nobody has to understand everything at once. This is especially helpful for people with little experience of technology.</p>
+          <h3>Everyone can have a say</h3>
+          <p>Everyone works with the same cards. This reduces the experts’ head start. If you want to contribute, you can place a card or draw something. You do not need to be especially eloquent or know any jargon.</p>
+          <h3>Ethics is part of it</h3>
+          <p>Questions about fairness, data protection and traceability have a phase of their own. The team asks them while the idea is still easy to change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <h2 class="page-title" id="limits">Limits</h2>
+        <div class="box">
+          <h3>Not every idea becomes a product</h3>
+          <p>Ideas come quickly in a workshop. Putting them into practice takes time, money and expertise. Say so from the start. Otherwise participants will be disappointed and lose their trust in participation.</p>
+          <h3>The cards simplify</h3>
+          <p>Real AI systems are more complicated than a few cards. That is why some ideas sound easier than they are technically. And because the cards are playful, serious topics such as discrimination can seem harmless. Take your time with them.</p>
+          <h3>Power remains unevenly distributed</h3>
+          <p>In the workshop, everyone has a say. But who decides afterwards which idea is implemented? Who controls the data, and who profits from it? The KI-Toolkit cannot solve this. If these questions remain open, participation is just a façade.</p>
+          <h3>Not everyone can take part equally well</h3>
+          <p>Despite the cards, there is a lot of talking. That is difficult for people who are not fluent in the workshop language or who have a speech or language disorder, for example after a stroke. Quieter people also lose out when others dominate the group. Good facilitation makes up for a lot, see <a href="#tips">Tips for running a workshop</a>.</p>
+          <h3>90 minutes is tight</h3>
+          <p>Covering all seven phases in that time is ambitious. Plan more time, breaks or several sessions if you can.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wichtig">
+      <div class="container">
+        <h2 class="page-title">What the KI-Toolkit is not meant for</h2>
+        <div class="box">
+          <ul class="absaetze">
+            <li><strong>AI at any price:</strong> Sometimes the best solution is one without AI.</li>
+            <li><strong>Technology for its own sake:</strong> Cameras, sensors and robots must be worth the effort.</li>
+            <li><strong>Ideas without a foundation:</strong> Find out whether the necessary data exists and who is responsible.</li>
+            <li><strong>Glossing over controversial projects:</strong> Participation must not be a fig leaf.</li>
+          </ul>
+          <p>The KI-Toolkit is a starting point. Its strength is that it gets people talking to each other. After that, the work together should continue.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="page-title" id="tips">Tips for running a workshop</h2>
+        <div class="box">
+          <h3>Basics</h3>
+          <ul>
+            <li>Adapt the method to the participants and their context, whether public administration, education, civil society or business. No method works equally well for everyone.</li>
+            <li>Provide as much structure as necessary. Some people find rules disruptive, others would like more of them. Simply looking through the cards without strict instructions can be enough to start thinking critically together.</li>
+            <li>Watch out for stress and time pressure. Some participants are more sensitive to it than others.</li>
+          </ul>
+          <h3>Adapt the format</h3>
+          <ul>
+            <li>Make room for individual, written or asynchronous contributions too. Not everyone likes working in a group.</li>
+            <li>Use the 90-minute version as a “sprint”. For more depth, plan a “deep dive” over several sessions.</li>
+          </ul>
+          <h3>Clarify influence</h3>
+          <ul>
+            <li>Before the workshop, write down which decisions the participants can influence and which have already been made. That way, participation does not remain symbolic.</li>
+            <li>Talk openly about budget and timeline. Serious participation needs the means to put the results into practice.</li>
+          </ul>
+          <h3>Facilitate</h3>
+          <ul>
+            <li>Make sure that everyone is heard, for example with “silent brainstorming” on sticky notes before the discussion.</li>
+            <li>Think in advance about how you will handle disagreements and dominant participants.</li>
+            <li>Plan a break every 45 minutes. People get to know each other better over coffee.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <h2 class="page-title" id="background">Background</h2>
+        <div class="box">
+          <p>For anyone who wants to know more: these are the concepts the KI-Toolkit builds on.</p>
+          <ul class="absaetze">
+            <li><strong>Co-design</strong><br>Experts and the people affected develop things together. Those who would otherwise design or research alone act as facilitators here. By “thinking with their hands” (<em>hands-on activities</em>), people with different levels of prior knowledge make the cards their common language.</li>
+            <li><strong>Chunking and scaffolding</strong><br>Complex matters are broken down into small units (<em>chunking</em>), in this case into cards. A fixed sequence supports the group as it learns (<em>scaffolding</em>), in this case in seven phases.</li>
+            <li><strong>Value-sensitive design</strong><br>Values such as fairness, autonomy and data protection shape the design, instead of being checked only once the product is finished. A related demand is “ethics by design”. In the KI-Toolkit, the Reflection cards stand for this.</li>
+            <li><strong>Origin: Tiles</strong><br>The KI-Toolkit builds on the <a href="https://www.tilestoolkit.io/" target="_blank" rel="noopener">Tiles cards</a>. This card set was created at NTNU in Trondheim and helps laypeople design ideas for the Internet of Things. It is described in: Mora, Gianni and Divitini, <a href="https://doi.org/10.1145/3064663.3064699" target="_blank" rel="noopener">Tiles: A Card-based Ideation Toolkit for the Internet of Things</a> (DIS 2017). Tiles is available under the <a href="../../lizenz-tiles.txt">MIT licence</a>, Copyright (c) 2019 Tiles Technologies AS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="container-wide">
+        <h2>Try the KI-Toolkit</h2>
+        <div class="try-grid">
+          <img class="frame" src="../../svg/Tisch.svg" alt="Drawing: a woman lays out KI-Toolkit cards on a table" width="600" height="382" loading="lazy">
+          <div class="try-text">
+            <p>Discover how the KI-Toolkit helps you develop new ideas in a participatory and creative way.</p>
+            <p>Use the Online Board right in your browser, or download all the materials for your own workshop.</p>
+            <div class="btn-row">
+              <a href="../download/" class="btn btn-black">Download materials</a>
+              <a href="../online-board/" class="btn">Try it online</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p>A product by</p>
+        <a href="https://nozilla.de/" target="_blank" rel="noopener">
+          <img src="../../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+        </a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation 1">
+        <a href="../contact/">Contact</a>
+        <a href="../online-board/">Online Board</a>
+        <a href="../card-generator/">Card Generator</a>
+          <a href="../examples/">Examples</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Footer navigation 2">
+        <a href="../faq/">FAQ</a>
+        <a href="../legal-notice/">Legal Notice</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+      <div class="footer-badge">
+        <a href="../ethical-design/"><img src="../../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
+        <a href="../ethical-design/">We practice Ethical Design.</a>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+      <div class="footer-cc">
+        <img src="../../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+        <p>The content of this website is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. Attribution: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+      </div>
+    </div>
+</footer>
+<script>
+  (function () {
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (!toggle || !navLinks) return;
+    toggle.addEventListener('click', function () {
+      const open = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
+</body>
+</html>
