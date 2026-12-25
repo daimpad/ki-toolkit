@@ -54,7 +54,8 @@
         <div class="gestalten-grid">
           <form class="box" id="karten-form" novalidate>
             <h2 id="form-titel" tabindex="-1">Karte gestalten</h2>
-            <p>Beginnen Sie neu oder nehmen Sie eine <a href="#vorlagen">fertige Karte als Vorlage</a>.</p>
+            <p id="form-text">Beginnen Sie neu oder nehmen Sie eine <a href="#vorlagen">fertige Karte als Vorlage</a>.</p>
+            <p id="arbeit-text" hidden>Die Karte bleibt an ihrer Stelle in der Druckliste.</p>
 
             <label for="karten-typ">Kartentyp</label>
             <select id="karten-typ"></select>
@@ -72,7 +73,7 @@
               <button class="btn btn-black" id="add-btn" type="submit">Zur Druckliste hinzufügen</button>
               <button class="btn btn-outline" id="reset-btn" type="button">Zurücksetzen</button>
             </div>
-            <p class="kuerzel">Mit der Tastatur: Strg + Enter fügt die Karte hinzu.</p>
+            <p class="kuerzel">Mit der Tastatur: Strg + Enter übernimmt die Karte.</p>
             <p class="meldung" id="meldung" role="status"></p>
           </form>
 
@@ -304,7 +305,18 @@
       titel.focus();
       return;
     }
-    liste.push({ set: typ.value, titel: t, beschreibung: beschr.value.trim() });
+    if (arbeit) {
+      const i = liste.indexOf(arbeit.karte);
+      // Stand dieselbe Karte schon im Formular, dann dort auch die neue Fassung.
+      if (gleich(arbeit.karte, arbeit.vorher)) arbeit.vorher = ausFormular();
+      liste[i] = ausFormular();
+      speichere();
+      beendeArbeit(true);
+      zurListe(i);
+      melde(`„${t}“ ist geändert.`, '#druckliste', 'Zur Druckliste');
+      return;
+    }
+    liste.push(ausFormular());
     speichere();
     zeichneListe();
     melde(`„${t}“ ist in der Druckliste.`, '#druckliste', 'Zur Druckliste');
@@ -318,12 +330,68 @@
   });
 
   $('reset-btn').addEventListener('click', () => {
-    titel.value = '';
-    beschr.value = '';
-    zeigeFehler(false);
     melde('');
-    zeichne();
+    if (arbeit) {
+      const i = liste.indexOf(arbeit.karte);
+      beendeArbeit(true);
+      zurListe(i);
+      return;
+    }
+    insFormular({ set: typ.value, titel: '', beschreibung: '' });
   });
+
+  // --- Karte aus der Druckliste bearbeiten ---
+  // karte ist der Eintrag in der Liste, vorher das, was davor im Formular stand.
+  let arbeit = null;
+
+  const ausFormular = () => ({ set: typ.value, titel: titel.value.trim(), beschreibung: beschr.value.trim() });
+  const gleich = (a, b) => a.set === b.set && a.titel === b.titel && a.beschreibung === b.beschreibung;
+
+  function insFormular(k) {
+    typ.value = k.set;
+    titel.value = k.titel;
+    beschr.value = k.beschreibung;
+    zeigeFehler(false);
+    zeichne();
+  }
+
+  function zeigeFormular() {
+    $('form-titel').focus({ preventScroll: true });
+    form.scrollIntoView();
+  }
+
+  function zeigeArbeit() {
+    $('form-titel').textContent = arbeit ? 'Karte bearbeiten' : 'Karte gestalten';
+    $('form-text').hidden = !!arbeit;
+    $('arbeit-text').hidden = !arbeit;
+    $('add-btn').textContent = arbeit ? 'Änderungen übernehmen' : 'Zur Druckliste hinzufügen';
+    $('reset-btn').textContent = arbeit ? 'Abbrechen' : 'Zurücksetzen';
+    zeichneListe();
+  }
+
+  const ungesichert = () => !!arbeit && !gleich(arbeit.karte, ausFormular());
+  const darfVerwerfen = () => !ungesichert() || confirm(`Ihre Änderungen an „${arbeit.karte.titel}“ verwerfen?`);
+
+  function bearbeite(karte) {
+    if (!darfVerwerfen()) return;
+    arbeit = { karte, vorher: arbeit ? arbeit.vorher : ausFormular() };
+    insFormular(karte);
+    zeigeArbeit();
+    melde('');
+    zeigeFormular();
+  }
+
+  function beendeArbeit(formularZurueck) {
+    if (!arbeit) return;
+    const { vorher } = arbeit;
+    arbeit = null;
+    if (formularZurueck) insFormular(vorher);
+    zeigeArbeit();
+  }
+
+  function zurListe(i) {
+    $('queue-grid').children[i].querySelector('button').focus();
+  }
 
   // --- Druckliste ---
   const JE_BLATT = 9;
@@ -362,7 +430,18 @@
   // würde das nächste Speichern hier die Karten von dort überschreiben.
   function gleicheAb() {
     if (!speicherGeht) return;
+    const i = arbeit ? liste.indexOf(arbeit.karte) : -1;
     lade();
+    if (arbeit) {
+      const dieselbe = k => k && gleich(k, arbeit.karte);
+      const karte = [liste[i], ...liste].find(dieselbe);
+      if (karte) {
+        arbeit.karte = karte;
+      } else {
+        beendeArbeit(false);
+        melde('Diese Karte wurde in einem anderen Fenster geändert oder entfernt. Ihre Fassung steht noch hier im Formular.');
+      }
+    }
     zeichneListe();
   }
   window.addEventListener('storage', e => {
@@ -378,10 +457,18 @@
     $('liste-knoepfe').hidden = !n;
     $('queue-grid').hidden = !n;
     $('rueck-wahl').hidden = !n;
-    $('queue-grid').innerHTML = liste.map((k, i) => `<li>
+    $('queue-grid').innerHTML = liste.map((k, i) => (arbeit && k === arbeit.karte
+      ? `<li class="in-arbeit">
       ${karteHTML(k)}
-      <button class="btn btn-sm btn-outline" type="button" data-i="${i}" aria-label="${esc(k.titel)} entfernen">Entfernen</button>
-    </li>`).join('');
+      <p>Wird gerade bearbeitet. <a href="#karten-form">Zum Formular</a></p>
+    </li>`
+      : `<li>
+      ${karteHTML(k)}
+      <div class="karten-knoepfe">
+        <button class="btn btn-sm btn-outline" type="button" data-tat="bearbeiten" data-i="${i}" aria-label="${esc(k.titel)} bearbeiten">Bearbeiten</button>
+        <button class="btn btn-sm btn-outline" type="button" data-tat="entfernen" data-i="${i}" aria-label="${esc(k.titel)} entfernen">Entfernen</button>
+      </div>
+    </li>`)).join('');
 
     // Die Auswahl zeigt die Rückseite der ersten Karte.
     if (n) $('rueck-wahl').querySelectorAll('.rueck-bild').forEach(b => {
@@ -430,16 +517,21 @@
     const knopf = e.target.closest('button[data-i]');
     if (!knopf) return;
     const i = Number(knopf.dataset.i);
+    if (knopf.dataset.tat === 'bearbeiten') {
+      bearbeite(liste[i]);
+      return;
+    }
     liste.splice(i, 1);
     speichere();
     zeichneListe();
     melde('');
     // Der Knopf ist weg. Ohne neues Ziel begänne die Tastatur wieder oben.
-    const rest = $('queue-grid').querySelectorAll('button');
+    const rest = $('queue-grid').querySelectorAll('[data-tat="entfernen"]');
     (rest[Math.min(i, rest.length - 1)] || $('liste-titel')).focus();
   });
 
   $('print-btn').addEventListener('click', async () => {
+    if (ungesichert() && !confirm(`Ihre Änderungen an „${arbeit.karte.titel}“ sind noch nicht übernommen. Trotzdem die bisherige Fassung drucken?`)) return;
     // Nach einem Ladefehler die Bilder neu anfordern.
     if ($('druck-fehler').textContent) zeichneDruck();
     // Erst drucken, wenn alle Rückseiten geladen sind, sonst blieben sie leer.
@@ -458,6 +550,7 @@
     if (!confirm(n === 1 ? 'Die Karte aus der Druckliste entfernen?' : `Alle ${n} Karten aus der Druckliste entfernen?`)) return;
     liste.length = 0;
     speichere();
+    beendeArbeit(true);
     zeichneListe();
     melde('');
     $('liste-titel').focus();
@@ -496,15 +589,13 @@
   $('browse-grid').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (!darfVerwerfen()) return;
+    // Eine Vorlage beginnt eine neue Karte.
+    beendeArbeit(false);
     const k = kartenData[b.dataset.i];
-    typ.value = k.set;
-    titel.value = k.titel;
-    beschr.value = k.beschreibung;
-    zeigeFehler(false);
-    zeichne();
+    insFormular(k);
     melde(`„${k.titel}“ ist als Vorlage geladen. Sie können den Text jetzt ändern.`);
-    $('form-titel').focus({ preventScroll: true });
-    form.scrollIntoView();
+    zeigeFormular();
   });
 
   zeichne();
