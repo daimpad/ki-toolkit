@@ -69,8 +69,14 @@ jobs:
             echo "Kein DEPLOY_WEBHOOK hinterlegt. Der Zweig live steht bereit, der Server holt ihn von Hand."
             exit 0
           fi
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$HOOK" || echo 000)
-          case "$code" in
-            200|201|202|204) echo "Der Server holt den Zweig live ($code)." ;;
-            *) echo "::warning::Der Server hat nicht bestätigt ($code). Dort nachsehen und notfalls von Hand holen." ;;
-          esac
+          # Der Server bricht Verbindungen manchmal ab. Mehrfaches Anstoßen schadet nicht.
+          for versuch in 1 2 3 4 5; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 10 --max-time 20 -X POST "$HOOK") || code=000
+            case "$code" in
+              200|201|202|204) echo "Der Server holt den Zweig live ($code, Versuch $versuch)."; exit 0 ;;
+            esac
+            echo "Versuch $versuch: keine Bestätigung ($code)"
+            sleep 5
+          done
+          echo "::error::Der Server hat nicht bestätigt. Die Website zeigt noch den alten Stand. Diesen Lauf neu starten oder den Zweig von Hand holen."
+          exit 1
