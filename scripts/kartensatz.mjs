@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Setzt den druckfertigen Kartensatz aus kartengenerator/karten-data.js.
 //
-//     node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend]
+//     node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [en]
 //
-// Ohne zweite Angabe entstehen nur die Vorderseiten. Mit ihr folgt auf jedes
-// Blatt die passende Rückseite, zum beidseitigen Druck über die lange Kante.
+// Ohne weitere Angabe entstehen nur die Vorderseiten. Mit „vollfarbe“ oder
+// „farbschonend“ folgt auf jedes Blatt die passende Rückseite, zum beidseitigen
+// Druck über die lange Kante. Mit „motive“ enthält das PDF nur die acht
+// Rückseiten, je eine Seite in Kartengröße. „en“ setzt alles auf Englisch, mit
+// den Texten aus uebersetzung/en/.
 //
 // Maße, Schriften und Aufbau folgen der ersten Auflage: neun Karten je
 // A4-Blatt, jede 63 x 88 mm. Farben und Texte kommen aus dem Kartengenerator,
@@ -21,11 +24,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ausgabe = process.argv[2];
+const [ausgabe, ...angaben] = process.argv.slice(2);
 if (!ausgabe) {
-  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend]');
+  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [en]');
   process.exit(1);
 }
+const en = angaben.includes('en');
+const motive = angaben.includes('motive');
 
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), 'utf8');
 
@@ -36,11 +41,46 @@ const ausGenerator = (name) =>
 const farben = ausGenerator('SET_COLORS');
 const RUECKSEITEN = ausGenerator('RUECKSEITEN');
 
-const art = process.argv[3];
-if (art && !RUECKSEITEN[art]) {
+const art = angaben.find((a) => !['en', 'motive'].includes(a));
+if ((art && !RUECKSEITEN[art]) || (motive && !art)) {
   console.error(`Unbekannte Rückseite: ${art}`);
   process.exit(1);
 }
+
+// Auf Deutsch bleibt jeder Text, wie er ist. Fehlt eine englische Karte, bricht
+// das Skript ab.
+const englisch = en ? { ...JSON.parse(lies('uebersetzung/en/karten.json')), ...JSON.parse(lies('uebersetzung/en/kartentypen.json')) } : null;
+const uebersetzt = (s) => {
+  if (!en) return s;
+  if (!englisch[s]) throw new Error(`Englischer Text fehlt: ${s}`);
+  return englisch[s];
+};
+const TEXTE = en ? {
+  sprache: 'en',
+  titel: 'KI-Toolkit Card Set',
+  blatt: (b, n) => `Sheet ${b} of ${n}`,
+  ueberschrift: 'KI-Toolkit · Card Set',
+  anzahl: (k, z) => `${k} cards in ${z} categories: `,
+  lizenz: 'Licence',
+  lizenztext: 'Creative Commons Attribution 4.0 International (CC BY 4.0). You may use, adapt and share the cards, even commercially, as long as you credit the author: Damian Paderta | ki-toolkit.de',
+  herkunft: 'Origin',
+  herkunftstext: 'The KI-Toolkit builds on the Tiles cards, which were created at NTNU in Trondheim: Mora, S.; Gianni, F.; Divitini, M. (2017): Tiles: A Card-based Ideation Toolkit for the Internet of Things. DIS ’17, pp. 587–598, DOI 10.1145/3064663.3064699. Tiles is available under the following licence:',
+} : {
+  sprache: 'de',
+  titel: 'KI-Toolkit Kartensatz',
+  blatt: (b, n) => `Blatt ${b} von ${n}`,
+  ueberschrift: 'KI-Toolkit · Kartensatz',
+  anzahl: (k, z) => `${k} Karten in ${z} Kategorien: `,
+  lizenz: 'Lizenz',
+  lizenztext: 'Creative Commons Namensnennung 4.0 International (CC BY 4.0). Sie dürfen die Karten nutzen, anpassen und weitergeben, auch kommerziell, solange Sie die Urheberschaft nennen: Damian Paderta | ki-toolkit.de',
+  herkunft: 'Herkunft',
+  herkunftstext: 'Das KI-Toolkit baut auf den Tiles-Karten auf, die an der NTNU in Trondheim entstanden sind: Mora, S.; Gianni, F.; Divitini, M. (2017): Tiles: A Card-based Ideation Toolkit for the Internet of Things. DIS ’17, S. 587–598, DOI 10.1145/3064663.3064699. Tiles steht unter der folgenden Lizenz:',
+};
+// Persona und Mission heißen in beiden Sprachen gleich und haben kein eigenes Bild.
+const zeichnung = (nr) => {
+  const eigene = `svg/en/Zeichenflaeche-${nr}.svg`;
+  return `../${en && fs.existsSync(path.join(WURZEL, eigene)) ? eigene : `svg/Zeichenflaeche-${nr}.svg`}`;
+};
 
 const karten = vm.runInNewContext(`${lies('kartengenerator/karten-data.js')}\n;kartenData`);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -57,34 +97,43 @@ const lesbar = (f) => kontrast(f) >= 4.5;
 const karte = (k, i) => {
   const f = farben[k.set];
   return `<article style="left:${4.8 + (i % 3) * 68.6}mm;top:${4.2 + Math.floor(i / 3) * 92.3}mm">
-    <header style="background:${f};color:${lesbar(f) ? '#fff' : '#111'}">${esc(k.titel)}</header>
-    <h2 style="color:${lesbar(f) ? f : '#111'}">${esc(k.set)}</h2>
-    <p>${esc(k.beschreibung).replace(/ (-\p{L}+)/gu, ' <span class="fest">$1</span>')}</p>
+    <header style="background:${f};color:${lesbar(f) ? '#fff' : '#111'}">${esc(uebersetzt(k.titel))}</header>
+    <h2 style="color:${lesbar(f) ? f : '#111'}">${esc(uebersetzt(k.set))}</h2>
+    <p>${esc(uebersetzt(k.beschreibung)).replace(/ (-\p{L}+)/gu, ' <span class="fest">$1</span>')}</p>
   </article>`;
 };
 
 // Von hinten gesehen sind die Spalten vertauscht. Die Vollfarbe läuft 1,5 mm
 // über die Schnittkante hinaus, damit ein leicht versetzter Druck keinen weißen
 // Rand hinterlässt. Eine eigene Schnittlinie hat die Rückseite nicht.
-const rueckseite = (set, i) => {
+const RAND = 1.5;
+const rueckseite = (set, x, y) => {
+  const farbe = art === 'vollfarbe' ? farben[set] : '#fff';
+  return `<div class="rueck" style="left:${x - RAND}mm;top:${y - RAND}mm;--r:${farbe}"><img src="${zeichnung(RUECKSEITEN[art][set])}" alt="${motive ? esc(uebersetzt(set)) : ''}"></div>`;
+};
+const rueckseiteAufBlatt = (set, i) => {
   const x = 4.8 + (2 - (i % 3)) * 68.6;
   const y = 4.2 + Math.floor(i / 3) * 92.3;
-  const farbe = art === 'vollfarbe' ? farben[set] : '#fff';
-  return `<div class="rueck" style="left:${x - 1.5}mm;top:${y - 1.5}mm;--r:${farbe}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
+  return rueckseite(set, x, y);
 };
 
 const zahlen = [];
 const blaetter = [];
 let vorn = 0;
 for (const set of Object.keys(farben)) {
+  if (motive) {
+    zahlen.push([set, karten.filter((k) => k.set === set).length]);
+    blaetter.push(`<section>${rueckseite(set, 0, 0)}</section>`);
+    continue;
+  }
   const satz = karten.filter((k) => k.set === set);
   zahlen.push([set, satz.length]);
   const n = Math.ceil(satz.length / 9);
   for (let b = 0; b < n; b++) {
     blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map(karte).join('')}
-      <footer>KI-Toolkit · ${esc(set)} · Blatt ${b + 1} von ${n} · ki-toolkit.de · CC BY 4.0, Damian Paderta</footer></section>`);
+      <footer>KI-Toolkit · ${esc(uebersetzt(set))} · ${TEXTE.blatt(b + 1, n)} · ki-toolkit.de · CC BY 4.0, Damian Paderta</footer></section>`);
     vorn += 1;
-    if (art) blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map((_, i) => rueckseite(set, i)).join('')}</section>`);
+    if (art) blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map((_, i) => rueckseiteAufBlatt(set, i)).join('')}</section>`);
   }
 }
 if (zahlen.reduce((s, [, n]) => s + n, 0) !== karten.length) {
@@ -93,23 +142,23 @@ if (zahlen.reduce((s, [, n]) => s + n, 0) !== karten.length) {
 }
 
 const mit = lies('site/lizenz-tiles.txt').trim();
-blaetter.push(`<section class="impressum">
-  <h1>KI-Toolkit · Kartensatz</h1>
-  <p>${karten.length} Karten in ${zahlen.length} Kategorien: ${zahlen.map(([s, n]) => `${esc(s)} ${n}`).join(', ')}.</p>
-  <h3>Lizenz</h3>
-  <p>Creative Commons Namensnennung 4.0 International (CC BY 4.0). Sie dürfen die Karten nutzen, anpassen und weitergeben, auch kommerziell, solange Sie die Urheberschaft nennen: Damian Paderta | ki-toolkit.de</p>
-  <h3>Herkunft</h3>
-  <p>Das KI-Toolkit baut auf den Tiles-Karten auf, die an der NTNU in Trondheim entstanden sind: Mora, S.; Gianni, F.; Divitini, M. (2017): Tiles: A Card-based Ideation Toolkit for the Internet of Things. DIS ’17, S. 587–598, DOI 10.1145/3064663.3064699. Tiles steht unter der folgenden Lizenz:</p>
+if (!motive) blaetter.push(`<section class="impressum">
+  <h1>${TEXTE.ueberschrift}</h1>
+  <p>${TEXTE.anzahl(karten.length, zahlen.length)}${zahlen.map(([s, n]) => `${esc(uebersetzt(s))} ${n}`).join(', ')}.</p>
+  <h3>${TEXTE.lizenz}</h3>
+  <p>${TEXTE.lizenztext}</p>
+  <h3>${TEXTE.herkunft}</h3>
+  <p>${TEXTE.herkunftstext}</p>
   <pre>${esc(mit)}</pre>
 </section>`);
 
-const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>KI-Toolkit Kartensatz</title><style>
+const html = `<!DOCTYPE html><html lang="${TEXTE.sprache}"><head><meta charset="utf-8"><title>${TEXTE.titel}</title><style>
   @font-face { font-family: 'Albert Sans'; font-weight: 400 700; src: url('../site/fonts/Albert-Sans-normal.woff2'); }
   @font-face { font-family: 'Aleo'; font-weight: 400 700; src: url('../site/fonts/Aleo-normal.woff2'); }
-  @page { size: 210mm 297mm; margin: 0; }
+  @page { size: ${motive ? '63mm 88mm' : '210mm 297mm'}; margin: 0; }
   * { box-sizing: border-box; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: 'Albert Sans', sans-serif; color: #333; }
-  section { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+  section { position: relative; width: ${motive ? '63mm' : '210mm'}; height: ${motive ? '88mm' : '297mm'}; overflow: hidden; break-after: page; }
   section:last-child { break-after: auto; }
   article { position: absolute; width: 63.2mm; height: 88.2mm; border: .18mm dashed #aaa; border-radius: 3mm; overflow: hidden; }
   header { height: 36mm; padding: 6mm 5mm 0; font: 700 14pt/1.2 'Aleo'; hyphens: manual; }
@@ -128,7 +177,7 @@ const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>
   .impressum pre { margin-top: 4mm; font: 8.5pt/1.45 'Albert Sans'; white-space: pre-wrap; }
 </style></head><body>${blaetter.join('')}</body></html>`;
 
-const vorlage = path.join(WURZEL, 'scripts', '.kartensatz.html');
+const vorlage = path.join(WURZEL, 'scripts', `.kartensatz-${process.pid}.html`);
 fs.writeFileSync(vorlage, html);
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
@@ -153,4 +202,4 @@ try {
   await browser.close();
   fs.rmSync(vorlage);
 }
-console.log(`${karten.length} Karten auf ${vorn} Blättern${art ? ` mit Rückseiten (${art})` : ''}, dazu eine Seite mit Lizenz und Herkunft: ${ausgabe}`);
+console.log(motive ? `${blaetter.length} Rückseiten (${art}): ${ausgabe}` : `${karten.length} Karten auf ${vorn} Blättern${art ? ` mit Rückseiten (${art})` : ''}, dazu eine Seite mit Lizenz und Herkunft: ${ausgabe}`);

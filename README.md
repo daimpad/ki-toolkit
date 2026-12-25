@@ -164,6 +164,41 @@ Das PDF liegt ebenfalls im ZIP.
 
 ---
 
+## Englische Fassung
+
+Die englischen Seiten unter `en/` stehen nicht im Repository. `scripts/bauen.sh` erzeugt sie bei jedem Bau aus den deutschen Seiten und den Übersetzungen in `uebersetzung/en/`. Aufbau und Gestaltung sind dadurch immer gleich.
+
+| Datei in `uebersetzung/en/` | Inhalt |
+|-----------------------------|--------|
+| `<seite>.json`, `gemeinsam.json` | Texte der Seiten, links Deutsch, rechts Englisch |
+| `karten.json`, `kartentypen.json` | Die 109 Karten und ihre Kategorien |
+| `skripte.json` | Meldungen von Online-Board, Protokoll und Kartengenerator |
+| `karten-board.json` | Texte des gedruckten Boards |
+| `seiten.json` | Adressen, Sprungmarken und Dateinamen |
+
+Wer einen deutschen Text ändert, ändert auch den Eintrag in der passenden Datei. Sonst bricht der Bau ab und nennt den Text, dessen Übersetzung fehlt, und den Eintrag, den keine Seite mehr benutzt. So geht keine Seite halb übersetzt online.
+
+Abschnitte zwischen `<!-- nur-de -->` und `<!-- /nur-de -->` fehlen auf der englischen Seite. Was in `<!-- nur-en … -->` steht, erscheint nur dort.
+
+Gibt es zu einer Datei in `pics/` oder `svg/` eine gleichnamige in `pics/en/` oder `svg/en/`, zeigt die englische Seite diese. Bilder und PDFs werden so neu erzeugt:
+
+```bash
+python3 scripts/rueckseiten.py   # Kartenrückseiten in svg/en/, braucht fonttools und brotli
+node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-fronts.pdf en
+node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-double-sided.pdf vollfarbe en
+node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-double-sided_ink-saving.pdf farbschonend en
+node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-backs.pdf vollfarbe motive en
+node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-backs_ink-saving.pdf farbschonend motive en
+node scripts/karten-board.mjs pdf/en/KI-Toolkit.de_Workshop-Board.pdf pics/en/karten-board.png en
+bash scripts/bauen.sh _build
+node scripts/anleitung.mjs _build pdf/en/KI-Toolkit.de_Guide.pdf en
+node scripts/bilder-en.mjs       # Bilder in pics/en/, zuletzt, weil zwei davon PDF-Seiten zeigen
+```
+
+Das englische ZIP packt `scripts/bauen.sh` selbst.
+
+---
+
 ## Offene Ideen
 
 Diese Materialien gibt es noch nicht. Sie standen bisher als Tipps auf der Methode-Seite:

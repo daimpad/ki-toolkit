@@ -1,19 +1,24 @@
 #!/usr/bin/env node
 // Setzt das Karten-Board zum Ausdrucken (A1) aus scripts/karten-board.html.
 //
-//     node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png]
+//     node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [en]
+//
+// Mit „en“ entsteht das englische Board, Texte aus uebersetzung/en/.
 //
 // Farben und Zeichnungen kommen aus dem Kartengenerator, damit Board und
 // Karten zusammenpassen. Braucht Playwright mit Chromium.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-const [ausgabe, vorschau] = process.argv.slice(2);
+const angaben = process.argv.slice(2);
+const en = angaben.at(-1) === 'en' && Boolean(angaben.pop());
+const [ausgabe, vorschau] = angaben;
 if (!ausgabe) {
-  console.error('Aufruf: node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png]');
+  console.error('Aufruf: node scripts/karten-board.mjs <ausgabe.pdf> [vorschau.png] [en]');
   process.exit(1);
 }
 
@@ -22,7 +27,17 @@ const generator = fs.readFileSync(path.join(WURZEL, 'kartengenerator/index.html'
 const ausGenerator = (name) =>
   vm.runInNewContext(`(${generator.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\});`))[1]})`);
 const farben = ausGenerator('SET_COLORS');
-const zeichnungen = ausGenerator('RUECKSEITEN').farbschonend;
+// Persona und Mission heißen in beiden Sprachen gleich und haben kein eigenes Bild.
+const zeichnungen = Object.fromEntries(Object.entries(ausGenerator('RUECKSEITEN').farbschonend).map(([set, nr]) => {
+  const eigene = `svg/en/Zeichenflaeche-${nr}.svg`;
+  return [set, `../${en && fs.existsSync(path.join(WURZEL, eigene)) ? eigene : `svg/Zeichenflaeche-${nr}.svg`}`];
+}));
+let vorlage = path.join(WURZEL, 'scripts/karten-board.html');
+if (en) {
+  const englisch = path.join(WURZEL, 'scripts/.karten-board.en.html');
+  execFileSync('python3', [path.join(WURZEL, 'scripts/uebersetzen.py'), '--vorlage', vorlage, englisch], { stdio: 'inherit' });
+  vorlage = englisch;
+}
 
 const MM = 96 / 25.4;
 const require = createRequire(import.meta.url);
@@ -35,14 +50,14 @@ try {
     viewport: { width: breite, height: Math.round(841 * MM) },
     deviceScaleFactor: 910 / breite,
   });
-  await seite.goto(pathToFileURL(path.join(WURZEL, 'scripts/karten-board.html')).href);
+  await seite.goto(pathToFileURL(vorlage).href);
   const fehler = await seite.evaluate(async ({ farben, zeichnungen, MM }) => {
     for (const platz of document.querySelectorAll('.platz')) {
       const { set } = platz.dataset;
       platz.style.setProperty('--f', farben[set]);
       const bild = new Image();
       bild.alt = '';
-      bild.src = `../svg/Zeichenflaeche-${zeichnungen[set]}.svg`;
+      bild.src = zeichnungen[set];
       platz.querySelector('i').append(bild);
       await bild.decode();
     }
@@ -70,5 +85,6 @@ try {
   await seite.pdf({ path: ausgabe, preferCSSPageSize: true, printBackground: true, tagged: true });
 } finally {
   await browser.close();
+  if (en) fs.rmSync(vorlage);
 }
 console.log(`Karten-Board gesetzt: ${ausgabe}${vorschau ? `, Vorschau ${vorschau}` : ''}`);

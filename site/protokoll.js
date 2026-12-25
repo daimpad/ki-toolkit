@@ -49,8 +49,9 @@
 
   // Schritte zusammenfassen: „Storyboard (Schritt 1, 2, 3)“
   function namen(liste) {
-    const schritte = liste.filter(function (n) { return /^Schritt \d$/.test(n); }).map(function (n) { return n.slice(8); });
-    const alle = liste.filter(function (n) { return !/^Schritt \d$/.test(n); });
+    const istSchritt = function (f) { return /^sb\d$/.test(f.dataset.proto); };
+    const schritte = liste.filter(istSchritt).map(function (f) { return f.dataset.proto.slice(2); });
+    const alle = liste.filter(function (f) { return !istSchritt(f); }).map(function (f) { return f.dataset.name; });
     if (schritte.length) alle.push('Storyboard (Schritt ' + schritte.join(', ') + ')');
     return alle.join(', ');
   }
@@ -70,11 +71,11 @@
       const text = board[name];
       const unberuehrt = !f.value.trim() || f.value === vomBoard[name];
       if (f.value === text) { vomBoard[name] = text; return; }
-      if (!unberuehrt) { if (text) eigene.push(f.dataset.name); return; }
+      if (!unberuehrt) { if (text) eigene.push(f); return; }
       f.value = text;
       vomBoard[name] = text;
       passeAn(f);
-      (text ? neu : weg).push(f.dataset.name);
+      (text ? neu : weg).push(f);
     });
     speichere();
     const saetze = [];

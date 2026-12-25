@@ -19,3 +19,6 @@ cp -r pics svg kartengenerator pdf "$ziel/"
 # Die Downloads lagen in WordPress unter dieser Adresse. Verweise von anderen
 # Websites sollen weiter funktionieren.
 cp pdf/KI-Toolkit.de_*.pdf KI-Toolkit.de_.zip "$ziel/wp-content/uploads/"
+
+# Die englische Fassung unter en/. Bricht ab, wenn ein Text nicht übersetzt ist.
+python3 scripts/uebersetzen.py "$ziel"
