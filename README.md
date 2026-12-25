@@ -139,9 +139,13 @@ node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-Inhalte.pdf
 cp pdf/KI-Toolkit.de_Karten-Inhalte.pdf pdf/Karten-Inhalte.pdf
 node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-beidseitig.pdf vollfarbe
 node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf farbschonend
+node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-Rueckseite.pdf vollfarbe motive
+cp pdf/KI-Toolkit.de_Karten-Rueckseite.pdf pdf/Karten-hinten.pdf
+node scripts/kartensatz.mjs pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf farbschonend motive
+cp pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf pdf/Karten-hinter_farbschonend.pdf
 ```
 
-`Karten-Inhalte.pdf` gibt es, weil ältere Verweise diesen Namen benutzen. Die drei PDFs mit `KI-Toolkit.de_` im Namen liegen auch in `KI-Toolkit.de_.zip` und werden dort mit ausgetauscht.
+Mit `motive` entsteht je Kategorie eine Seite in Kartengröße (63 × 88 mm). Die Kopien gibt es, weil ältere Verweise diese Namen benutzen. Alle PDFs mit `KI-Toolkit.de_` im Namen liegen auch in `KI-Toolkit.de_.zip` und werden dort mit ausgetauscht.
 
 Die Anleitung zum Ausdrucken entsteht aus der Seite `site/anleitung/index.html`. Nach einer Änderung dort:
 
@@ -158,9 +162,10 @@ Das Karten-Board entsteht aus `scripts/karten-board.html`. Dort stehen Texte und
 ```bash
 node scripts/karten-board.mjs pdf/KI-Toolkit.de_Karten-Board.pdf pics/karten-board.png
 cp pdf/KI-Toolkit.de_Karten-Board.pdf pdf/kartenboard.pdf
+node scripts/karten-board.mjs pdf/KI-Toolkit.de_Karten-Board_A4.pdf a4
 ```
 
-Das PDF liegt ebenfalls im ZIP.
+Mit `a4` verteilt sich dasselbe Board in Originalgröße auf neun A4-Blätter zum Zusammenkleben. Beide PDFs liegen ebenfalls im ZIP.
 
 ---
 
@@ -190,6 +195,7 @@ node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-double-sided_ink-saving.p
 node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-backs.pdf vollfarbe motive en
 node scripts/kartensatz.mjs pdf/en/KI-Toolkit.de_Cards-backs_ink-saving.pdf farbschonend motive en
 node scripts/karten-board.mjs pdf/en/KI-Toolkit.de_Workshop-Board.pdf pics/en/karten-board.png en
+node scripts/karten-board.mjs pdf/en/KI-Toolkit.de_Workshop-Board_A4.pdf a4 en
 bash scripts/bauen.sh _build
 node scripts/anleitung.mjs _build pdf/en/KI-Toolkit.de_Guide.pdf en
 node scripts/bilder-en.mjs       # Bilder in pics/en/, zuletzt, weil zwei davon PDF-Seiten zeigen
