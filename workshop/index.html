@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workshop – KI-Toolkit</title>
-  <meta name="description" content="Professionell moderierte KI-Toolkit Workshops – maßgeschneidert auf die Fragestellungen und Ziele Ihrer Organisation.">
+  <meta name="description" content="Moderierter Workshop mit dem KI-Toolkit: in drei bis vier Stunden vom Problem zum KI-Konzept, für 5 bis 50 Personen, vor Ort oder online.">
   <meta property="og:title" content="Workshop – KI-Toolkit">
-  <meta property="og:description" content="Professionell moderierte KI-Toolkit Workshops – maßgeschneidert auf die Fragestellungen und Ziele Ihrer Organisation.">
+  <meta property="og:description" content="Moderierter Workshop mit dem KI-Toolkit: in drei bis vier Stunden vom Problem zum KI-Konzept, für 5 bis 50 Personen, vor Ort oder online.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/workshop/">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -19,28 +19,49 @@
   <style>
     main > section { background: var(--white); }
     main > section.gray { background: var(--gray); }
-    .ws-box h2 { font-size: 36px; margin-bottom: 20px; }
-    .ws-box h3 + p { margin-top: 24px; }
-    .ws-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 60px; }
-    .ws-grid h3 { font-size: 20px; }
+    .ws-start { display: grid; grid-template-columns: 1fr 1fr; gap: 59px; align-items: center; }
+    .ws-start h2 { font-size: 36px; margin-bottom: 20px; }
+
+    .schritte { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 59px; margin-top: 48px; padding: 0; list-style: none; counter-reset: schritt; }
+    .schritte .box { position: relative; margin: 0 10px 0 0; padding-top: 44px; counter-increment: schritt; }
+    .schritte li::before {
+      content: counter(schritt); position: absolute; top: -20px; left: 26px;
+      width: 46px; height: 46px; border-radius: 50%; background: var(--black); color: var(--white);
+      font: 700 22px/46px 'Aleo', Georgia, serif; text-align: center;
+    }
+    .schritte h3 { font-size: 24px; }
+    .schritte .dauer { font-size: 16px; font-weight: 700; }
+
+    .passt { display: grid; grid-template-columns: 1fr 1fr; gap: 59px; margin-top: 48px; }
+    .passt h3 { font-size: 24px; margin-bottom: 16px; }
+    .passt ul { padding-left: 1.2em; }
+    .passt li + li { margin-top: 12px; }
+    .passt-mehr { margin-top: 32px; }
+    .passt-mehr a, .person-box a { font-weight: 600; text-decoration: underline; }
+
+    .person-box { display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: center; }
+    .person-box h2 { font-size: 36px; margin-bottom: 20px; }
+    .person-box img { width: 100%; border-radius: 50%; filter: saturate(0) brightness(114%) contrast(114%); }
 
     main > section.book { background: var(--yellow); padding: 82px 0 65px; }
     .book h2 { margin-bottom: 20px; }
-    .book-lead { font-family: 'Aleo', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.3; color: var(--black); margin-bottom: 20px; }
-    .book .lead + .lead { margin-top: -10px; }
     .book .btn-row { margin-top: 49px; }
     .btn-white { background: var(--white); border-color: var(--white); }
 
     @media (max-width: 980px) {
-      .ws-box h2 { font-size: 32px; }
-      .ws-grid { grid-template-columns: 1fr; gap: 28px; }
+      .ws-start, .passt { gap: 40px; }
+      .ws-start h2, .person-box h2 { font-size: 32px; }
     }
     @media (max-width: 767px) {
-      .ws-box h2 { font-size: 28px; margin-bottom: 12px; }
-      .ws-grid { margin-top: 32px; }
       main > section, main > section.book { padding: 56px 0; }
+      .ws-start, .schritte, .passt, .person-box { grid-template-columns: 1fr; }
+      .ws-start h2, .person-box h2 { font-size: 28px; margin-bottom: 12px; }
+      .schritte { gap: 44px; margin-top: 52px; }
+      .schritte .box { padding-top: 40px; }
+      .passt { gap: 32px; margin-top: 28px; }
+      .person-box { gap: 24px; }
+      .person-box img { max-width: 180px; }
       .book h2 { margin-bottom: 12px; }
-      .book-lead { font-size: 22px; margin-bottom: 14px; }
       .book .btn-row { margin-top: 36px; }
     }
   </style>
@@ -72,41 +93,91 @@
   <main id="main-content">
 
     <section class="page-hero">
-      <div class="container-wide"><h1>Workshop</h1></div>
+      <div class="container">
+        <h1>Workshop</h1>
+        <p>An einem halben Tag vom Problem zum durchdachten KI-Konzept: Ihr Team entwickelt die Idee, wir moderieren. Bei Ihnen vor Ort oder online.</p>
+      </div>
     </section>
 
     <section>
-      <div class="container">
-        <div class="box ws-box">
-          <h2>Workshops mit dem KI-Toolkit</h2>
-          <h3>Strukturierte Ideenfindung für Ihre spezifischen Herausforderungen.</h3>
-          <p>Das KI-Toolkit ist am effektivsten, wenn es fokussiert und mit klarer Zielsetzung eingesetzt wird. Ein extern moderierter Workshop entlastet Ihre Teams von der Prozessverantwortung und stellt sicher, dass sie sich voll auf die Inhalte konzentrieren können.</p>
-          <p>Wir bieten professionelle Moderation und Durchführung von KI-Toolkit Workshops an, die genau auf die Fragestellungen und Ziele Ihrer Organisation zugeschnitten sind.</p>
+      <div class="container-wide">
+        <div class="ws-start">
+          <div>
+            <h2>KI ja, aber wofür?</h2>
+            <p>Viele Organisationen wollen KI einsetzen und wissen noch nicht, an welcher Stelle sie wirklich hilft. Im Workshop klärt Ihr Team das selbst: Welches Problem ist wichtig? Wem nützt die Lösung? Welche Daten braucht sie, und wo sind ihre Grenzen?</p>
+            <p>Technisches Vorwissen ist nicht nötig. Am besten sitzen Menschen aus verschiedenen Bereichen am Tisch, auch solche, die später mit der KI arbeiten.</p>
+          </div>
+          <dl class="case-facts">
+            <div><dt>Dauer</dt><dd>3–4 Std.</dd></div>
+            <div><dt>Teilnehmende</dt><dd>5–50</dd></div>
+            <div><dt>Personen pro Team</dt><dd>3–5</dd></div>
+            <div><dt>kostenloses Vorgespräch</dt><dd>30 Min.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
     <section class="gray">
-      <div class="container">
-        <div class="box ws-box">
-          <h2>Maßgeschneiderte Workshops</h2>
-          <h3>Wir konzipieren und moderieren Workshops für Teams von 5 bis 50 Personen, wahlweise bei Ihnen vor Ort oder als interaktives Remote-Format.</h3>
-        </div>
-      </div>
       <div class="container-wide">
-        <div class="box ws-grid">
+        <h2>So läuft es ab</h2>
+        <ol class="schritte">
+          <li class="box">
+            <h3>Vorgespräch</h3>
+            <p class="dauer">Eine halbe Stunde, kostenlos</p>
+            <p>Sie erzählen, worum es geht und wer dabei sein soll. Danach wissen Sie, ob der Workshop passt, und erhalten ein Angebot.</p>
+          </li>
+          <li class="box">
+            <h3>Vorbereitung</h3>
+            <p class="dauer">Karten für Ihren Bereich</p>
+            <p>Wir passen die Karten an: mit Szenarien aus Ihrer Branche, mit Personas nach Ihren echten Zielgruppen und mit Ihren Zielen und Vorgaben.</p>
+          </li>
+          <li class="box">
+            <h3>Workshop</h3>
+            <p class="dauer">Drei bis vier Stunden</p>
+            <p>Teams aus drei bis fünf Personen gehen durch sieben Phasen, vom Problem bis zum Pitch. Wir achten auf die Zeit und darauf, dass alle zu Wort kommen.</p>
+          </li>
+          <li class="box">
+            <h3>Dokumentation</h3>
+            <p class="dauer">Zum Weiterarbeiten</p>
+            <p>Sie erhalten die Storyboards und Pitches aller Teams. Damit können Sie ein Projekt planen, einen Antrag schreiben oder mit Anbietern sprechen.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="container-wide">
+        <h2>Passt der Workshop zu Ihnen?</h2>
+        <div class="passt">
           <div>
-            <h3>Professionelle Moderation &amp; Durchführung</h3>
-            <p>Unsere erfahrenen Moderator:innen leiten Ihre Teams durch den gesamten Ko-Kreations-Prozess. Wir stellen sicher, dass die Methodik korrekt angewendet wird, die Diskussionen fokussiert bleiben und die Gruppe innerhalb der vorgegebenen Zeit (typischerweise 3–4 Stunden) zu konkreten, reflektierten Ergebnissen kommt.</p>
+            <h3>Ja, wenn Sie …</h3>
+            <ul>
+              <li>noch am Anfang stehen und Ideen suchen oder prüfen wollen.</li>
+              <li>Fachleute, Beschäftigte und Betroffene an einen Tisch holen möchten.</li>
+              <li>ethische Fragen klären wollen, bevor Geld ausgegeben ist.</li>
+            </ul>
           </div>
           <div>
-            <h3>Inhaltliche Anpassung</h3>
-            <p>Um den maximalen Nutzen für Ihre Organisation zu erzielen, passen wir das KI-Toolkit an Ihren spezifischen Kontext an. (a) Wir definieren im Vorfeld Szenarien, die exakt zu Ihrer Branche passen. (b) Statt mit abstrakten Personas arbeiten wir mit Profilen, die Ihre realen Kund:innen, Nutzer:innen oder Mitarbeiter:innen widerspiegeln. (c) Wir integrieren Ihre strategischen Ziele oder spezifische technologische Vorgaben direkt in die „Missions-“ oder „Reflexions-Karten“.</p>
+            <h3>Eher nicht, wenn Sie …</h3>
+            <ul>
+              <li>ein KI-System verbessern wollen, das schon läuft.</li>
+              <li>eine rechtliche Prüfung oder ein Audit brauchen.</li>
+              <li>fertige Software erwarten. Am Ende steht ein Konzept.</li>
+            </ul>
           </div>
+        </div>
+        <p class="passt-mehr">Was dabei herauskommen kann, zeigen <a href="../praxisbeispiele/">drei erfundene Beispiele</a>. Sie möchten selbst moderieren? <a href="../download/">Alle Materialien</a> sind kostenlos.</p>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <div class="box person-box">
           <div>
-            <h3>Dokumentation &amp; nächste Schritte</h3>
-            <p>Im Anschluss an den Workshop erhalten Sie eine strukturierte Dokumentation der Ergebnisse (z.&nbsp;B. fotografierte Storyboards, ausgearbeitete Pitches), die als direkte Grundlage für die technische Konzeption oder strategische Projektplanung dienen können.</p>
+            <h2>Wer moderiert</h2>
+            <p>Damian Paderta hat das KI-Toolkit entwickelt und leitet die Workshops selbst. Als <a href="https://nozilla.de/" target="_blank" rel="noopener">Digitalberater und Webgeograph</a> arbeitet er daran, dass Digitalisierung dem Gemeinwohl dient. Dazu gehört auch die Frage, wann man auf KI besser verzichtet.</p>
           </div>
+          <img src="../pics/Damian_Paderta.jpg" alt="Porträt von Damian Paderta" width="600" height="600" loading="lazy">
         </div>
       </div>
     </section>
@@ -114,14 +185,13 @@
     <section class="book">
       <div class="container">
         <div class="box">
-          <h2>Workshop buchen</h2>
-          <p class="book-lead">Haben Sie Interesse an einem maßgeschneiderten KI-Toolkit Workshop?</p>
-          <p class="lead">Lassen Sie uns besprechen, wie das KI-Toolkit in Ihrer Organisation den größten Nutzen stiften kann.</p>
-          <p class="lead">Wir beraten Sie unverbindlich zu den Möglichkeiten und erstellen ein individuelles Angebot.</p>
+          <h2>Workshop anfragen</h2>
+          <p class="lead">Buchen Sie ein kostenloses Vorgespräch oder schreiben Sie uns.</p>
+          <p>Hilfreich sind Ihr Thema, die Zahl der Teilnehmenden und der gewünschte Zeitraum. Der Preis richtet sich nach dem Aufwand in Tagen, für gemeinnützige Organisationen gilt ein niedrigerer Satz. Im Vorgespräch erfahren Sie, womit Sie rechnen können.</p>
         </div>
         <div class="btn-row">
           <a href="https://nozilla.de/kontakt/termin-anfragen/" class="btn btn-black" target="_blank" rel="noopener">Kostenloses Vorgespräch buchen <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-          <a href="mailto:contact@nozilla.de" class="btn btn-white">Anfrage per E-Mail senden <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.2 3h13.6v10H1.2zM1.2 4l6.8 5 6.8-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <a href="mailto:contact@nozilla.de?subject=Workshop%20mit%20dem%20KI-Toolkit" class="btn btn-white">Anfrage per E-Mail senden <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.2 3h13.6v10H1.2zM1.2 4l6.8 5 6.8-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
