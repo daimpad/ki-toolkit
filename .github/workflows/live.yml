@@ -4,9 +4,9 @@
 # fertigen Dateien, der Docroot ist die Wurzel des Zweigs. GitHub Pages
 # (deploy.yml) bleibt die Vorschau für die Entwicklung.
 #
-# Der Zweig bekommt bei jedem Lauf einen frischen Verlauf ohne Vorgänger. Er
-# ist ein Stand, keine Geschichte. Auf dem Server deshalb nicht `git pull`,
-# sondern `git fetch` und `git reset --hard origin/live`.
+# Jeder Lauf setzt einen Commit auf den vorigen Stand. Ersetzt wird der Zweig
+# nie, sonst scheitert auf dem Server ein gewöhnliches `git pull`, wie es auch
+# die Git-Verwaltung von Plesk ausführen könnte.
 name: Website prüfen und live schreiben
 
 on:
@@ -50,10 +50,13 @@ jobs:
           git init -q -b live
           git config user.name 'ki-toolkit-deploy'
           git config user.email 'contact@nozilla.de'
+          git remote add origin \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin live
+          git reset -q --soft FETCH_HEAD
           git add -A
-          git commit -q -m "Stand ${GITHUB_SHA:0:7}"
-          git push -q --force \
-            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
+          git commit -q --allow-empty -m "Stand ${GITHUB_SHA:0:7}"
+          git push -q origin live
           echo "Zweig live steht auf dem Stand ${GITHUB_SHA:0:7}"
 
       # Der Server fragt nicht von selbst nach. Bietet er eine Webhook-Adresse,

@@ -16,3 +16,5 @@ RedirectMatch 301 ^/(?:support|termin-anfragen)/?$ /kontakt/
 RedirectMatch 301 ^/karten-board/?$ /download/
 RedirectMatch 301 ^/karten/?$ /kartengenerator/
 RedirectMatch 301 ^/cookie-policy/?$ /datenschutz/
+RedirectMatch 301 ^/(?:sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml
+RedirectMatch 301 ^/wp-content/uploads/kartenboard\.pdf$ /wp-content/uploads/KI-Toolkit.de_Karten-Board.pdf

@@ -112,11 +112,13 @@ Jeder Stand auf `main` wird geprüft und danach in den Zweig `live` geschrieben.
 # einmalig: Zweig in den leeren Docroot holen
 git clone --branch live --single-branch https://github.com/daimpad/ki-toolkit.git <docroot>
 
-# jede Aktualisierung (der Zweig hat keinen Verlauf, deshalb kein git pull)
+# jede Aktualisierung
 git fetch origin live && git reset --hard origin/live
 ```
 
 Weiterleitungen und Fehlerseite stehen in `site/.htaccess` und setzen Apache mit `AllowOverride` voraus. Eine Webhook-Adresse des Servers kann als Secret `DEPLOY_WEBHOOK` hinterlegt werden.
+
+Der Wechsel von WordPress auf diesen Zweig steht Schritt für Schritt in [UMZUG.md](UMZUG.md).
 
 Lokal bauen und prüfen:
 
