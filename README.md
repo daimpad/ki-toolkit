@@ -93,7 +93,7 @@ Weitere Informationen und alle Downloads: **[ki-toolkit.de/download/](https://ki
 
 ## Workshop buchen
 
-Interesse an einem moderierten Workshop mit dem KI-Toolkit? Wir bieten Workshops für Gruppen ab 8 Personen an – in Präsenz oder remote.
+Interesse an einem moderierten Workshop mit dem KI-Toolkit? Wir bieten Workshops für 5 bis 50 Personen an, vor Ort oder online.
 
 Mehr Informationen: [ki-toolkit.de/workshop/](https://ki-toolkit.de/workshop/)
 
