@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download – KI-Toolkit</title>
+  <meta name="description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board und 109 Karten. Lizenz: CC BY 4.0.">
+  <meta property="og:title" content="Download – KI-Toolkit">
+  <meta property="og:description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board und 109 Karten. Lizenz: CC BY 4.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/download/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/download/">
+  <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    main > section { background: var(--white); padding: 80px 0; }
+    main > section.gray { background: var(--gray); }
+    main h2 { font-size: 36px; }
+    .mitte { text-align: center; }
+    .mitte + .dl-grid { margin-top: 48px; }
+    .mitte h2 { margin-bottom: 8px; }
+    .art { font-size: 16px; }
+    .fest { white-space: nowrap; }
+
+    /* Bogen Papier. Ein Kartenbild enthält Vorder- (links) und Rückseite (rechts). */
+    .sheet { display: block; border: 2px solid var(--dark); border-radius: 6px; box-shadow: var(--shadow-sm); background: var(--white); object-fit: cover; aspect-ratio: 210 / 297; }
+    .vorn { object-position: 0 0; }
+    .hinten { object-position: 100% 0; }
+
+    /* Alles in einer Datei */
+    main > section.alles { padding: 72px 0 40px; }
+    .alles .box { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .alles h2 { margin-bottom: 12px; }
+    .alles .lead { margin-bottom: 24px; }
+    .alles .art { margin-top: 12px; }
+    .stapel { position: relative; height: 300px; }
+    .stapel .sheet { position: absolute; top: 12px; width: 176px; }
+    .stapel .sheet:nth-child(1) { left: calc(50% - 206px); transform: rotate(-5deg); }
+    .stapel .sheet:nth-child(2) { left: calc(50% + 30px); transform: rotate(5deg); }
+    .stapel .sheet:nth-child(3) { left: calc(50% - 88px); top: 4px; }
+    .stapel .playcard { position: absolute; bottom: 0; width: 62px; border-radius: 8px; box-shadow: 3px 3px 0 0 var(--dark); }
+    .stapel .playcard:nth-child(4) { left: calc(50% - 146px); transform: rotate(-6deg); }
+    .stapel .playcard:nth-child(5) { left: calc(50% - 70px); transform: rotate(-2deg); }
+    .stapel .playcard:nth-child(6) { left: calc(50% + 6px); transform: rotate(2deg); }
+    .stapel .playcard:nth-child(7) { left: calc(50% + 82px); transform: rotate(6deg); }
+
+    /* Anleitung, Karten-Board, Karten */
+    main > section.einzeln { padding-top: 56px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 59px; }
+    .dl-item { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 20px; justify-items: center; text-align: center; }
+    .dl-item h3 { margin-bottom: 4px; }
+    .dl-item .art { font-weight: 700; margin-bottom: 6px; }
+    .dl-item .sheet { width: 160px; }
+    .paar { position: relative; width: 206px; padding-bottom: 14px; }
+    .paar .hinten { position: absolute; left: 46px; top: 0; }
+    .paar .vorn { position: relative; top: 14px; }
+    .dl-item .weiter { margin-top: 12px; font-size: 16px; }
+    .weiter a, .dateien a { font-weight: 600; text-decoration: underline; }
+    .dazu { margin-top: 40px; }
+
+    /* Druckhinweise und weitere Dateien */
+    .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 59px; align-items: start; }
+    .zwei h2 { font-size: 30px; margin-bottom: 16px; }
+    .zwei ol { padding-left: 1.3em; }
+    .zwei li + li { margin-top: 10px; }
+    .dateien { list-style: none; padding: 0; }
+    .dateien span { display: block; font-size: 16px; }
+
+    /* Eigene Karten, Online-Board */
+    .zwei .box { height: 100%; margin: 0; }
+    .zwei .box + .box { margin: 0; }
+    .zwei .btn { margin-top: 8px; }
+    .bereiche { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+    .bereiche li { padding: 2px 12px; border: 2px dashed #767676; border-radius: 20px; font-size: 16px; }
+    .bereiche-titel { margin-top: 64px; font-weight: 700; }
+
+    .rights { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; margin-top: 32px; }
+    .rights img { width: 120px; margin: 0 auto; }
+    .rights h3 { font-size: 20px; margin-bottom: 6px; }
+    .rights a { font-weight: 500; text-decoration: underline; }
+    .rights p + p { margin-top: 10px; }
+
+    @media (max-width: 980px) {
+      .zwei { grid-template-columns: 1fr; }
+      .stapel { height: 236px; }
+      .stapel .sheet { width: 134px; }
+      .stapel .sheet:nth-child(1) { left: calc(50% - 140px); }
+      .stapel .sheet:nth-child(2) { left: calc(50% + 6px); }
+      .stapel .sheet:nth-child(3) { left: calc(50% - 67px); }
+      .stapel .playcard { width: 52px; }
+      .stapel .playcard:nth-child(4) { left: calc(50% - 122px); }
+      .stapel .playcard:nth-child(5) { left: calc(50% - 59px); }
+      .stapel .playcard:nth-child(6) { left: calc(50% + 5px); }
+      .stapel .playcard:nth-child(7) { left: calc(50% + 68px); }
+      .dl-grid { grid-template-columns: 1fr; gap: 48px; max-width: 560px; margin-inline: auto; }
+      .dl-item { grid-template-columns: 150px 1fr; grid-template-rows: auto 1fr; grid-row: auto; gap: 14px 28px; justify-items: start; text-align: left; }
+      .dl-item > :first-child { grid-row: 1 / 3; }
+      .dl-item .sheet { width: 126px; }
+      .paar { width: 150px; }
+      .paar .hinten { left: 24px; }
+      .rights { grid-template-columns: 1fr; max-width: 600px; margin: 32px auto 0; }
+    }
+    @media (max-width: 767px) {
+      main > section, main > section.alles, main > section.einzeln { padding: 48px 0; }
+      main > section.alles { padding-bottom: 8px; }
+      main h2, .zwei h2 { font-size: 28px; }
+      .box { padding: 22px 20px; }
+      .alles .box { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 480px) {
+      .dl-item { grid-template-columns: 98px 1fr; column-gap: 14px; }
+      .dl-item .sheet { width: 88px; }
+      .paar { width: 98px; }
+      .paar .hinten { left: 10px; }
+    }
+    @media (max-width: 370px) {
+      .stapel { height: 190px; transform: scale(.8); transform-origin: 50% 0; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Hauptnavigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit Startseite">
+          <img src="../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../methode/">Methode</a></li>
+          <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../ueber/">Über</a></li>
+          <li><a href="../download/">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container-wide">
+        <h1>Download</h1>
+        <p>Alles für Ihren Workshop, kostenlos und frei lizenziert.</p>
+      </div>
+    </section>
+
+    <section class="alles">
+      <div class="container-wide">
+        <div class="box">
+          <div class="stapel" aria-hidden="true">
+            <img class="sheet" src="../pics/Anleitung-KI-Toolkit_1.jpg" alt="" width="1240" height="1754">
+            <img class="sheet vorn" src="../pics/karten-beidseitig.png" alt="" width="1200" height="849">
+            <img class="sheet" src="../pics/karten-board.png" alt="" width="910" height="1287">
+            <img class="playcard" src="../svg/Zeichenflaeche-10.svg" alt="">
+            <img class="playcard" src="../svg/Zeichenflaeche-11.svg" alt="">
+            <img class="playcard" src="../svg/Zeichenflaeche-12.svg" alt="">
+            <img class="playcard" src="../svg/Zeichenflaeche-13.svg" alt="">
+          </div>
+          <div>
+            <h2>Das komplette <span class="fest">KI-Toolkit</span></h2>
+            <p class="lead">Anleitung, Karten-Board und alle 109 Karten zum Ausdrucken.</p>
+            <a href="../wp-content/uploads/KI-Toolkit.de_.zip" class="btn" download>Alles herunterladen</a>
+            <p class="art">ZIP-Datei mit sieben PDFs, 5&nbsp;MB</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="einzeln">
+      <div class="container-wide">
+        <div class="mitte">
+          <h2>Das braucht jedes Team</h2>
+          <p>Drucken Sie diese drei Dateien einmal für jedes Team aus drei bis fünf Personen.</p>
+        </div>
+        <div class="dl-grid">
+          <div class="dl-item">
+            <img class="sheet" src="../pics/Anleitung-KI-Toolkit_1.jpg" alt="Erste Seite der Anleitung" width="1240" height="1754">
+            <div>
+              <h3>Anleitung</h3>
+              <p class="art">PDF, 3 Seiten A4</p>
+              <p>Führt das Team in 90 Minuten durch die sieben Phasen.</p>
+            </div>
+            <div><a href="../pdf/KI-Toolkit.de_Anleitung.pdf" class="btn" download>Anleitung herunterladen</a></div>
+          </div>
+          <div class="dl-item" id="karten-board">
+            <img class="sheet" src="../pics/karten-board.png" alt="Karten-Board mit sieben Feldern" width="910" height="1287">
+            <div>
+              <h3>Karten-Board</h3>
+              <p class="art">PDF, 1 Seite A4</p>
+              <p>Darauf legt das Team seine Karten aus. Lassen Sie es am besten im Copyshop auf A1 vergrößern.</p>
+            </div>
+            <div><a href="../pdf/KI-Toolkit.de_Karten-Board.pdf" class="btn" download>Board herunterladen</a></div>
+          </div>
+          <div class="dl-item">
+            <div class="paar">
+              <img class="sheet hinten" src="../pics/karten-beidseitig.png" alt="" width="1200" height="849">
+              <img class="sheet vorn" src="../pics/karten-beidseitig.png" alt="Bogen mit neun Karten, dahinter seine farbigen Rückseiten" width="1200" height="849">
+            </div>
+            <div>
+              <h3>Karten</h3>
+              <p class="art">PDF, 33 Seiten A4, beidseitig</p>
+              <p>109 Karten in acht Kategorien, Vorder- und Rückseiten in einer Datei.</p>
+            </div>
+            <div>
+              <a href="../pdf/KI-Toolkit.de_Karten-beidseitig.pdf" class="btn" download>Karten herunterladen</a>
+              <p class="weiter"><a href="../pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf" download>Mit weißen Rückseiten</a> (spart Farbe)</p>
+            </div>
+          </div>
+        </div>
+        <p class="mitte dazu">Außerdem brauchen Sie Stifte, <span class="fest">Post-its</span> und einen Timer.</p>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container-wide zwei">
+        <div>
+          <h2>So drucken Sie die Karten</h2>
+          <ol>
+            <li>Legen Sie A4-Papier ein, am besten festes.</li>
+            <li>Drucken Sie in Originalgröße (100&nbsp;Prozent), nicht „an Seite angepasst“.</li>
+            <li>Wählen Sie beidseitigen Druck, über die lange Kante gespiegelt.</li>
+            <li>Schneiden Sie die Karten aus und sortieren Sie sie nach Kategorien.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Vorder- und Rückseiten einzeln</h2>
+          <ul class="dateien">
+            <li><a href="../pdf/KI-Toolkit.de_Karten-Inhalte.pdf" download>Nur Vorderseiten</a><span>PDF, 17 Seiten A4, für einseitigen Druck</span></li>
+            <li><a href="../pdf/KI-Toolkit.de_Karten-Rueckseite.pdf" download>Nur Rückseiten, farbig</a><span>PDF, Motive in Sonderformat, für eigene Layouts</span></li>
+            <li><a href="../pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf" download>Nur Rückseiten, weiß</a><span>PDF, acht Motive in Sonderformat, für eigene Layouts</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container-wide zwei">
+        <div class="box">
+          <h2>Online statt auf Papier</h2>
+          <p>Auf dem Online-Board wählen Sie dieselben 109 Karten direkt im Browser.</p>
+          <a href="../ki-toolkit-online/" class="btn">Online ausprobieren</a>
+        </div>
+        <div class="box">
+          <h2>Karten für Ihren Bereich</h2>
+          <p>Mit dem Kartengenerator gestalten Sie eigene Karten und laden sie als PDF herunter.</p>
+          <a href="../kartengenerator/" class="btn">Eigene Karten gestalten</a>
+        </div>
+      </div>
+      <div class="container-wide">
+        <p class="mitte bereiche-titel" id="bereiche">Fertige Kartensets sind in Arbeit für:</p>
+        <ul class="bereiche" aria-labelledby="bereiche">
+          <li>Öffentliche Verwaltung</li>
+          <li>Zivilgesellschaft</li>
+          <li>Unternehmen</li>
+          <li>Ältere Menschen</li>
+          <li>Schule</li>
+          <li>Erwachsenenbildung</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gray">
+      <div class="container">
+        <h2 class="mitte">Nutzungsrechte</h2>
+        <div class="rights">
+          <img src="../pics/cc-by.png" alt="Creative Commons, Namensnennung" width="300" height="152" loading="lazy">
+          <div>
+            <h3>Creative Commons Lizenz Namensnennung (CC BY 4.0)</h3>
+            <p>Alle Materialien sind unter der <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Creative Commons BY 4.0 Lizenz</a> lizenziert. Sie dürfen sie frei nutzen, anpassen und weitergeben, solange Sie uns als Urheber nennen.</p>
+            <p>Zum Beispiel so: „Damian Paderta | ki-toolkit.de, CC BY 4.0“</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>Ein Produkt von</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation 1">
+          <a href="../kontakt/">Kontakt</a>
+          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../kartengenerator/">Kartengenerator</a>
+          <a href="../praxisbeispiele/">Praxisbeispiele</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer Navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
+</body>
+</html>

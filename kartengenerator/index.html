@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karten gestalten – Kartengenerator – KI-Toolkit</title>
+  <meta name="description" content="Eigene KI-Toolkit-Karten gestalten und als druckfertiges PDF exportieren.">
+  <meta property="og:title" content="Karten gestalten – Kartengenerator – KI-Toolkit">
+  <meta property="og:description" content="Eigene KI-Toolkit-Karten gestalten und als druckfertiges PDF exportieren.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/kartengenerator/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/kartengenerator/">
+  <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Hauptnavigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit Startseite">
+          <img src="../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../methode/">Methode</a></li>
+          <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../ueber/">Über</a></li>
+          <li><a href="../download/">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Kartengenerator</h1>
+        <p>Eigene Karten gestalten, drucken oder als PDF speichern. <a href="../kartengenerator.html">So funktioniert es</a></p>
+      </div>
+    </section>
+
+    <section class="gestalten">
+      <div class="container-wide">
+        <div class="gestalten-grid">
+          <form class="box" id="karten-form" novalidate>
+            <h2 id="form-titel" tabindex="-1">Karte gestalten</h2>
+            <p id="form-text">Beginnen Sie neu oder nehmen Sie eine <a href="#vorlagen">fertige Karte als Vorlage</a>.</p>
+            <p id="arbeit-text" hidden>Die Karte bleibt an ihrer Stelle in der Druckliste.</p>
+
+            <label for="karten-typ">Kartentyp</label>
+            <select id="karten-typ"></select>
+
+            <label for="karten-titel">Titel</label>
+            <input type="text" id="karten-titel" maxlength="60" autocomplete="off" aria-describedby="titel-fehler titel-hinweis">
+            <p class="fehler" id="titel-fehler" hidden>Bitte geben Sie einen Titel ein.</p>
+            <p class="zaehler"><span id="titel-hinweis">höchstens 60 Zeichen</span><span id="titel-zahl" aria-hidden="true"></span></p>
+
+            <label for="karten-beschreibung">Beschreibung</label>
+            <textarea id="karten-beschreibung" maxlength="200" rows="4" aria-describedby="beschr-hinweis"></textarea>
+            <p class="zaehler"><span id="beschr-hinweis">höchstens 200 Zeichen</span><span id="beschr-zahl" aria-hidden="true"></span></p>
+
+            <div class="btn-row">
+              <button class="btn btn-black" id="add-btn" type="submit">Zur Druckliste hinzufügen</button>
+              <button class="btn btn-outline" id="reset-btn" type="button">Zurücksetzen</button>
+            </div>
+            <p class="kuerzel">Mit der Tastatur: Strg + Enter übernimmt die Karte.</p>
+            <p class="meldung" id="meldung" role="status"></p>
+          </form>
+
+          <div class="vorschau">
+            <h2>Vorschau</h2>
+            <div id="vorschau"></div>
+            <p class="fehler" id="zu-lang" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="liste" id="druckliste">
+      <div class="container-wide">
+        <div class="liste-kopf">
+          <h2 id="liste-titel" tabindex="-1">Druckliste</h2>
+          <div class="btn-row" id="liste-knoepfe" hidden>
+            <button class="btn btn-black" id="print-btn" type="button">Drucken oder als PDF speichern</button>
+            <button class="btn btn-outline" id="clear-btn" type="button">Liste leeren</button>
+          </div>
+        </div>
+        <p id="queue-text"></p>
+        <p id="speicher-text" hidden></p>
+        <fieldset class="rueck-wahl" id="rueck-wahl" hidden>
+          <legend>Rückseiten</legend>
+          <label><input type="radio" name="rueck" value="" checked><span class="rueck-leer"></span>Ohne</label>
+          <label><input type="radio" name="rueck" value="vollfarbe"><span class="rueck-bild"></span>Farbig</label>
+          <label><input type="radio" name="rueck" value="farbschonend"><span class="rueck-bild"></span>Weiß (spart Farbe)</label>
+        </fieldset>
+        <p class="rueck-hinweis" id="rueck-hinweis" role="status"></p>
+        <p class="fehler" id="druck-fehler" role="alert"></p>
+        <ul class="liste-karten" id="queue-grid" role="list" hidden></ul>
+      </div>
+    </section>
+
+    <section class="vorlagen" id="vorlagen">
+      <div class="container-wide">
+        <h2>Fertige Karten als Vorlage</h2>
+        <p>Wählen Sie eine Karte aus. Titel und Beschreibung können Sie danach ändern.</p>
+        <div class="filter" id="browse-filter" role="group" aria-label="Kartentyp der Vorlagen"></div>
+        <ul class="vorlagen-karten" id="browse-grid" role="list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>Ein Produkt von</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation 1">
+          <a href="../kontakt/">Kontakt</a>
+          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../kartengenerator/">Kartengenerator</a>
+          <a href="../praxisbeispiele/">Praxisbeispiele</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer Navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <!-- Nur im Druck sichtbar, siehe style.css -->
+  <div id="print-layout"></div>
+
+  <script src="karten-data.js"></script>
+  <script>
+    // --- Mobile Nav ---
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  // scripts/kartensatz.mjs liest SET_COLORS und RUECKSEITEN aus dieser Datei.
+  // Die Farben von gedrucktem Spielbrett und Kartenrückseiten. Die Vorderseiten
+  // der ersten Auflage zeigen digital und physisch vertauscht.
+  const SET_COLORS = {
+    'Szenario':               '#4B4697',
+    'Persona':                '#FCC145',
+    'Mission':                '#E52525',
+    'Datenquelle':            '#55B791',
+    'KI-Lernziel':            '#010102',
+    'Interaktion (Digital)':  '#E49BC4',
+    'Interaktion (Physisch)': '#63BAE9',
+    'Reflexion':              '#818282',
+  };
+
+  // Zeichnungen der Rückseiten in svg/Zeichenflaeche-<Nummer>.svg
+  const RUECKSEITEN = {
+    vollfarbe: {
+      'Szenario': 11, 'Persona': 10, 'Mission': 12, 'Datenquelle': 13, 'KI-Lernziel': 17,
+      'Interaktion (Digital)': 14, 'Interaktion (Physisch)': 18, 'Reflexion': 15,
+    },
+    farbschonend: {
+      'Szenario': 5, 'Persona': 2, 'Mission': 4, 'Datenquelle': 3, 'KI-Lernziel': 9,
+      'Interaktion (Digital)': 6, 'Interaktion (Physisch)': 1, 'Reflexion': 8,
+    },
+  };
+
+  // Kontrast einer Farbe zu Weiß nach WCAG. Ab 4,5 bleibt Schrift lesbar.
+  function kontrastZuWeiss(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => {
+      const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  }
+
+  const DUNKEL = '#111111';
+  // Titel auf der Farbfläche: weiß, auf hellen Farben dunkel.
+  const titelFarbe = c => (kontrastZuWeiss(c) >= 4.5 ? '#FFFFFF' : DUNKEL);
+  // Kategorie auf weißem Grund: in der Kartenfarbe, bei hellen Farben dunkel.
+  const typFarbe = c => (kontrastZuWeiss(c) >= 4.5 ? c : DUNKEL);
+
+  const $ = id => document.getElementById(id);
+
+  if (typeof kartenData === 'undefined' || !kartenData.length) {
+    document.querySelector('.page-hero p').textContent = 'Die Kartendaten konnten nicht geladen werden. Bitte laden Sie die Seite neu.';
+    return;
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // „Rechtsprechung und -beratung“ nicht hinter dem Strich umbrechen
+  const fest = s => esc(s).replace(/ (-\p{L}+)/gu, ' <span class="fest">$1</span>');
+
+  // Dieselbe Karte für Vorschau, Druckliste und Druck. Nur der Maßstab ist
+  // verschieden, siehe --mm in style.css.
+  function karteHTML(k, stil) {
+    const c = SET_COLORS[k.set];
+    return `<div class="karte"${stil ? ` style="${stil}"` : ''}>
+      <div class="karte-kopf" style="background-color:${c};color:${titelFarbe(c)}">${esc(k.titel)}</div>
+      <div class="karte-typ" style="color:${typFarbe(c)}">${esc(k.set)}</div>
+      <div class="karte-text">${fest(k.beschreibung)}</div>
+    </div>`;
+  }
+
+  function rueckHTML(set, art, stil = '') {
+    const farbe = art === 'vollfarbe' ? SET_COLORS[set] : '#fff';
+    return `<div class="rueck" style="--r:${farbe};${stil}"><img src="../svg/Zeichenflaeche-${RUECKSEITEN[art][set]}.svg" alt=""></div>`;
+  }
+
+  // --- Formular und Vorschau ---
+  const form   = $('karten-form');
+  const typ    = $('karten-typ');
+  const titel  = $('karten-titel');
+  const beschr = $('karten-beschreibung');
+  const typen  = Object.keys(SET_COLORS);
+  typen.forEach(t => typ.add(new Option(t)));
+
+  function melde(text, ziel, linktext) {
+    const m = $('meldung');
+    m.textContent = text;
+    if (!ziel) return;
+    const a = document.createElement('a');
+    a.href = ziel;
+    a.textContent = linktext;
+    m.append(' ', a);
+  }
+
+  function zeigeFehler(an) {
+    $('titel-fehler').hidden = !an;
+    titel.setAttribute('aria-invalid', an);
+  }
+
+  function zeichne() {
+    $('vorschau').innerHTML = karteHTML({
+      set: typ.value,
+      titel: titel.value || 'Titel',
+      beschreibung: beschr.value || 'Hier steht Ihre Beschreibung.',
+    });
+    $('titel-zahl').textContent  = `${titel.value.length} / 60`;
+    $('beschr-zahl').textContent = `${beschr.value.length} / 200`;
+    pruefePlatz();
+  }
+
+  // Die Vorschau hat dieselben Verhältnisse wie der Druck: Was hier nicht
+  // passt, wäre auch auf der gedruckten Karte abgeschnitten.
+  function pruefePlatz() {
+    const k = $('vorschau').firstElementChild;
+    const voll = k.scrollHeight > k.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1;
+    const text = voll ? 'Der Text passt nicht ganz auf die Karte. Bitte kürzen Sie ihn.' : '';
+    if ($('zu-lang').textContent !== text) $('zu-lang').textContent = text;
+  }
+
+  form.addEventListener('input', () => {
+    if (titel.value.trim()) zeigeFehler(false);
+    melde('');
+    zeichne();
+  });
+  document.fonts.ready.then(pruefePlatz);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = titel.value.trim();
+    if (!t) {
+      zeigeFehler(true);
+      titel.focus();
+      return;
+    }
+    if (arbeit) {
+      const i = liste.indexOf(arbeit.karte);
+      // Stand dieselbe Karte schon im Formular, dann dort auch die neue Fassung.
+      if (gleich(arbeit.karte, arbeit.vorher)) arbeit.vorher = ausFormular();
+      liste[i] = ausFormular();
+      speichere();
+      beendeArbeit(true);
+      zurListe(i);
+      melde(`„${t}“ ist geändert.`, '#druckliste', 'Zur Druckliste');
+      return;
+    }
+    liste.push(ausFormular());
+    speichere();
+    zeichneListe();
+    melde(`„${t}“ ist in der Druckliste.`, '#druckliste', 'Zur Druckliste');
+  });
+
+  form.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  $('reset-btn').addEventListener('click', () => {
+    melde('');
+    if (arbeit) {
+      const i = liste.indexOf(arbeit.karte);
+      beendeArbeit(true);
+      zurListe(i);
+      return;
+    }
+    insFormular({ set: typ.value, titel: '', beschreibung: '' });
+  });
+
+  // --- Karte aus der Druckliste bearbeiten ---
+  // karte ist der Eintrag in der Liste, vorher das, was davor im Formular stand.
+  let arbeit = null;
+
+  const ausFormular = () => ({ set: typ.value, titel: titel.value.trim(), beschreibung: beschr.value.trim() });
+  const gleich = (a, b) => a.set === b.set && a.titel === b.titel && a.beschreibung === b.beschreibung;
+
+  function insFormular(k) {
+    typ.value = k.set;
+    titel.value = k.titel;
+    beschr.value = k.beschreibung;
+    zeigeFehler(false);
+    zeichne();
+  }
+
+  function zeigeFormular() {
+    $('form-titel').focus({ preventScroll: true });
+    form.scrollIntoView();
+  }
+
+  function zeigeArbeit() {
+    $('form-titel').textContent = arbeit ? 'Karte bearbeiten' : 'Karte gestalten';
+    $('form-text').hidden = !!arbeit;
+    $('arbeit-text').hidden = !arbeit;
+    $('add-btn').textContent = arbeit ? 'Änderungen übernehmen' : 'Zur Druckliste hinzufügen';
+    $('reset-btn').textContent = arbeit ? 'Abbrechen' : 'Zurücksetzen';
+    zeichneListe();
+  }
+
+  const ungesichert = () => !!arbeit && !gleich(arbeit.karte, ausFormular());
+  const darfVerwerfen = () => !ungesichert() || confirm(`Ihre Änderungen an „${arbeit.karte.titel}“ verwerfen?`);
+
+  function bearbeite(karte) {
+    if (!darfVerwerfen()) return;
+    arbeit = { karte, vorher: arbeit ? arbeit.vorher : ausFormular() };
+    insFormular(karte);
+    zeigeArbeit();
+    melde('');
+    zeigeFormular();
+  }
+
+  function beendeArbeit(formularZurueck) {
+    if (!arbeit) return;
+    const { vorher } = arbeit;
+    arbeit = null;
+    if (formularZurueck) insFormular(vorher);
+    zeigeArbeit();
+  }
+
+  function zurListe(i) {
+    $('queue-grid').children[i].querySelector('button').focus();
+  }
+
+  // --- Druckliste ---
+  const JE_BLATT = 9;
+  const liste = [];
+  const rueckArt = () => $('rueck-wahl').querySelector('input:checked').value;
+
+  // Die Liste bleibt im Browser, bis sie geleert wird.
+  const SPEICHER = 'ki-druckliste-v1';
+  let speicherGeht = true;
+
+  function speichere() {
+    try {
+      if (liste.length) localStorage.setItem(SPEICHER, JSON.stringify({ karten: liste, rueck: rueckArt() }));
+      else localStorage.removeItem(SPEICHER);
+      speicherGeht = true;
+    } catch {
+      speicherGeht = false;
+    }
+  }
+
+  // Der Speicher kann alt oder beschädigt sein. Übernommen wird nur, was passt.
+  function lade() {
+    let daten = null;
+    try { daten = JSON.parse(localStorage.getItem(SPEICHER)); } catch { /* leer beginnen */ }
+    const karten = Array.isArray(daten?.karten) ? daten.karten : [];
+    liste.length = 0;
+    karten.forEach(k => {
+      if (!k || !typen.includes(k.set) || typeof k.titel !== 'string' || !k.titel.trim()) return;
+      liste.push({ set: k.set, titel: k.titel, beschreibung: typeof k.beschreibung === 'string' ? k.beschreibung : '' });
+    });
+    const art = liste.length && Object.keys(RUECKSEITEN).includes(daten.rueck) ? daten.rueck : '';
+    $('rueck-wahl').querySelector(`input[value="${art}"]`).checked = true;
+  }
+
+  // Ein zweites Fenster hat die Liste geändert: denselben Stand zeigen, sonst
+  // würde das nächste Speichern hier die Karten von dort überschreiben.
+  function gleicheAb() {
+    if (!speicherGeht) return;
+    const i = arbeit ? liste.indexOf(arbeit.karte) : -1;
+    lade();
+    if (arbeit) {
+      const dieselbe = k => k && gleich(k, arbeit.karte);
+      const karte = [liste[i], ...liste].find(dieselbe);
+      if (karte) {
+        arbeit.karte = karte;
+      } else {
+        beendeArbeit(false);
+        melde('Diese Karte wurde in einem anderen Fenster geändert oder entfernt. Ihre Fassung steht noch hier im Formular.');
+      }
+    }
+    zeichneListe();
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === SPEICHER || e.key === null) gleicheAb();
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) gleicheAb();
+  });
+
+  function zeichneListe() {
+    const n = liste.length;
+    $('liste-titel').textContent = n ? `Druckliste (${n})` : 'Druckliste';
+    $('liste-knoepfe').hidden = !n;
+    $('queue-grid').hidden = !n;
+    $('rueck-wahl').hidden = !n;
+    $('queue-grid').innerHTML = liste.map((k, i) => (arbeit && k === arbeit.karte
+      ? `<li class="in-arbeit">
+      ${karteHTML(k)}
+      <p>Wird gerade bearbeitet. <a href="#karten-form">Zum Formular</a></p>
+    </li>`
+      : `<li>
+      ${karteHTML(k)}
+      <div class="karten-knoepfe">
+        <button class="btn btn-sm btn-outline" type="button" data-tat="bearbeiten" data-i="${i}" aria-label="${esc(k.titel)} bearbeiten">Bearbeiten</button>
+        <button class="btn btn-sm btn-outline" type="button" data-tat="entfernen" data-i="${i}" aria-label="${esc(k.titel)} entfernen">Entfernen</button>
+      </div>
+    </li>`)).join('');
+
+    // Die Auswahl zeigt die Rückseite der ersten Karte.
+    if (n) $('rueck-wahl').querySelectorAll('.rueck-bild').forEach(b => {
+      b.innerHTML = rueckHTML(liste[0].set, b.previousElementSibling.value);
+    });
+    zeichneDruck();
+  }
+
+  // Anordnung wie im fertigen Kartensatz (scripts/kartensatz.mjs)
+  function zeichneDruck() {
+    const n = liste.length;
+    const art = rueckArt();
+    const blaetter = Math.ceil(n / JE_BLATT);
+    $('druck-fehler').textContent = '';
+    $('queue-text').textContent = n
+      ? `Das ergibt ${blaetter} ${blaetter === 1 ? 'Blatt' : 'Blätter'} A4. Drucken Sie in Originalgröße (100 Prozent), dann sind Ihre Karten so groß wie die fertigen: 63 × 88 mm.`
+      : 'Noch keine Karten in der Druckliste.';
+    $('speicher-text').hidden = !n;
+    $('speicher-text').textContent = speicherGeht
+      ? 'Die Druckliste bleibt in diesem Browser gespeichert, bis Sie sie leeren.'
+      : 'Dieser Browser speichert die Druckliste nicht. Drucken Sie Ihre Karten, bevor Sie die Seite schließen.';
+    const hinweis = n && art ? 'Wählen Sie im Druckdialog beidseitigen Druck, über die lange Kante gespiegelt.' : '';
+    if ($('rueck-hinweis').textContent !== hinweis) $('rueck-hinweis').textContent = hinweis;
+
+    const blatt = teile => `<div class="blatt">${teile.join('')}</div>`;
+    let html = '';
+    for (let b = 0; b < blaetter; b++) {
+      const karten = liste.slice(b * JE_BLATT, (b + 1) * JE_BLATT);
+      html += blatt(karten.map((k, i) =>
+        karteHTML(k, `left:${4.8 + (i % 3) * 68.6}mm;top:${4.2 + Math.floor(i / 3) * 92.3}mm`)));
+      // Von hinten gesehen sind die Spalten vertauscht. Die Farbe läuft 1,5 mm
+      // über die Schnittkante hinaus.
+      if (art) html += blatt(karten.map((k, i) =>
+        rueckHTML(k.set, art, `left:${3.3 + (2 - i % 3) * 68.6}mm;top:${2.7 + Math.floor(i / 3) * 92.3}mm`)));
+    }
+    $('print-layout').innerHTML = html;
+    document.body.classList.toggle('druckbereit', n > 0);
+  }
+
+  $('rueck-wahl').addEventListener('change', () => {
+    speichere();
+    zeichneDruck();
+  });
+
+  $('queue-grid').addEventListener('click', e => {
+    const knopf = e.target.closest('button[data-i]');
+    if (!knopf) return;
+    const i = Number(knopf.dataset.i);
+    if (knopf.dataset.tat === 'bearbeiten') {
+      bearbeite(liste[i]);
+      return;
+    }
+    liste.splice(i, 1);
+    speichere();
+    zeichneListe();
+    melde('');
+    // Der Knopf ist weg. Ohne neues Ziel begänne die Tastatur wieder oben.
+    const rest = $('queue-grid').querySelectorAll('[data-tat="entfernen"]');
+    (rest[Math.min(i, rest.length - 1)] || $('liste-titel')).focus();
+  });
+
+  $('print-btn').addEventListener('click', async () => {
+    if (ungesichert() && !confirm(`Ihre Änderungen an „${arbeit.karte.titel}“ sind noch nicht übernommen. Trotzdem die bisherige Fassung drucken?`)) return;
+    // Nach einem Ladefehler die Bilder neu anfordern.
+    if ($('druck-fehler').textContent) zeichneDruck();
+    // Erst drucken, wenn alle Rückseiten geladen sind, sonst blieben sie leer.
+    const bilder = [...$('print-layout').querySelectorAll('img')];
+    try {
+      await Promise.all(bilder.map(b => b.decode()));
+    } catch {
+      $('druck-fehler').textContent = 'Die Rückseiten ließen sich nicht laden. Bitte versuchen Sie es noch einmal oder drucken Sie ohne Rückseiten.';
+      return;
+    }
+    window.print();
+  });
+
+  $('clear-btn').addEventListener('click', () => {
+    const n = liste.length;
+    if (!confirm(n === 1 ? 'Die Karte aus der Druckliste entfernen?' : `Alle ${n} Karten aus der Druckliste entfernen?`)) return;
+    liste.length = 0;
+    speichere();
+    beendeArbeit(true);
+    zeichneListe();
+    melde('');
+    $('liste-titel').focus();
+  });
+
+  // --- Vorlagen ---
+  const ALLE = 'Alle';
+  let filter = typen[0];
+
+  $('browse-filter').innerHTML = [...typen, ALLE].map(t =>
+    `<button class="btn btn-sm" type="button" data-filter="${esc(t)}">${esc(t)}</button>`).join('');
+
+  function zeichneVorlagen() {
+    $('browse-filter').querySelectorAll('button').forEach(b => {
+      const an = b.dataset.filter === filter;
+      b.setAttribute('aria-pressed', an);
+      b.classList.toggle('btn-outline', !an);
+    });
+    $('browse-grid').innerHTML = kartenData.map((k, i) => {
+      if (filter !== ALLE && k.set !== filter) return '';
+      const c = SET_COLORS[k.set];
+      return `<li><button class="vorlage" type="button" data-i="${i}" style="--k:${c};--s:${titelFarbe(c)}">
+        <span class="vorlage-titel">${esc(k.titel)}</span>
+        <span class="vorlage-text">${fest(k.beschreibung)}</span>
+      </button></li>`;
+    }).join('');
+  }
+
+  $('browse-filter').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    filter = b.dataset.filter;
+    zeichneVorlagen();
+  });
+
+  $('browse-grid').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (!darfVerwerfen()) return;
+    // Eine Vorlage beginnt eine neue Karte.
+    beendeArbeit(false);
+    const k = kartenData[b.dataset.i];
+    insFormular(k);
+    melde(`„${k.titel}“ ist als Vorlage geladen. Sie können den Text jetzt ändern.`);
+    zeigeFormular();
+  });
+
+  zeichne();
+  lade();
+  zeichneListe();
+  zeichneVorlagen();
+  if (liste.length) {
+    melde(`Ihre Druckliste mit ${liste.length} ${liste.length === 1 ? 'Karte' : 'Karten'} ist noch da.`, '#druckliste', 'Zur Druckliste');
+  }
+})();
+  </script>
+
+</body>
+</html>

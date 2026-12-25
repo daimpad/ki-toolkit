@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>So funktioniert der Kartengenerator – KI-Toolkit</title>
+  <meta name="description" content="Eigene KI-Toolkit-Karten in drei Schritten gestalten, drucken oder als PDF speichern. Sie passen zu den fertigen Karten.">
+  <meta property="og:title" content="So funktioniert der Kartengenerator – KI-Toolkit">
+  <meta property="og:description" content="Eigene KI-Toolkit-Karten in drei Schritten gestalten, drucken oder als PDF speichern. Sie passen zu den fertigen Karten.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/kartengenerator.html">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/kartengenerator.html">
+  <link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="preload" href="fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    .page-hero p { text-wrap: balance; }
+    .own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: center; }
+    .own h2 { font-size: 36px; margin-bottom: 16px; }
+    .own .btn-row { margin-top: 28px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+    .steps-note { max-width: 720px; margin: 48px auto 0; font-size: 18px; text-align: center; }
+
+    @media (max-width: 980px) {
+      .own { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+      .own img { margin: 0 auto; }
+      .own h2 { font-size: 32px; }
+      .steps { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 767px) {
+      .own { gap: 36px; }
+      .own h2 { font-size: 28px; margin-bottom: 12px; }
+      .steps-note { margin-top: 36px; font-size: 17px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-wrap" aria-label="Hauptnavigation">
+      <a href="./" class="nav-logo" aria-label="KI-Toolkit Startseite">
+        <img src="pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="methode/">Methode</a></li>
+        <li><a href="anleitung/">Anleitung</a></li>
+        <li><a href="workshop/">Workshop</a></li>
+        <li><a href="ueber/">Über</a></li>
+        <li><a href="download/">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kartengenerator</h1>
+      <p>So gestalten Sie eigene Karten für Ihren Bereich</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-wide own">
+      <div class="box">
+        <h2>Eigene Karten gestalten</h2>
+        <p class="lead">Manchmal passen die fertigen Karten nicht genau zu Ihrer Branche, Ihrer Zielgruppe oder Ihrem Thema. Dann ergänzen Sie, was fehlt.</p>
+        <p>Erstellen Sie neue Personas, beschreiben Sie eigene Szenarien, nehmen Sie Datenquellen aus Ihrem Bereich auf oder formulieren Sie eigene Reflexionsfragen.</p>
+        <p>Ihre Karten sehen aus wie die fertigen und sind genauso groß. Sie können also beide mischen.</p>
+        <div class="btn-row">
+          <a href="kartengenerator/" class="btn btn-black">Kartengenerator öffnen</a>
+          <a href="download/" class="btn">Fertige Karten herunterladen</a>
+        </div>
+      </div>
+      <img src="pics/kartengenerator-beispiel.png" alt="Beispiel für eine eigene Karte: vorn die Persona „Hebamme im Landkreis“, daneben die passende gelbe Rückseite" width="500" height="350">
+    </div>
+  </section>
+
+  <section>
+    <div class="container-wide">
+      <h2 class="page-title">So funktioniert es</h2>
+      <div class="box steps">
+        <div>
+          <h3>1. Kartentyp wählen</h3>
+          <p>Wählen Sie, was Sie gestalten möchten: Szenario, Persona, Mission, Datenquelle, KI-Lernziel, Interaktion oder Reflexion.</p>
+        </div>
+        <div>
+          <h3>2. Inhalt eingeben</h3>
+          <p>Geben Sie Titel und Beschreibung ein oder beginnen Sie mit einer fertigen Karte. Die Vorschau zeigt sofort, wie Ihre Karte aussieht.</p>
+        </div>
+        <div>
+          <h3>3. Drucken oder speichern</h3>
+          <p>Sammeln Sie Ihre Karten in der Druckliste und drucken Sie sie oder speichern Sie ein PDF. Neun Karten passen auf ein Blatt A4, auf Wunsch mit Rückseiten.</p>
+        </div>
+      </div>
+      <p class="steps-note"><strong>Gut zu wissen:</strong> Ihre Druckliste bleibt in diesem Browser gespeichert, bis Sie sie leeren. Übertragen wird nichts.</p>
+    </div>
+  </section>
+
+  <section class="try">
+    <div class="container-wide">
+      <h2>KI-Toolkit ausprobieren</h2>
+      <div class="try-grid">
+        <img class="frame" src="svg/Tisch.svg" alt="Zeichnung: Eine Frau legt Karten des KI-Toolkits auf einem Tisch aus" width="600" height="382" loading="lazy">
+        <div class="try-text">
+          <p>Entdecken Sie, wie Sie mit dem KI-Toolkit partizipativ und kreativ neue Ideen entwickeln können.</p>
+          <p>Sie können das Online-Tool direkt im Browser nutzen oder alle Materialien für Ihren eigenen Workshop herunterladen.</p>
+          <div class="btn-row">
+            <a href="download/" class="btn btn-black">Materialien herunterladen</a>
+            <a href="ki-toolkit-online/" class="btn">Online ausprobieren</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p>Ein Produkt von</p>
+        <a href="https://nozilla.de/" target="_blank" rel="noopener">
+          <img src="svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+        </a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer Navigation 1">
+        <a href="kontakt/">Kontakt</a>
+        <a href="ki-toolkit-online/">Online-Tool</a>
+        <a href="kartengenerator/">Kartengenerator</a>
+          <a href="praxisbeispiele/">Praxisbeispiele</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Footer Navigation 2">
+        <a href="faq/">FAQ</a>
+        <a href="impressum/">Impressum</a>
+        <a href="datenschutz/">Datenschutz</a>
+      </nav>
+      <div class="footer-badge">
+        <a href="ethical-design/"><img src="svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy"></a>
+        <a href="ethical-design/">We practice Ethical Design.</a>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+      <div class="footer-cc">
+        <img src="pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+        <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+      </div>
+    </div>
+</footer>
+
+<script>
+  (function () {
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (!toggle || !navLinks) return;
+    toggle.addEventListener('click', function () {
+      const open = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  })();
+
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
+</body>
+</html>

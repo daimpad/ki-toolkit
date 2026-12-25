@@ -1,0 +1,18 @@
+# Für den eigenen Server (Apache). GitHub Pages liest diese Datei nicht, dort
+# leiten die kleinen index.html in den Ordnern weiter.
+#
+# /methode/, /anleitung/, /download/ und die übrigen Seiten liegen unter
+# derselben Adresse wie früher in WordPress und brauchen keine Weiterleitung.
+
+ErrorDocument 404 /404.html
+
+# Liegt der Docroot in einem git-Klon, bleibt dessen Verwaltung verborgen.
+RedirectMatch 404 /\.git
+
+# Adressen der früheren WordPress-Seite, die es so nicht mehr gibt
+RedirectMatch 301 ^/(?:home|startseite)/?$ /
+RedirectMatch 301 ^/motivation/?$ /ueber/
+RedirectMatch 301 ^/(?:support|termin-anfragen)/?$ /kontakt/
+RedirectMatch 301 ^/karten-board/?$ /download/
+RedirectMatch 301 ^/karten/?$ /kartengenerator/
+RedirectMatch 301 ^/cookie-policy/?$ /datenschutz/

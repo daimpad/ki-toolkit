@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praxisbeispiele – KI-Toolkit</title>
+  <meta name="description" content="Drei fiktive Beispiele aus Verwaltung, Bildung und Wirtschaft zeigen, wie sich das KI-Toolkit einsetzen lässt.">
+  <meta property="og:title" content="Praxisbeispiele – KI-Toolkit">
+  <meta property="og:description" content="Drei fiktive Beispiele aus Verwaltung, Bildung und Wirtschaft zeigen, wie sich das KI-Toolkit einsetzen lässt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ki-toolkit.de/praxisbeispiele/">
+  <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
+  <meta property="og:site_name" content="KI-Toolkit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ki-toolkit.de/praxisbeispiele/">
+  <link rel="icon" href="../svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+    .cases .box { display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; }
+    .cases img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--black); }
+    .cases .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 24px 26px 28px; }
+    .cases .sector { margin-bottom: 8px; font-size: 14px; }
+    .cases h2 { font-size: 23px; font-weight: 600; margin-bottom: 10px; }
+    .cases .facts { font-size: 14px; font-weight: 700; color: var(--black); }
+    .cases .facts span { white-space: nowrap; }
+    .cases .btn { margin-top: auto; }
+
+    @media (max-width: 980px) {
+      .cases { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
+      .cases .box { flex-direction: row; }
+      .cases img { width: 42%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--black); }
+      .cases .sector, .cases .facts { font-size: 16px; }
+    }
+    @media (max-width: 767px) {
+      .cases .box { flex-direction: column; margin-right: 10px; }
+      .cases img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 3px solid var(--black); }
+      .cases .text { padding: 20px; }
+      .cases h2 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrap" aria-label="Hauptnavigation">
+        <a href="../" class="nav-logo" aria-label="KI-Toolkit Startseite">
+          <img src="../pics/KI-Toolkit-Logo-1.png" alt="KI-Toolkit" height="38">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="../methode/">Methode</a></li>
+          <li><a href="../anleitung/">Anleitung</a></li>
+          <li><a href="../workshop/">Workshop</a></li>
+          <li><a href="../ueber/">Über</a></li>
+          <li><a href="../download/">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Praxisbeispiele</h1>
+        <p>Wie das KI-Toolkit in der Praxis wirkt – drei Szenarien aus Verwaltung, Bildung und Unternehmen.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="box">
+          <p><strong>Hinweis:</strong> Die folgenden Szenarien sind repräsentative Beispiele typischer KI-Toolkit-Einsätze. Namen und Details sind fiktiv. Sie haben das Toolkit eingesetzt? <a href="../kontakt/">Schreiben Sie uns</a> – wir verlinken Ihren Fall gerne hier.</p>
+        </div>
+      </div>
+      <div class="container-wide">
+        <div class="cases">
+          <article class="box">
+            <img src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" width="1152" height="896">
+            <div class="text">
+              <p class="sector">Öffentliche Verwaltung</p>
+              <h2>Bürger-Chatbot für die Kreisstadt Nordtal</h2>
+              <p>Sechs Abteilungen, vier Stunden, drei KI-Konzepte – wie eine Stadtverwaltung den Einstieg in KI-gestützte Bürgerservices strukturiert angegangen ist.</p>
+              <p class="facts"><span>6 Teilnehmende ·</span> <span>4 Std. Workshop ·</span> <span>3 KI-Konzepte</span></p>
+              <a href="../praxisbeispiele-verwaltung/" class="btn" aria-label="Beispiel lesen: Bürger-Chatbot für die Kreisstadt Nordtal">Beispiel lesen</a>
+            </div>
+          </article>
+          <article class="box">
+            <img src="../pics/Gruppe_bunte_Karten.png" alt="Gruppe arbeitet mit bunten Karten" width="1400" height="1041">
+            <div class="text">
+              <p class="sector">Hochschule &amp; Bildung</p>
+              <h2>KI-Lernassistent an der FH Rheinhöhe</h2>
+              <p>Lehrende und Studierende entwickelten gemeinsam ein Konzept für einen adaptiven Lernbegleiter – mit klaren Grenzen und ethischen Leitplanken.</p>
+              <p class="facts"><span>8 Teilnehmende ·</span> <span>3,5 Std. Workshop ·</span> <span>1 Pilotprojekt</span></p>
+              <a href="../praxisbeispiele-hochschule/" class="btn" aria-label="Beispiel lesen: KI-Lernassistent an der FH Rheinhöhe">Beispiel lesen</a>
+            </div>
+          </article>
+          <article class="box">
+            <img src="../pics/karten.jpg" alt="KI-Toolkit Karten auf dem Tisch" width="921" height="564">
+            <div class="text">
+              <p class="sector">Unternehmen</p>
+              <h2>Qualitätskontrolle per KI bei Metalltechnik GmbH</h2>
+              <p>Ein mittelständischer Fertigungsbetrieb nutzte den Workshop, um erstmals strukturiert KI-Anforderungen zu formulieren – und einen Anbieter gezielt zu briefen.</p>
+              <p class="facts"><span>5 Teilnehmende ·</span> <span>3 Std. Workshop ·</span> <span>1 Lastenheft-Entwurf</span></p>
+              <a href="../praxisbeispiele-unternehmen/" class="btn" aria-label="Beispiel lesen: Qualitätskontrolle per KI bei Metalltechnik GmbH">Beispiel lesen</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-yellow case-end text-center">
+      <div class="container">
+        <h2>Eigenes KI-Projekt strukturieren?</h2>
+        <p>Das KI-Toolkit steht kostenlos zum Download bereit – oder buchen Sie einen moderierten Workshop für Ihre Organisation.</p>
+        <div class="btn-row">
+          <a href="../download/" class="btn">Materialien herunterladen</a>
+          <a href="../workshop/" class="btn btn-outline">Workshop anfragen</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p>Ein Produkt von</p>
+          <a href="https://nozilla.de/" target="_blank" rel="noopener">
+            <img src="../svg/nozilla-logo.svg" alt="nozilla" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation 1">
+          <a href="../kontakt/">Kontakt</a>
+          <a href="../ki-toolkit-online/">Online-Tool</a>
+          <a href="../kartengenerator/">Kartengenerator</a>
+          <a href="../praxisbeispiele/">Praxisbeispiele</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Footer Navigation 2">
+          <a href="../faq/">FAQ</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </nav>
+        <div class="footer-badge">
+          <a href="../ethical-design/">
+            <img src="../svg/ethical-design-badge-tiny.svg" alt="We practice Ethical Design" width="62" height="48" loading="lazy">
+          </a>
+          <a href="../ethical-design/">We practice Ethical Design.</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cc">
+          <img src="../pics/cc-by.png" alt="Creative Commons BY 4.0" width="88" height="31" loading="lazy">
+          <p>Die Inhalte dieser Website stehen unter einer <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons Namensnennung 4.0 International Lizenz (CC BY 4.0)</a>. Namensnennung: <a href="https://paderta.com/" target="_blank" rel="noopener">Damian Paderta</a> | ki-toolkit.de</p>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle   = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+      toggle.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+    })();
+  
+    // --- Auto-active nav ---
+    (function () {
+      var page = window.location.pathname.replace(/index\.html$/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.pathname === page) a.setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
+
+</body>
+</html>

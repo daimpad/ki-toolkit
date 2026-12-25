@@ -1,0 +1,135 @@
+/* Kartengenerator. Kopf, Fuß, Knöpfe und Kästen kommen aus ../shared.css. */
+
+/* Eine Karte in den Maßen des fertigen Kartensatzes (scripts/kartensatz.mjs):
+   63,2 x 88,2 mm. --mm ist die Länge eines Millimeters, im Druck also 1mm. */
+.karte {
+  --mm: 4.6px;
+  display: flex; flex-direction: column;
+  width: calc(63.2 * var(--mm)); height: calc(88.2 * var(--mm));
+  border: 2px solid var(--dark); border-radius: calc(3 * var(--mm));
+  background: var(--white); color: #333;
+  font-family: 'Albert Sans', Helvetica, Arial, sans-serif; font-weight: 400;
+  text-align: left; overflow: hidden;
+  /* Nur sehr lange Wörter trennen, der Kartensatz trennt gar nicht. */
+  overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 18 5 5;
+}
+.fest { white-space: nowrap; }
+/* Rückseite, 1,5 mm größer als die Karte. Die Zeichnungen haben teils einen
+   Rahmen, teils farbige Ecken. ::after deckt beides ab. clip-path allein
+   ließe an der Kante feine Linien stehen. */
+.rueck {
+  --mm: 1px;
+  position: relative; overflow: hidden; background: var(--r);
+  width: calc(66.2 * var(--mm)); height: calc(91.2 * var(--mm));
+}
+.rueck img { position: absolute; left: 50%; top: 50%; width: auto; height: calc(88.2 * var(--mm)); max-width: none; transform: translate(-50%, -50%); clip-path: inset(3%); }
+.rueck::after { content: ''; position: absolute; inset: 0; border: solid var(--r); border-width: calc(6.8 * var(--mm)) calc(4.2 * var(--mm)); }
+/* Die Farbfläche gibt Höhe ab, wenn Titel und Beschreibung lang sind. */
+.karte-kopf {
+  flex: 0 1 calc(36 * var(--mm));
+  padding: calc(6 * var(--mm)) calc(5 * var(--mm)) calc(2 * var(--mm));
+  font: 700 calc(4.94 * var(--mm))/1.2 'Aleo', Georgia, serif;
+}
+.karte-typ {
+  flex: none; margin: calc(7 * var(--mm)) calc(5 * var(--mm)) 0;
+  font-size: calc(2.65 * var(--mm)); font-weight: 700; line-height: 1; text-transform: uppercase;
+}
+.karte-text {
+  flex: none; padding: calc(2.8 * var(--mm)) calc(5 * var(--mm)) calc(2 * var(--mm));
+  font-size: calc(3.53 * var(--mm)); line-height: calc(4.6 * var(--mm));
+}
+
+[hidden] { display: none !important; }
+.page-hero a { font-weight: 600; text-decoration: underline; white-space: nowrap; }
+
+/* GESTALTEN */
+.gestalten-grid { display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: start; }
+.gestalten h2, .liste h2, .vorlagen h2 { font-size: 32px; margin-bottom: 12px; }
+.gestalten h2:focus, .liste h2:focus { outline: none; }
+.box label { display: block; margin: 22px 0 6px; font-weight: 700; color: var(--black); }
+.box select, .box input, .box textarea {
+  display: block; width: 100%; padding: 10px 12px;
+  border: 2px solid var(--black); border-radius: 8px;
+  background: var(--white); color: var(--black); font: inherit; line-height: 1.4;
+}
+.box textarea { resize: vertical; min-height: 120px; }
+.box select:focus-visible, .box input:focus-visible, .box textarea:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+.box input[aria-invalid="true"] { border-color: #c81e1e; }
+.zaehler { display: flex; justify-content: space-between; gap: 16px; margin: 4px 0 0; font-size: 14px; color: #595959; }
+.fehler { margin: 6px 0 0; font-weight: 600; color: #b91c1c; }
+.box .btn-row { margin-top: 28px; }
+.kuerzel { margin: 16px 0 0; font-size: 14px; color: #595959; }
+.meldung { margin: 16px 0 0; min-height: 1.41em; font-weight: 600; }
+@media (hover: none) { .kuerzel { display: none; } }
+
+.vorschau { position: sticky; top: 130px; padding: 33px 5px 0 0; }
+.vorschau .karte { box-shadow: var(--shadow-sm); }
+.vorschau .fehler { max-width: calc(63.2 * 4.6px); margin-top: 20px; }
+
+/* DRUCKLISTE */
+.liste-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 12px; }
+.liste-kopf h2 { margin: 0; }
+.liste p { max-width: 720px; }
+.rueck-wahl { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 24px; border: 0; }
+.rueck-wahl legend { margin-bottom: 10px; font-weight: 700; color: var(--black); }
+.rueck-wahl label {
+  display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 14px;
+  border: 2px solid var(--black); border-radius: 10px; background: var(--white);
+  font-weight: 600; cursor: pointer;
+}
+.rueck-wahl label:has(:checked) { box-shadow: 0 0 0 4px var(--yellow); }
+.rueck-wahl label:has(:focus-visible) { outline: 3px solid var(--black); outline-offset: 6px; }
+.rueck-wahl input { width: 20px; height: 20px; accent-color: var(--black); }
+.rueck-wahl input:focus-visible { outline: none; }
+.rueck-wahl .rueck, .rueck-leer { --mm: .62px; display: block; border-radius: 4px; box-shadow: 0 0 0 1px #8a8a8a; }
+.rueck-leer { width: calc(66.2 * var(--mm)); height: calc(91.2 * var(--mm)); background: var(--white); }
+.rueck-hinweis { margin: 14px 0 0; font-weight: 600; }
+.rueck-hinweis:empty { display: none; }
+.liste-karten { display: grid; grid-template-columns: repeat(auto-fill, 215px); gap: 32px 24px; margin-top: 32px; list-style: none; }
+.liste-karten .karte { --mm: 3.4px; }
+.karten-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.liste-karten .btn { padding: .3em .85em; background: var(--white); }
+.liste-karten .btn:hover { background: var(--black); }
+.in-arbeit .karte { box-shadow: 0 0 0 4px var(--yellow); }
+.in-arbeit p { margin-top: 12px; font-weight: 600; }
+.in-arbeit a { text-decoration: underline; white-space: nowrap; }
+
+/* VORLAGEN */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
+.vorlagen-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; list-style: none; }
+.vorlagen-karten li { display: flex; }
+.vorlage {
+  display: flex; flex-direction: column; width: 100%; overflow: hidden;
+  border: 3px solid var(--k); border-radius: 10px; background: var(--white); color: var(--dark);
+  font: 500 15px/1.4 'Albert Sans', Helvetica, Arial, sans-serif; text-align: left; cursor: pointer;
+}
+.vorlage:hover { box-shadow: 0 0 0 4px var(--yellow); }
+.vorlage-titel { padding: 10px 12px; background: var(--k); color: var(--s); font-size: 16px; font-weight: 700; line-height: 1.25; }
+.vorlage-text { padding: 10px 12px 12px; }
+
+@media (max-width: 860px) {
+  .gestalten-grid { grid-template-columns: 1fr; gap: 48px; }
+  .vorschau { position: static; padding-top: 0; }
+}
+@media (max-width: 767px) {
+  .gestalten h2, .liste h2, .vorlagen h2 { font-size: 28px; }
+  .gestalten, .liste, .vorlagen { padding: 48px 0; }
+  .vorschau .karte { --mm: min(4.6px, calc((100vw - 50px) / 63.2)); }
+  .rueck-wahl { flex-direction: column; }
+  .liste-karten { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 16px; }
+  .liste-karten .karte { --mm: min(3.4px, calc((50vw - 30px) / 63.2)); }
+  .vorlage-text { font-size: 16px; }
+}
+
+/* DRUCK: neun Karten je A4-Blatt, angeordnet wie im fertigen Kartensatz */
+#print-layout { display: none; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  .druckbereit { background: #fff; }
+  .druckbereit > :not(#print-layout) { display: none !important; }
+  .druckbereit > #print-layout { display: block; }
+  .blatt { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+  .blatt:last-child { break-after: auto; }
+  .blatt .karte, .blatt .rueck { --mm: 1mm; position: absolute; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .blatt .karte { border: .18mm dashed #aaa; }
+}
