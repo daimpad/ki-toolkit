@@ -1,0 +1,49 @@
+{
+  "seiten": {
+    "index.html": "index.html",
+    "methode/index.html": "method/index.html",
+    "anleitung/index.html": "guide/index.html",
+    "workshop/index.html": "workshop/index.html",
+    "ueber/index.html": "about/index.html",
+    "download/index.html": "download/index.html",
+    "faq/index.html": "faq/index.html",
+    "kontakt/index.html": "contact/index.html",
+    "impressum/index.html": "legal-notice/index.html",
+    "datenschutz/index.html": "privacy/index.html",
+    "ki-toolkit-online/index.html": "online-board/index.html",
+    "kartengenerator/index.html": "card-generator/index.html",
+    "kartengenerator.html": "card-generator.html",
+    "praxisbeispiele/index.html": "examples/index.html",
+    "praxisbeispiele-verwaltung/index.html": "examples-public-sector/index.html",
+    "praxisbeispiele-hochschule/index.html": "examples-higher-education/index.html",
+    "praxisbeispiele-unternehmen/index.html": "examples-business/index.html",
+    "ethical-design/index.html": "ethical-design/index.html",
+    "404.html": "404.html"
+  },
+  "zip": "pdf/en/KI-Toolkit.de_English.zip",
+  "dateien": {
+    "pdf/KI-Toolkit.de_Anleitung.pdf": "pdf/en/KI-Toolkit.de_Guide.pdf",
+    "pdf/KI-Toolkit.de_Karten-Board.pdf": "pdf/en/KI-Toolkit.de_Workshop-Board.pdf",
+    "pdf/KI-Toolkit.de_Karten-beidseitig.pdf": "pdf/en/KI-Toolkit.de_Cards-double-sided.pdf",
+    "pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf": "pdf/en/KI-Toolkit.de_Cards-double-sided_ink-saving.pdf",
+    "pdf/KI-Toolkit.de_Karten-Inhalte.pdf": "pdf/en/KI-Toolkit.de_Cards-fronts.pdf",
+    "pdf/KI-Toolkit.de_Karten-Rueckseite.pdf": "pdf/en/KI-Toolkit.de_Cards-backs.pdf",
+    "pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf": "pdf/en/KI-Toolkit.de_Cards-backs_ink-saving.pdf",
+    "wp-content/uploads/KI-Toolkit.de_.zip": "pdf/en/KI-Toolkit.de_English.zip"
+  },
+  "extern": {
+    "https://creativecommons.org/licenses/by/4.0/deed.de": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "mailto:contact@nozilla.de?subject=Workshop%20mit%20dem%20KI-Toolkit": "mailto:contact@nozilla.de?subject=Workshop%20with%20the%20KI-Toolkit"
+  },
+  "anker": {
+    "konzept": "concept",
+    "karten": "cards",
+    "karten-board": "workshop-board",
+    "staerken": "strengths",
+    "grenzen": "limits",
+    "tipps": "tips",
+    "hintergrund": "background",
+    "vorlagen": "templates",
+    "protokoll": "notes"
+  }
+}

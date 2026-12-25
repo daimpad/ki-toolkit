@@ -1,12 +1,14 @@
 // Setzt die Anleitung zum Ausdrucken aus der gebauten Seite anleitung/.
-// Aufruf: node scripts/anleitung.mjs <ordner mit der gebauten Website> <ausgabe.pdf>
+// Aufruf: node scripts/anleitung.mjs <ordner mit der gebauten Website> <ausgabe.pdf> [en]
+// Mit „en“ ist die englische Seite en/guide/ die Quelle.
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
-const [ordner, ausgabe] = process.argv.slice(2);
+const [ordner, ausgabe, sprache] = process.argv.slice(2);
+const en = sprache === 'en';
 if (!ordner || !ausgabe) {
-  console.error('Aufruf: node scripts/anleitung.mjs <gebaute Website> <ausgabe.pdf>');
+  console.error('Aufruf: node scripts/anleitung.mjs <gebaute Website> <ausgabe.pdf> [en]');
   process.exit(1);
 }
 
@@ -15,7 +17,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const browser = await chromium.launch();
 try {
   const seite = await browser.newPage();
-  await seite.goto(pathToFileURL(path.resolve(ordner, 'anleitung/index.html')).href);
+  await seite.goto(pathToFileURL(path.resolve(ordner, en ? 'en/guide/index.html' : 'anleitung/index.html')).href);
   // Bilder weiter unten lädt der Browser sonst erst beim Scrollen.
   const fehlt = await seite.evaluate(async () => {
     const bilder = [...document.images];
@@ -34,7 +36,7 @@ try {
     outline: true,
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
-    footerTemplate: `<div style="${klein}"><span>KI-Toolkit · ki-toolkit.de · CC BY 4.0, Damian Paderta</span><span>Seite <span class="pageNumber"></span> von <span class="totalPages"></span></span></div>`,
+    footerTemplate: `<div style="${klein}"><span>KI-Toolkit · ki-toolkit.de · CC BY 4.0, Damian Paderta</span><span>${en ? 'Page' : 'Seite'} <span class="pageNumber"></span> ${en ? 'of' : 'von'} <span class="totalPages"></span></span></div>`,
   });
 } finally {
   await browser.close();
