@@ -22,9 +22,9 @@
     'k-persona':   { name: 'Persona', set: 'Persona', frage: 'Für wen gestalten Sie?' },
     'k-mission':   { name: 'Mission', set: 'Mission', frage: 'Was ist das Hauptziel?' },
     'k-daten':     { name: 'Datenquelle', set: 'Datenquelle', frage: 'Mit welchen Daten arbeitet die KI?' },
-    'k-physisch':  { name: 'Interaktion physisch', set: 'Interaktion (Physisch)', frage: 'Womit nimmt die KI etwas auf, und wie reagiert sie in der echten Welt?' },
+    'k-physisch':  { name: 'Interaktion II (physisch)', set: 'Interaktion (Physisch)', frage: 'Womit nimmt die KI etwas auf, und wie reagiert sie in der echten Welt?' },
     'k-lernziel':  { name: 'KI-Lernziel', set: 'KI-Lernziel', frage: 'Was soll die KI können?' },
-    'k-digital':   { name: 'Interaktion digital', set: 'Interaktion (Digital)', frage: 'Wie sieht das digitale Ergebnis aus?' },
+    'k-digital':   { name: 'Interaktion (digital)', set: 'Interaktion (Digital)', frage: 'Wie sieht das digitale Ergebnis aus?' },
     'k-reflexion': { name: 'Reflexion', set: 'Reflexion', frage: 'Wählen Sie nacheinander drei Karten, die zu Ihrer Idee passen.' },
     'k-story':     { name: 'Storyboard', frage: 'Was passiert in diesem Bild?' },
   };
