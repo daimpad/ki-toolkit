@@ -116,9 +116,11 @@ git clone --branch live --single-branch https://github.com/daimpad/ki-toolkit.gi
 git fetch origin live && git reset --hard origin/live
 ```
 
-Weiterleitungen und Fehlerseite stehen in `site/.htaccess` und setzen Apache mit `AllowOverride` voraus. Eine Webhook-Adresse des Servers kann als Secret `DEPLOY_WEBHOOK` hinterlegt werden.
+Weiterleitungen, Fehlerseite und Vorgaben für den Browser-Cache stehen in `site/.htaccess` und setzen Apache mit `AllowOverride` voraus. Bilder behalten Browser eine Woche, Schriften ein Jahr. Wer so eine Datei ändert und die Änderung sofort zeigen will, gibt ihr einen neuen Namen.
 
-Der Wechsel von WordPress auf diesen Zweig steht Schritt für Schritt in [UMZUG.md](UMZUG.md).
+Nach jedem Stand stößt die Webhook-Adresse aus dem Secret `DEPLOY_WEBHOOK` den Server an, den Zweig zu holen.
+
+Was nach dem Wechsel von WordPress noch zu tun ist, steht in [UMZUG.md](UMZUG.md).
 
 Lokal bauen und prüfen:
 
