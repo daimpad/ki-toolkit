@@ -18,3 +18,17 @@ RedirectMatch 301 ^/karten/?$ /kartengenerator/
 RedirectMatch 301 ^/cookie-policy/?$ /datenschutz/
 RedirectMatch 301 ^/(?:sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml
 RedirectMatch 301 ^/wp-content/uploads/kartenboard\.pdf$ /wp-content/uploads/KI-Toolkit.de_Karten-Board.pdf
+
+# Dateinamen tragen keine Versionsnummer. Ohne Vorgabe raten Browser, wie lange
+# eine Datei gilt, und mischen nach einer Änderung neue Seiten mit altem Design.
+# "no-cache" heißt: behalten, aber vor jedem Gebrauch nachfragen. Unveränderte
+# Dateien werden dabei nicht noch einmal übertragen.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(?:png|jpe?g|svg)$">
+    Header set Cache-Control "max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "max-age=31536000"
+  </FilesMatch>
+</IfModule>
