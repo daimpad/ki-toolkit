@@ -257,6 +257,7 @@ class Website:
         self.dateien = plan["dateien"]
         self.anker = plan["anker"]
         self.extern = plan["extern"]
+        self.kartensets = plan["kartensets"]
 
     def pfad(self, pfad: str) -> str:
         """Das englische Gegenstück, sonst die gemeinsame Datei selbst."""
@@ -277,6 +278,8 @@ class Website:
             return self.extern.get(adresse, adresse)
         pfad, _, anker = adresse.partition("#")
         anker = f"#{self.anker.get(anker, anker)}" if anker else ""
+        pfad, _, id = pfad.partition("?set=")
+        anker = (f"?set={self.kartensets[id]}" if id else "") + anker
         if not pfad:
             return anker
         ziel = self.voll(posixpath.normpath(posixpath.join(posixpath.dirname(von), pfad)) + ("/" if pfad.endswith("/") else ""))
@@ -358,16 +361,20 @@ class Website:
         return html
 
 
-def kartendaten(deutsch: str, karten: Fassung, sets: dict) -> str:
-    """karten-data.js mit englischen Texten, in derselben Reihenfolge."""
+def kartendaten(deutsch: str, name: str, karten: Fassung, sets: dict, ids: dict) -> str:
+    """karten-data.js und kartensets-data.js mit englischen Texten, in derselben
+    Reihenfolge."""
     daten = json.loads(deutsch[deutsch.index("["): deutsch.rindex("]") + 1])
-    for k in daten:
+    for s in daten:
+        if "karten" in s:
+            s["id"], s["name"] = ids[s["id"]], karten.text(s["name"])
+    for k in [k for eintrag in daten for k in eintrag.get("karten", [eintrag])]:
         k["set"] = sets[k["set"]]
         k["titel"], k["beschreibung"] = karten.text(k["titel"]), karten.text(k["beschreibung"])
         if len(k["titel"]) > 60 or len(k["beschreibung"]) > 200:
             karten.fehlt.append(f"zu lang für den Kartengenerator: {k['titel']}")
     return ("// Englische Fassung, erzeugt von scripts/uebersetzen.py\n"
-            f"const kartenData = {json.dumps(daten, ensure_ascii=False, indent=2)};\n")
+            f"const {name} = {json.dumps(daten, ensure_ascii=False, indent=2)};\n")
 
 
 def baue(ordner: Path) -> list[str]:
@@ -388,16 +395,18 @@ def baue(ordner: Path) -> list[str]:
         (ordner / pfad).parent.mkdir(parents=True, exist_ok=True)
         (ordner / pfad).write_text(inhalt, "utf-8")
 
-    karten = Fassung("karten.json", lies("karten.json"), {})
-    schreibe("en/card-generator/karten-data.js",
-             kartendaten((ordner / "kartengenerator/karten-data.js").read_text("utf-8"), karten, sets))
-    fassungen.append(karten)
+    for datei, texte, name in (("karten-data.js", "karten.json", "kartenData"),
+                               ("kartensets-data.js", "kartensets.json", "kartenSets")):
+        karten = Fassung(texte, lies(texte), {})
+        schreibe(f"en/card-generator/{datei}", kartendaten(
+            (ordner / "kartengenerator" / datei).read_text("utf-8"), name, karten, sets, web.kartensets))
+        fassungen.append(karten)
+        web.dateien |= {f"kartengenerator/{datei}": f"en/card-generator/{datei}"}
     for name in ("spielbrett.js", "protokoll.js"):
         f = Fassung(name, {}, {}, skripte[name])
         schreibe(f"en/{name}", f.code(f_typen((ordner / name).read_text("utf-8"), typen)))
         fassungen.append(f)
     web.seiten |= {n: f"en/{n}" for n in ("spielbrett.js", "protokoll.js")}
-    web.dateien |= {"kartengenerator/karten-data.js": "en/card-generator/karten-data.js"}
 
     for de, en in lies("seiten.json")["seiten"].items():
         en = "en/" + en
@@ -440,11 +449,11 @@ def dateiname(seite: str) -> str:
 
 
 def packe(ordner: Path, plan: dict) -> None:
-    """Alle englischen PDFs in einer Datei. Ein fester Zeitstempel sorgt dafür,
+    """Alle englischen PDFs außer den Kartensets in einer Datei. Ein fester Zeitstempel sorgt dafür,
     dass sich das ZIP nur ändert, wenn sich ein PDF ändert."""
     ziel = ordner / plan["zip"]
     with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as z:
-        for datei in sorted(p for p in plan["dateien"].values() if p.endswith(".pdf")):
+        for datei in sorted(p for p in plan["dateien"].values() if p.endswith(".pdf") and "/card-sets/" not in p):
             eintrag = zipfile.ZipInfo(f"KI-Toolkit/{posixpath.basename(datei)}", (2026, 1, 1, 0, 0, 0))
             eintrag.compress_type, eintrag.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
             z.writestr(eintrag, (ordner / datei).read_bytes())

@@ -30,7 +30,19 @@
     "pdf/KI-Toolkit.de_Karten-Inhalte.pdf": "pdf/en/KI-Toolkit.de_Cards-fronts.pdf",
     "pdf/KI-Toolkit.de_Karten-Rueckseite.pdf": "pdf/en/KI-Toolkit.de_Cards-backs.pdf",
     "pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf": "pdf/en/KI-Toolkit.de_Cards-backs_ink-saving.pdf",
-    "wp-content/uploads/KI-Toolkit.de_.zip": "pdf/en/KI-Toolkit.de_English.zip"
+    "wp-content/uploads/KI-Toolkit.de_.zip": "pdf/en/KI-Toolkit.de_English.zip",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Verwaltung.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Public-Administration.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Verwaltung_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Public-Administration_ink-saving.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Zivilgesellschaft.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Civil-Society.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Zivilgesellschaft_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Civil-Society_ink-saving.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Unternehmen.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Companies.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Unternehmen_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Companies_ink-saving.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Aeltere-Menschen.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Older-People.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Aeltere-Menschen_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Older-People_ink-saving.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Schule.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Schools.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Schule_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Schools_ink-saving.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Erwachsenenbildung.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Adult-Education.pdf",
+    "pdf/kartensets/KI-Toolkit.de_Kartenset_Erwachsenenbildung_farbschonend.pdf": "pdf/en/card-sets/KI-Toolkit.de_Card-Set_Adult-Education_ink-saving.pdf"
   },
   "extern": {
     "https://creativecommons.org/licenses/by/4.0/deed.de": "https://creativecommons.org/licenses/by/4.0/deed.en",
@@ -45,6 +57,15 @@
     "tipps": "tips",
     "hintergrund": "background",
     "vorlagen": "templates",
-    "protokoll": "notes"
+    "protokoll": "notes",
+    "kartensets": "card-sets"
+  },
+  "kartensets": {
+    "verwaltung": "public-administration",
+    "zivilgesellschaft": "civil-society",
+    "unternehmen": "companies",
+    "aeltere": "older-people",
+    "schule": "schools",
+    "erwachsenenbildung": "adult-education"
   }
 }

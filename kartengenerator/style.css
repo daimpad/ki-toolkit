@@ -95,6 +95,13 @@
 .in-arbeit a { text-decoration: underline; white-space: nowrap; }
 
 /* VORLAGEN */
+.set-wahl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 20px; }
+.set-wahl label { font-weight: 700; }
+.set-wahl select {
+  min-width: 260px; max-width: 100%; padding: 10px 12px; border: 2px solid var(--black); border-radius: 10px;
+  background: var(--white); color: var(--black); font: inherit;
+}
+.set-wahl select:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
 .vorlagen-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; list-style: none; }
 .vorlagen-karten li { display: flex; }

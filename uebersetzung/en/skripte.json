@@ -1,5 +1,6 @@
 {
   "spielbrett.js": {
+    "'Grundset'": "'Base set'",
     "'ki-brett-v1'": "'ki-brett-en-v1'",
     "'Wo spielt Ihre Idee?'": "'Where does your idea take place?'",
     "'Für wen gestalten Sie?'": "'Who are you designing for?'",
@@ -42,6 +43,7 @@
     "'Protokoll wirklich zurücksetzen? Alle Eingaben werden gelöscht.'": "'Really reset the notes? All entries will be deleted.'"
   },
   "kartengenerator/index.html": {
+    "'Grundset'": "'Base set'",
     "'ki-druckliste-v1'": "'ki-druckliste-en-v1'",
     "'Die Kartendaten konnten nicht geladen werden. Bitte laden Sie die Seite neu.'": "'The card data could not be loaded. Please reload the page.'",
     "\"../svg/Zeichenflaeche-": "\"../../svg/en/Zeichenflaeche-",

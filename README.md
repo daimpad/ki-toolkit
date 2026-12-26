@@ -82,6 +82,7 @@ Alle Materialien sind kostenlos und stehen unter der **Creative Commons BY 4.0 L
 | [Karten-Vorderseiten](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Inhalte.pdf) | Alle 109 Karten als druckfertiges PDF, nach Kategorien geordnet |
 | [Karten beidseitig (Vollfarbe)](pdf/KI-Toolkit.de_Karten-beidseitig.pdf) | Vorder- und Rückseiten zum beidseitigen Druck auf A4, über die lange Kante gespiegelt |
 | [Karten beidseitig (farbschonend)](pdf/KI-Toolkit.de_Karten-beidseitig_farbschonend.pdf) | Dasselbe mit Rückseiten auf weißem Grund |
+| [Kartensets für sechs Bereiche](https://ki-toolkit.de/download/#kartensets) | Je 45 Karten für Öffentliche Verwaltung, Zivilgesellschaft, Unternehmen, Ältere Menschen, Schule und Erwachsenenbildung, dazu KI-Lernziel und Interaktion aus den 109 Karten |
 | [Karten-Board](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Board.pdf) | Die Arbeitsfläche zum Ausdrucken auf A1, mit Plätzen in Kartengröße |
 | [Anleitung](https://ki-toolkit.de/pdf/KI-Toolkit.de_Anleitung.pdf) | Die vollständige Workshop-Anleitung mit Zeitplan |
 | [Karten-Rückseiten (Vollfarbe)](https://ki-toolkit.de/pdf/KI-Toolkit.de_Karten-Rueckseite.pdf) | Farbenfrohe Rückseiten für lebendige Workshops |
@@ -147,6 +148,21 @@ cp pdf/KI-Toolkit.de_Karten-Rueckseite_farbschonend.pdf pdf/Karten-hinter_farbsc
 
 Mit `motive` entsteht je Kategorie eine Seite in Kartengröße (63 × 88 mm). Die Kopien gibt es, weil ältere Verweise diese Namen benutzen. Alle PDFs mit `KI-Toolkit.de_` im Namen liegen auch in `KI-Toolkit.de_.zip` und werden dort mit ausgetauscht.
 
+### Kartensets für einzelne Bereiche
+
+Die Karten für die sechs Bereiche stehen in `kartengenerator/kartensets-data.js`, die englischen Texte in `uebersetzung/en/kartensets.json`. Ein Set ersetzt fünf Kategorien, je neun Karten und damit ein Blatt. KI-Lernziel und Interaktion kommen aus dem Grundset. Im PDF stehen die eigenen Karten vorn, damit man sie allein drucken kann:
+
+```bash
+node scripts/kartensatz.mjs pdf/kartensets/KI-Toolkit.de_Kartenset_Schule.pdf vollfarbe set=schule
+node scripts/kartensatz.mjs pdf/kartensets/KI-Toolkit.de_Kartenset_Schule_farbschonend.pdf farbschonend set=schule
+node scripts/kartensatz.mjs pdf/en/card-sets/KI-Toolkit.de_Card-Set_Schools.pdf vollfarbe set=schule en
+node scripts/kartensatz.mjs pdf/en/card-sets/KI-Toolkit.de_Card-Set_Schools_ink-saving.pdf farbschonend set=schule en
+```
+
+Nach einer Änderung am Grundset werden auch diese PDFs neu gesetzt. Sie liegen nicht im ZIP. Mit `?set=schule` öffnen Kartengenerator und Online-Board direkt das passende Set.
+
+### Anleitung und Karten-Board
+
 Die Anleitung zum Ausdrucken entsteht aus der Seite `site/anleitung/index.html`. Nach einer Änderung dort:
 
 ```bash
@@ -176,7 +192,7 @@ Die englischen Seiten unter `en/` stehen nicht im Repository. `scripts/bauen.sh`
 | Datei in `uebersetzung/en/` | Inhalt |
 |-----------------------------|--------|
 | `<seite>.json`, `gemeinsam.json` | Texte der Seiten, links Deutsch, rechts Englisch |
-| `karten.json`, `kartentypen.json` | Die 109 Karten und ihre Kategorien |
+| `karten.json`, `kartensets.json`, `kartentypen.json` | Die 109 Karten, die Kartensets für sechs Bereiche und die Kategorien |
 | `skripte.json` | Meldungen von Online-Board, Protokoll und Kartengenerator |
 | `karten-board.json` | Texte des gedruckten Boards |
 | `seiten.json` | Adressen, Sprungmarken und Dateinamen |
