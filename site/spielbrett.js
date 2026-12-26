@@ -1,7 +1,7 @@
 // Digitales Karten-Board (ki-toolkit-online/index.html)
 //
-// Fertige Karten kommen aus kartengenerator/karten-data.js, eigene schreibt man
-// im Dialog. Der Stand liegt im lokalen Speicher des Browsers, übertragen wird
+// Fertige Karten kommen aus karten-data.js und kartensets-data.js im Ordner
+// kartengenerator/, eigene schreibt man im Dialog. Der Stand liegt im lokalen Speicher des Browsers, übertragen wird
 // nichts. Auf breiten Bildschirmen liegen die Karten frei auf dem Board, auf
 // schmalen stehen sie in ihren Feldern untereinander.
 (function () {
@@ -33,6 +33,10 @@
     'physisch-output': 'Wie reagiert die KI in der echten Welt?',
   };
 
+  // Hat ein Kartenset für eine Kategorie keine Karten, gelten die aus dem Grundset.
+  const SETS = [{ id: '', name: 'Grundset', karten: typeof kartenData === 'undefined' ? [] : kartenData }]
+    .concat(typeof kartenSets === 'undefined' ? [] : kartenSets);
+
   const $ = function (id) { return document.getElementById(id); };
   const rahmen = brett.parentElement;
   const plaetze = Array.from(brett.querySelectorAll('[data-platz]'));
@@ -44,6 +48,7 @@
   let karten = [];
   let naechste = 1;
   let ebene = 5;
+  let kartenset = SETS[0];
 
   const platzMit = function (name) { return plaetze.find(function (p) { return p.dataset.platz === name; }); };
   const feldVon = function (platz) { return platzMit(platz).closest('[data-ziel]'); };
@@ -52,7 +57,7 @@
   /* === Stand === */
 
   function stand() {
-    return { karten: karten.map(function (k) { return Object.assign({}, k); }), redesign: notizen.redesign.value, pitch: notizen.pitch.value };
+    return { karten: karten.map(function (k) { return Object.assign({}, k); }), set: kartenset.id, redesign: notizen.redesign.value, pitch: notizen.pitch.value };
   }
 
   // Der Speicher kann alt oder beschädigt sein. Übernommen wird nur, was passt.
@@ -67,6 +72,7 @@
         platz: k.platz, x: liegt ? k.x : null, y: liegt ? k.y : null,
       };
     });
+    if (daten) kartenset = SETS.find(function (s) { return s.id === daten.set; }) || SETS[0];
     Object.keys(notizen).forEach(function (n) {
       notizen[n].value = daten && typeof daten[n] === 'string' ? daten[n] : '';
     });
@@ -386,22 +392,38 @@
     dialog.scrollTop = 0;
   }
 
+  function ausSet(set, typ) {
+    return set.karten.filter(function (k) { return k.set === TYPEN[typ].set; });
+  }
   function fertige(typ, platz) {
-    if (typeof kartenData === 'undefined' || !TYPEN[typ].set) return [];
-    return kartenData.filter(function (k) {
-      if (k.set !== TYPEN[typ].set) return false;
+    const eigene = ausSet(kartenset, typ);
+    return (eigene.length ? eigene : ausSet(SETS[0], typ)).filter(function (k) {
       return !FRAGE_AM_PLATZ[platz] || /Output/.test(k.titel) === (platz === 'physisch-output');
     });
   }
 
+  SETS.forEach(function (s) { $('brett-set').append(new Option(s.name, s.id)); });
+
   function zeigeWahl(typ, platz, karte) {
     amPlatz = platz || null;
     ersetzt = karte || null;
-    const auswahl = fertige(typ, platz);
-    if (!auswahl.length) { zeigeForm(typ, platz, karte); return; }
+    if (!fertige(typ, platz).length) { zeigeForm(typ, platz, karte); return; }
+    const auswahlSet = $('brett-set');
+    $('brett-set-zeile').hidden = !SETS.slice(1).some(function (s) { return ausSet(s, typ).length; });
+    auswahlSet.value = kartenset.id;
+    auswahlSet.onchange = function () {
+      kartenset = SETS[auswahlSet.selectedIndex];
+      speichere();
+      zeigeKarten(typ, platz, karte);
+    };
+    zeigeKarten(typ, platz, karte);
+    zeige('wahl', TYPEN[typ].name + ' wählen', FRAGE_AM_PLATZ[platz] || TYPEN[typ].frage);
+  }
+
+  function zeigeKarten(typ, platz, karte) {
     const liste = $('brett-karten');
     liste.textContent = '';
-    auswahl.forEach(function (k) {
+    fertige(typ, platz).forEach(function (k) {
       const liegt = karten.some(function (v) { return v.typ === typ && v.titel === k.titel; });
       const knopf = element('button', 'wahl-karte ' + typ);
       knopf.disabled = liegt;
@@ -414,7 +436,6 @@
     eigene.append(element('span', 'wahl-titel', 'Eigene Karte schreiben'), element('span', 'wahl-text', 'Wenn keine der Karten passt.'));
     eigene.addEventListener('click', function () { zeigeForm(typ, platz, karte); });
     liste.append(eigene);
-    zeige('wahl', TYPEN[typ].name + ' wählen', FRAGE_AM_PLATZ[platz] || TYPEN[typ].frage);
   }
 
   function zeigeForm(typ, platz, karte, mitText) {
@@ -482,7 +503,9 @@
   // eigenen und angepassten auch die Beschreibung.
   function inhalt() {
     const zeile = function (k) {
-      const fertig = fertige(k.typ).some(function (v) { return v.titel === k.titel && v.beschreibung === k.text; });
+      const fertig = SETS.some(function (s) {
+        return ausSet(s, k.typ).some(function (v) { return v.titel === k.titel && v.beschreibung === k.text; });
+      });
       return k.text && !fertig ? k.titel + ': ' + k.text : k.titel;
     };
     const liste = function (typ) {
@@ -547,6 +570,9 @@
 
   Object.keys(notizen).forEach(function (n) { notizen[n].addEventListener('input', function () { vergiss(); speichere(); }); });
   lade();
+  // Die Download-Seite verweist mit ?set=… auf ein Kartenset.
+  const gewuenscht = new URLSearchParams(location.search).get('set');
+  kartenset = SETS.find(function (s) { return s.id === gewuenscht; }) || kartenset;
   // Vor dem ersten Zeichnen müssen die Schriften da sein, sonst verschätzt sich
   // die Schriftgröße der Kartentexte.
   zeichne();

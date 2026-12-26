@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download – KI-Toolkit</title>
-  <meta name="description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board und 109 Karten. Lizenz: CC BY 4.0.">
+  <meta name="description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board, 109 Karten und Kartensets für sechs Bereiche. Lizenz: CC BY 4.0.">
   <meta property="og:title" content="Download – KI-Toolkit">
-  <meta property="og:description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board und 109 Karten. Lizenz: CC BY 4.0.">
+  <meta property="og:description" content="Alles für einen Workshop mit dem KI-Toolkit kostenlos herunterladen: Anleitung, Karten-Board, 109 Karten und Kartensets für sechs Bereiche. Lizenz: CC BY 4.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/download/">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -62,6 +62,26 @@
     .weiter a, .dateien a { font-weight: 600; text-decoration: underline; }
     .dazu { margin-top: 40px; }
 
+    /* Kartensets */
+    .sets .mitte { max-width: 760px; margin-inline: auto; }
+    .sets .mitte p { text-wrap: balance; }
+    .sets .art { margin-top: 6px; }
+    .set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; padding: 0; list-style: none; }
+    .set-grid > li { padding: 24px 20px 22px; border: 3px solid var(--black); border-radius: 20px; background: var(--white); box-shadow: var(--shadow-sm); text-align: center; }
+    .set-grid .btn { margin-top: 20px; }
+    .set-grid .weiter { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 14px; font-size: 16px; }
+    .set-grid .zeile { flex-basis: 100%; }
+    /* Drei übereinandergelegte Karten: Szenario, Persona, Mission */
+    .stoss { height: 134px; margin-top: 18px; padding: 0 14px; overflow: hidden; list-style: none; }
+    .stoss li {
+      height: 56px; padding: 9px 14px 0; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px var(--white);
+      font: 700 16px/1.3 'Aleo', Georgia, serif; text-align: left; white-space: nowrap;
+    }
+    .stoss li + li { position: relative; margin-top: -12px; }
+    .stoss li:nth-child(1) { background: #4B4697; color: var(--white); }
+    .stoss li:nth-child(2) { background: #FCC145; color: var(--dark); }
+    .stoss li:nth-child(3) { background: #E52525; color: var(--white); }
+
     /* Druckhinweise und weitere Dateien */
     .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 59px; align-items: start; }
     .zwei h2 { font-size: 30px; margin-bottom: 16px; }
@@ -74,9 +94,6 @@
     .zwei .box { height: 100%; margin: 0; }
     .zwei .box + .box { margin: 0; }
     .zwei .btn { margin-top: 8px; }
-    .bereiche { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
-    .bereiche li { padding: 2px 12px; border: 2px dashed #767676; border-radius: 20px; font-size: 16px; }
-    .bereiche-titel { margin-top: 64px; font-weight: 700; }
 
     .rights { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; margin-top: 32px; }
     .rights img { width: 120px; margin: 0 auto; }
@@ -84,6 +101,9 @@
     .rights a { font-weight: 500; text-decoration: underline; }
     .rights p + p { margin-top: 10px; }
 
+    @media (max-width: 1180px) {
+      .set-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; }
+    }
     @media (max-width: 980px) {
       .zwei { grid-template-columns: 1fr; }
       .stapel { height: 236px; }
@@ -118,6 +138,9 @@
       .paar .hinten { left: 10px; }
     }
     @media (max-width: 370px) {
+      .set-grid > li { padding-inline: 12px; }
+      .stoss { padding: 0; }
+      .stoss li { padding-inline: 10px; }
       .stapel { height: 190px; transform: scale(.8); transform-origin: 50% 0; }
     }
   </style>
@@ -137,8 +160,6 @@
         <ul class="nav-links" id="navLinks" role="list">
           <li><a href="../methode/">Methode</a></li>
           <li><a href="../anleitung/">Anleitung</a></li>
-          <li><a href="../ki-toolkit-online/">Online-Board</a></li>
-          <li><a href="../kartengenerator/">Kartengenerator</a></li>
           <li><a href="../workshop/">Workshop</a></li>
           <li><a href="../ueber/">Über</a></li>
           <li><a href="../download/">Download</a></li>
@@ -226,7 +247,79 @@
       </div>
     </section>
 
-    <section class="gray">
+    <section class="sets gray" id="kartensets">
+      <div class="container-wide">
+        <div class="mitte">
+          <h2>Kartensets für sechs Bereiche</h2>
+          <p>Statt der 109&nbsp;Karten: 45&nbsp;Karten aus Ihrem Bereich, dazu KI-Lernziel und Interaktion aus dem Grundset.</p>
+          <p class="art">PDF, 23 Seiten A4, beidseitig. Sie haben das Grundset schon gedruckt? Dann reichen die Seiten 1 bis 10.</p>
+        </div>
+        <ul class="set-grid" role="list">
+          <li>
+            <h3 id="set-verwaltung">Öffentliche Verwaltung</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Bürgerbüro</li>
+              <li>Die alleinerziehende Mutter</li>
+              <li>Schneller entscheiden</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Verwaltung.pdf" class="btn" download aria-describedby="set-verwaltung">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Verwaltung_farbschonend.pdf" download aria-describedby="set-verwaltung">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=verwaltung#vorlagen" aria-describedby="set-verwaltung">Karten ansehen</a> <a href="../ki-toolkit-online/?set=verwaltung#spielbrett" aria-describedby="set-verwaltung">Online nutzen</a></p>
+          </li>
+          <li>
+            <h3 id="set-zivilgesellschaft">Zivilgesellschaft</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Kampagnen &amp; Protest</li>
+              <li>Der Vorstand im Ehrenamt</li>
+              <li>Neue Freiwillige gewinnen</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Zivilgesellschaft.pdf" class="btn" download aria-describedby="set-zivilgesellschaft">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Zivilgesellschaft_farbschonend.pdf" download aria-describedby="set-zivilgesellschaft">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=zivilgesellschaft#vorlagen" aria-describedby="set-zivilgesellschaft">Karten ansehen</a> <a href="../ki-toolkit-online/?set=zivilgesellschaft#spielbrett" aria-describedby="set-zivilgesellschaft">Online nutzen</a></p>
+          </li>
+          <li>
+            <h3 id="set-unternehmen">Unternehmen</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Handwerk &amp; Baustelle</li>
+              <li>Die Betriebsrätin</li>
+              <li>Erfahrung weitergeben</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Unternehmen.pdf" class="btn" download aria-describedby="set-unternehmen">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Unternehmen_farbschonend.pdf" download aria-describedby="set-unternehmen">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=unternehmen#vorlagen" aria-describedby="set-unternehmen">Karten ansehen</a> <a href="../ki-toolkit-online/?set=unternehmen#spielbrett" aria-describedby="set-unternehmen">Online nutzen</a></p>
+          </li>
+          <li>
+            <h3 id="set-aeltere">Ältere Menschen</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Leben mit Demenz</li>
+              <li>Die Pflegekraft im Nachtdienst</li>
+              <li>Vor Betrug schützen</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Aeltere-Menschen.pdf" class="btn" download aria-describedby="set-aeltere">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Aeltere-Menschen_farbschonend.pdf" download aria-describedby="set-aeltere">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=aeltere#vorlagen" aria-describedby="set-aeltere">Karten ansehen</a> <a href="../ki-toolkit-online/?set=aeltere#spielbrett" aria-describedby="set-aeltere">Online nutzen</a></p>
+          </li>
+          <li>
+            <h3 id="set-schule">Schule</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Pausenhof &amp; Klassenchat</li>
+              <li>Der Vater im Schichtdienst</li>
+              <li>KI durchschauen</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Schule.pdf" class="btn" download aria-describedby="set-schule">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Schule_farbschonend.pdf" download aria-describedby="set-schule">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=schule#vorlagen" aria-describedby="set-schule">Karten ansehen</a> <a href="../ki-toolkit-online/?set=schule#spielbrett" aria-describedby="set-schule">Online nutzen</a></p>
+          </li>
+          <li>
+            <h3 id="set-erwachsenenbildung">Erwachsenenbildung</h3>
+            <ul class="stoss" aria-label="Beispiele">
+              <li>Abschluss nachholen</li>
+              <li>Die Personalentwicklerin</li>
+              <li>Mut zum Lernen machen</li>
+            </ul>
+            <a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Erwachsenenbildung.pdf" class="btn" download aria-describedby="set-erwachsenenbildung">Set herunterladen</a>
+            <p class="weiter"><span class="zeile"><a href="../pdf/kartensets/KI-Toolkit.de_Kartenset_Erwachsenenbildung_farbschonend.pdf" download aria-describedby="set-erwachsenenbildung">Mit weißen Rückseiten</a></span> <a href="../kartengenerator/?set=erwachsenenbildung#vorlagen" aria-describedby="set-erwachsenenbildung">Karten ansehen</a> <a href="../ki-toolkit-online/?set=erwachsenenbildung#spielbrett" aria-describedby="set-erwachsenenbildung">Online nutzen</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
       <div class="container-wide zwei">
         <div>
           <h2>So drucken Sie die Karten</h2>
@@ -248,33 +341,22 @@
       </div>
     </section>
 
-    <section>
+    <section class="gray">
       <div class="container-wide zwei">
         <div class="box">
           <h2>Online statt auf Papier</h2>
-          <p>Auf dem Online-Board wählen Sie dieselben 109 Karten direkt im Browser.</p>
+          <p>Auf dem Online-Board wählen Sie dieselben Karten direkt im Browser.</p>
           <a href="../ki-toolkit-online/" class="btn">Online ausprobieren</a>
         </div>
         <div class="box">
-          <h2>Karten für Ihren Bereich</h2>
-          <p>Mit dem Kartengenerator gestalten Sie eigene Karten und laden sie als PDF herunter.</p>
-          <a href="../kartengenerator/" class="btn">Eigene Karten gestalten</a>
+          <h2>Eigene Karten</h2>
+          <p>Ihnen fehlt etwas? Mit dem Kartengenerator gestalten Sie eigene Karten und laden sie als PDF herunter.</p>
+          <a href="../kartengenerator/" class="btn">Zum Kartengenerator</a>
         </div>
-      </div>
-      <div class="container-wide">
-        <p class="mitte bereiche-titel" id="bereiche">Fertige Kartensets sind in Arbeit für:</p>
-        <ul class="bereiche" aria-labelledby="bereiche">
-          <li>Öffentliche Verwaltung</li>
-          <li>Zivilgesellschaft</li>
-          <li>Unternehmen</li>
-          <li>Ältere Menschen</li>
-          <li>Schule</li>
-          <li>Erwachsenenbildung</li>
-        </ul>
       </div>
     </section>
 
-    <section class="gray">
+    <section>
       <div class="container">
         <h2 class="mitte">Nutzungsrechte</h2>
         <div class="rights">

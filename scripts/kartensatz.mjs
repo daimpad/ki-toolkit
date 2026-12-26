@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Setzt den druckfertigen Kartensatz aus kartengenerator/karten-data.js.
 //
-//     node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [en]
+//     node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [set=<id>] [en]
 //
 // Ohne weitere Angabe entstehen nur die Vorderseiten. Mit „vollfarbe“ oder
 // „farbschonend“ folgt auf jedes Blatt die passende Rückseite, zum beidseitigen
 // Druck über die lange Kante. Mit „motive“ enthält das PDF nur die acht
-// Rückseiten, je eine Seite in Kartengröße. „en“ setzt alles auf Englisch, mit
-// den Texten aus uebersetzung/en/.
+// Rückseiten, je eine Seite in Kartengröße. Mit „set=schule“ entsteht das
+// Kartenset aus kartensets-data.js: zuerst die Karten für den Bereich, danach
+// KI-Lernziel und Interaktion aus dem Grundset. „en“ setzt alles auf Englisch,
+// mit den Texten aus uebersetzung/en/.
 //
 // Maße, Schriften und Aufbau folgen der ersten Auflage: neun Karten je
 // A4-Blatt, jede 63 x 88 mm. Farben und Texte kommen aus dem Kartengenerator,
@@ -26,11 +28,12 @@ import { createRequire } from 'node:module';
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [ausgabe, ...angaben] = process.argv.slice(2);
 if (!ausgabe) {
-  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [en]');
+  console.error('Aufruf: node scripts/kartensatz.mjs <ausgabe.pdf> [vollfarbe|farbschonend] [motive] [set=<id>] [en]');
   process.exit(1);
 }
 const en = angaben.includes('en');
 const motive = angaben.includes('motive');
+const bereich = angaben.find((a) => a.startsWith('set='))?.slice(4);
 
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), 'utf8');
 
@@ -41,7 +44,7 @@ const ausGenerator = (name) =>
 const farben = ausGenerator('SET_COLORS');
 const RUECKSEITEN = ausGenerator('RUECKSEITEN');
 
-const art = angaben.find((a) => !['en', 'motive'].includes(a));
+const art = angaben.find((a) => !['en', 'motive'].includes(a) && !a.startsWith('set='));
 if ((art && !RUECKSEITEN[art]) || (motive && !art)) {
   console.error(`Unbekannte Rückseite: ${art}`);
   process.exit(1);
@@ -49,7 +52,7 @@ if ((art && !RUECKSEITEN[art]) || (motive && !art)) {
 
 // Auf Deutsch bleibt jeder Text, wie er ist. Fehlt eine englische Karte, bricht
 // das Skript ab.
-const englisch = en ? { ...JSON.parse(lies('uebersetzung/en/karten.json')), ...JSON.parse(lies('uebersetzung/en/kartentypen.json')) } : null;
+const englisch = en ? Object.assign({}, ...['karten', 'kartensets', 'kartentypen'].map((n) => JSON.parse(lies(`uebersetzung/en/${n}.json`)))) : null;
 const uebersetzt = (s) => {
   if (!en) return s;
   if (!englisch[s]) throw new Error(`Englischer Text fehlt: ${s}`);
@@ -82,7 +85,23 @@ const zeichnung = (nr) => {
   return `../${en && fs.existsSync(path.join(WURZEL, eigene)) ? eigene : `svg/Zeichenflaeche-${nr}.svg`}`;
 };
 
-const karten = vm.runInNewContext(`${lies('kartengenerator/karten-data.js')}\n;kartenData`);
+let karten = vm.runInNewContext(`${lies('kartengenerator/karten-data.js')}\n;kartenData`);
+let reihenfolge = Object.keys(farben);
+let bereichsname = '';
+let eigene = [];
+if (bereich) {
+  const sets = vm.runInNewContext(`${lies('kartengenerator/kartensets-data.js')}\n;kartenSets`);
+  const gewaehlt = sets.find((s) => s.id === bereich);
+  if (!gewaehlt) {
+    console.error(`Unbekanntes Kartenset: ${bereich}. Es gibt: ${sets.map((s) => s.id).join(', ')}`);
+    process.exit(1);
+  }
+  // Wer das Grundset schon hat, druckt nur den Anfang.
+  eigene = reihenfolge.filter((typ) => gewaehlt.karten.some((k) => k.set === typ));
+  karten = [...gewaehlt.karten, ...karten.filter((k) => !eigene.includes(k.set))];
+  reihenfolge = [...eigene, ...reihenfolge.filter((typ) => !eigene.includes(typ))];
+  bereichsname = uebersetzt(gewaehlt.name);
+}
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const kontrast = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -137,7 +156,7 @@ const beschneiden = (pdf) => {
 const zahlen = [];
 const blaetter = [];
 let vorn = 0;
-for (const set of Object.keys(farben)) {
+for (const set of reihenfolge) {
   if (motive) {
     zahlen.push([set, karten.filter((k) => k.set === set).length]);
     blaetter.push(`<section>${rueckseite(set, ECKE, 100 - ECKE - 88)}</section>`);
@@ -148,7 +167,7 @@ for (const set of Object.keys(farben)) {
   const n = Math.ceil(satz.length / 9);
   for (let b = 0; b < n; b++) {
     blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map(karte).join('')}
-      <footer>KI-Toolkit · ${esc(uebersetzt(set))} · ${TEXTE.blatt(b + 1, n)} · ki-toolkit.de · CC BY 4.0, Damian Paderta</footer></section>`);
+      <footer>KI-Toolkit${eigene.includes(set) ? ` · ${esc(bereichsname)}` : ''} · ${esc(uebersetzt(set))} · ${TEXTE.blatt(b + 1, n)} · ki-toolkit.de · CC BY 4.0, Damian Paderta</footer></section>`);
     vorn += 1;
     if (art) blaetter.push(`<section>${satz.slice(b * 9, b * 9 + 9).map((_, i) => rueckseiteAufBlatt(set, i)).join('')}</section>`);
   }
@@ -160,7 +179,7 @@ if (zahlen.reduce((s, [, n]) => s + n, 0) !== karten.length) {
 
 const mit = lies('site/lizenz-tiles.txt').trim();
 if (!motive) blaetter.push(`<section class="impressum">
-  <h1>${TEXTE.ueberschrift}</h1>
+  <h1>${TEXTE.ueberschrift}${bereich ? `: ${esc(bereichsname)}` : ''}</h1>
   <p>${TEXTE.anzahl(karten.length, zahlen.length)}${zahlen.map(([s, n]) => `${esc(uebersetzt(s))} ${n}`).join(', ')}.</p>
   <h3>${TEXTE.lizenz}</h3>
   <p>${TEXTE.lizenztext}</p>
@@ -169,7 +188,7 @@ if (!motive) blaetter.push(`<section class="impressum">
   <pre>${esc(mit)}</pre>
 </section>`);
 
-const html = `<!DOCTYPE html><html lang="${TEXTE.sprache}"><head><meta charset="utf-8"><title>${TEXTE.titel}</title><style>
+const html = `<!DOCTYPE html><html lang="${TEXTE.sprache}"><head><meta charset="utf-8"><title>${TEXTE.titel}${bereich ? `: ${esc(bereichsname)}` : ''}</title><style>
   @font-face { font-family: 'Albert Sans'; font-weight: 400 700; src: url('../site/fonts/Albert-Sans-normal.woff2'); }
   @font-face { font-family: 'Aleo'; font-weight: 400 700; src: url('../site/fonts/Aleo-normal.woff2'); }
   @page { size: ${motive ? '80mm 100mm' : '210mm 297mm'}; margin: 0; }
