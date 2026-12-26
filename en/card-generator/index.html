@@ -35,8 +35,6 @@
         <ul class="nav-links" id="navLinks" role="list">
           <li><a href="../method/">Method</a></li>
           <li><a href="../guide/">Guide</a></li>
-          <li><a href="../online-board/">Online Board</a></li>
-          <li><a href="./">Card Generator</a></li>
           <li><a href="../workshop/">Workshop</a></li>
           <li><a href="../about/">About</a></li>
           <li><a href="../download/">Download</a></li>
@@ -119,6 +117,7 @@
       <div class="container-wide">
         <h2>Ready-made cards as templates</h2>
         <p>Choose a card. You can then change its title and description.</p>
+        <p class="set-wahl"><label for="browse-set">Card set</label> <select id="browse-set"></select></p>
         <div class="filter" id="browse-filter" role="group" aria-label="Card type of the templates"></div>
         <ul class="vorlagen-karten" id="browse-grid" role="list"></ul>
       </div>
@@ -166,6 +165,7 @@
   <div id="print-layout"></div>
 
   <script src="karten-data.js"></script>
+  <script src="kartensets-data.js"></script>
   <script>
     // --- Mobile Nav ---
     (function () {
@@ -566,6 +566,21 @@
   const ALLE = 'All';
   let filter = typen[0];
 
+  // Ein Kartenset ersetzt im Grundset die Kategorien, für die es eigene Karten hat.
+  const GRUNDSET = { id: '', name: 'Base set', karten: kartenData };
+  const sets = [GRUNDSET].concat(typeof kartenSets === 'undefined' ? [] : kartenSets.map(s => (
+    { id: s.id, name: s.name, karten: s.karten.concat(kartenData.filter(k => !s.karten.some(e => e.set === k.set))) }
+  )));
+  const gewuenscht = new URLSearchParams(location.search).get('set');
+  let vorlagen = (sets.find(s => s.id === gewuenscht) || GRUNDSET).karten;
+
+  $('browse-set').innerHTML = sets.map(s =>
+    `<option value="${esc(s.id)}"${s.karten === vorlagen ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+  $('browse-set').addEventListener('change', e => {
+    vorlagen = sets.find(s => s.id === e.target.value).karten;
+    zeichneVorlagen();
+  });
+
   $('browse-filter').innerHTML = [...typen, ALLE].map(t =>
     `<button class="btn btn-sm" type="button" data-filter="${esc(t)}">${esc(t)}</button>`).join('');
 
@@ -575,7 +590,7 @@
       b.setAttribute('aria-pressed', an);
       b.classList.toggle('btn-outline', !an);
     });
-    $('browse-grid').innerHTML = kartenData.map((k, i) => {
+    $('browse-grid').innerHTML = vorlagen.map((k, i) => {
       if (filter !== ALLE && k.set !== filter) return '';
       const c = SET_COLORS[k.set];
       return `<li><button class="vorlage" type="button" data-i="${i}" style="--k:${c};--s:${titelFarbe(c)}">
@@ -598,7 +613,7 @@
     if (!darfVerwerfen()) return;
     // Eine Vorlage beginnt eine neue Karte.
     beendeArbeit(false);
-    const k = kartenData[b.dataset.i];
+    const k = vorlagen[b.dataset.i];
     insFormular(k);
     melde(`“${k.titel}” has been loaded as a template. You can now change the text.`);
     zeigeFormular();

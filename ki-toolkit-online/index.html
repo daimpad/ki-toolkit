@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Online-Board – KI-Toolkit</title>
-  <meta name="description" content="Das Karten-Board des KI-Toolkits im Browser: aus 109 Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
+  <meta name="description" content="Das Karten-Board des KI-Toolkits im Browser: Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
   <meta property="og:title" content="Online-Board – KI-Toolkit">
-  <meta property="og:description" content="Das Karten-Board des KI-Toolkits im Browser: aus 109 Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
+  <meta property="og:description" content="Das Karten-Board des KI-Toolkits im Browser: Karten wählen, eine KI-Idee entwickeln und als PDF speichern.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ki-toolkit.de/ki-toolkit-online/">
   <meta property="og:image" content="https://ki-toolkit.de/pics/og-image.png">
@@ -228,8 +228,6 @@
         <ul class="nav-links" id="navLinks" role="list">
           <li><a href="../methode/">Methode</a></li>
           <li><a href="../anleitung/">Anleitung</a></li>
-          <li><a href="../ki-toolkit-online/">Online-Board</a></li>
-          <li><a href="../kartengenerator/">Kartengenerator</a></li>
           <li><a href="../workshop/">Workshop</a></li>
           <li><a href="../ueber/">Über</a></li>
           <li><a href="../download/">Download</a></li>
@@ -270,7 +268,7 @@
 
     <section class="section-brett" id="spielbrett">
       <h2 class="nur-vorlesen">Karten-Board</h2>
-      <p class="brett-start">Klicken Sie auf ein gestricheltes Feld und wählen Sie eine der 109 Karten. Eine Karte auf dem Board öffnen Sie mit einem Klick. <span class="nur-breit">Zum Verschieben ziehen Sie sie an eine andere Stelle.</span></p>
+      <p class="brett-start">Klicken Sie auf ein gestricheltes Feld und wählen Sie eine Karte. Für sechs Bereiche, etwa Verwaltung oder Schule, gibt es eigene Kartensets. Eine Karte auf dem Board öffnen Sie mit einem Klick. <span class="nur-breit">Zum Verschieben ziehen Sie sie an eine andere Stelle.</span></p>
       <div class="brett-rahmen" tabindex="0" role="region" aria-label="Karten-Board, seitlich verschiebbar">
         <div class="brett" id="brett">
 
@@ -399,7 +397,10 @@
           </div>
           <p class="dialog-frage" id="brett-dialog-frage"></p>
 
-          <div id="brett-wahl"><div class="wahl-karten" id="brett-karten"></div></div>
+          <div id="brett-wahl">
+            <p class="wahl-set" id="brett-set-zeile"><label for="brett-set">Kartenset</label> <select id="brett-set"></select></p>
+            <div class="wahl-karten" id="brett-karten"></div>
+          </div>
 
           <form id="brett-form" hidden>
             <label for="brett-typ">Kategorie</label>
@@ -619,6 +620,7 @@
     })();
   </script>
   <script src="../kartengenerator/karten-data.js"></script>
+  <script src="../kartengenerator/kartensets-data.js"></script>
   <script src="../spielbrett.js"></script>
   <script src="../protokoll.js"></script>
 

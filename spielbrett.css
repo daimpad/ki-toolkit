@@ -330,6 +330,10 @@ main > section.section-brett { background: #e7e7e7; padding: 53px 0 40px; }
 .dialog-zu:hover { background: #fec144; color: #020000; }
 .dialog-frage { margin-bottom: 18px; font-size: 18px; }
 .dialog-frage:empty { display: none; }
+.wahl-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 18px; }
+.wahl-set label { font-weight: 700; }
+.wahl-set select { min-width: 240px; max-width: 100%; padding: 8px 12px; border: 2px solid #020000; border-radius: 8px; background: #fff; color: #111; font: 500 17px/1.4 'Albert Sans', Helvetica, Arial, sans-serif; }
+.wahl-set select:focus-visible { outline: 3px solid #020000; outline-offset: 2px; }
 .wahl-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
 .wahl-karte {
   display: flex;
