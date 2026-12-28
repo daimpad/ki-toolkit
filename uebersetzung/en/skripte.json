@@ -76,6 +76,7 @@
     "'Die Karte aus der Druckliste entfernen?'": "'Remove the card from the print list?'",
     "`Alle ${n} Karten aus der Druckliste entfernen?`": "`Remove all ${n} cards from the print list?`",
     "const ALLE = 'Alle'": "const ALLE = 'All'",
+    "<span>${karten.length} Karten</span>": "<span>${karten.length} cards</span>",
     "`„${k.titel}“ ist als Vorlage geladen. Sie können den Text jetzt ändern.`": "`“${k.titel}” has been loaded as a template. You can now change the text.`",
     "`Ihre Druckliste mit ${liste.length} ${liste.length === 1 ? 'Karte' : 'Karten'} ist noch da.`": "`Your print list with ${liste.length} ${liste.length === 1 ? 'card' : 'cards'} is still here.`"
   },
