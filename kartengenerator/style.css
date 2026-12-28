@@ -103,6 +103,9 @@
 }
 .set-wahl select:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
+.vorlagen-typ { margin: 40px 0 16px; font-size: 24px; }
+.vorlagen-typ:first-child { margin-top: 0; }
+.vorlagen-typ span { margin-left: 6px; font: 500 16px 'Albert Sans', Helvetica, Arial, sans-serif; }
 .vorlagen-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; list-style: none; }
 .vorlagen-karten li { display: flex; }
 .vorlage {
