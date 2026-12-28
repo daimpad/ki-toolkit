@@ -40,7 +40,7 @@
 }
 
 [hidden] { display: none !important; }
-.page-hero a { font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.kopf a { font-weight: 600; text-decoration: underline; white-space: nowrap; }
 
 /* GESTALTEN */
 .gestalten-grid { display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: start; }

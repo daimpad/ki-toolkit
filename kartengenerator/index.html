@@ -42,8 +42,8 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container">
+    <section class="kopf ruhig">
+      <div class="container-wide kopf-text">
         <h1>Kartengenerator</h1>
         <p>Eigene Karten gestalten, drucken oder als PDF speichern. <a href="../kartengenerator.html">So funktioniert es</a></p>
       </div>
@@ -223,7 +223,7 @@
   const $ = id => document.getElementById(id);
 
   if (typeof kartenData === 'undefined' || !kartenData.length) {
-    document.querySelector('.page-hero p').textContent = 'Die Kartendaten konnten nicht geladen werden. Bitte laden Sie die Seite neu.';
+    document.querySelector('.kopf p').textContent = 'Die Kartendaten konnten nicht geladen werden. Bitte laden Sie die Seite neu.';
     return;
   }
 
