@@ -76,42 +76,41 @@
 
   <main id="main-content" class="case">
 
-    <section class="page-hero case-hero">
-      <div class="container-wide">
-        <p class="case-path"><a href="../examples/">Examples</a> · Business</p>
-        <h1>AI quality control at Metalltechnik GmbH</h1>
-        <p>A medium-sized manufacturer wanted to use AI – but did not know how to brief providers. After three hours with the KI-Toolkit, it had an outline specification that directly changed the first provider’s pitch.</p>
+    <section class="kopf" style="--kopf: var(--blau)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text">
+          <p class="case-path"><a href="../examples/">Examples</a> · Business</p>
+          <h1>AI quality control at Metalltechnik GmbH</h1>
+          <p>A medium-sized manufacturer wanted to use AI – but did not know how to brief providers. After three hours with the KI-Toolkit, it had an outline specification that directly changed the first provider’s pitch.</p>
+        </div>
+        <img class="motiv" src="../../pics/Motiv-Ruecken.png" alt="" width="886" height="481">
       </div>
     </section>
 
     <section>
       <div class="container-wide">
-        <div class="case-start">
-          <img class="frame" src="../../pics/en/karten.jpg" alt="KI-Toolkit cards on the table" width="921" height="564">
-          <dl class="case-facts">
-            <div><dt>Participants</dt><dd>5</dd></div>
-            <div><dt>Workshop duration</dt><dd>3 hrs</dd></div>
-            <div><dt>Scenarios assessed</dt><dd>2</dd></div>
-            <div><dt>Draft specification</dt><dd>1</dd></div>
-          </dl>
+        <dl class="case-facts fakten">
+          <div><dt>Participants</dt><dd>5</dd></div>
+          <div><dt>Workshop duration</dt><dd>3 hrs</dd></div>
+          <div><dt>Scenarios assessed</dt><dd>2</dd></div>
+          <div><dt>Draft specification</dt><dd>1</dd></div>
+        </dl>
+        <div class="case-zeile">
+          <h2>Starting point</h2>
+          <div>
+            <p>Metalltechnik GmbH (fictional, approx. 80 employees, precision manufacturing) produces components for the automotive industry. Until then, quality control at the end of the line had been manual – a time-consuming process with an error rate that regularly led to complaints.</p>
+            <p>Three AI providers had already presented demos. The problem: <strong>the management could not compare the offers</strong>, because it was unclear which requirements should actually apply. What should the AI detect? Which error rate is acceptable? Who is responsible for misclassifications?</p>
+            <p>The workshop was meant to answer these questions in a structured way – in three hours, with five people from production, IT, quality assurance, purchasing and management.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="case-text">
-      <div class="container">
-
-        <div class="box">
-          <h2>Starting point</h2>
-          <p>Metalltechnik GmbH (fictional, approx. 80 employees, precision manufacturing) produces components for the automotive industry. Until then, quality control at the end of the line had been manual – a time-consuming process with an error rate that regularly led to complaints.</p>
-          <p>Three AI providers had already presented demos. The problem: <strong>the management could not compare the offers</strong>, because it was unclear which requirements should actually apply. What should the AI detect? Which error rate is acceptable? Who is responsible for misclassifications?</p>
-          <p>The workshop was meant to answer these questions in a structured way – in three hours, with five people from production, IT, quality assurance, purchasing and management.</p>
-        </div>
-
-        <div class="box">
-          <h2>Process</h2>
-          <p>As all participants came from the same company, the starting point was quickly clear. The group went straight to building scenarios: Which types of defect should the AI detect? What is an acceptable residual risk?</p>
-
+    <section class="case-vorgehen">
+      <div class="container-wide case-zeile">
+        <h2>Process</h2>
+        <p>As all participants came from the same company, the starting point was quickly clear. The group went straight to building scenarios: Which types of defect should the AI detect? What is an acceptable residual risk?</p>
+        <div class="case-karten">
           <h3>Card types used</h3>
           <ul class="case-cards" role="list">
             <li><img class="playcard" src="../../svg/en/Zeichenflaeche-11.svg" alt="" width="558" height="748" loading="lazy">Scenario</li>
@@ -119,7 +118,8 @@
             <li><img class="playcard" src="../../svg/en/Zeichenflaeche-18.svg" alt="" width="558" height="749" loading="lazy">Interaction II (physical)</li>
             <li><img class="playcard" src="../../svg/en/Zeichenflaeche-15.svg" alt="" width="558" height="752" loading="lazy">Reflection</li>
           </ul>
-
+        </div>
+        <div>
           <p>The <em>Data Source</em> cards brought an important insight: the company had hardly any structured image data of defects – random photos from production, but no systematically labelled data sets. This made it clear that any AI system would first need several months of training data before it could go live.</p>
 
           <figure class="case-quote">
@@ -131,11 +131,15 @@
 
           <p>The reflection focused on liability: if a faulty component passes the AI check and causes damage – who is responsible? For the purchasing department, this question was decisive when it later came to choosing a provider.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>Result</h2>
+    <section>
+      <div class="container-wide case-zeile">
+        <h2>Result</h2>
+        <div class="box kante" style="--c: var(--gruen)">
           <p>The storyboard at the end of the workshop contained not only a description of the AI system, but also an explicit list of conditions and limits. This became an <strong>outline specification</strong> that was sent directly to the three providers:</p>
-          <ul>
+          <ul class="haken">
             <li>Detection of defined defect classes (5 categories, listed in the specification)</li>
             <li>No more than 0.3% missed defects – above that, manual checks are required</li>
             <li>The AI does not decide on its own to stop the line – it only triggers an alarm</li>
@@ -144,22 +148,22 @@
           </ul>
           <p>Outcome: two of the three providers could not meet the requirements. The company chose the third – with a much leaner offer tailored precisely to the defined criteria.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>What others can learn from this</h2>
-          <ul>
-            <li>Define what the AI system is not meant to do, and its limits, before asking providers</li>
-            <li>Assess the availability of data realistically – this is often the most critical factor</li>
-            <li>Settle questions of liability before they become a problem</li>
-            <li>Involve production staff early – they know the practical constraints</li>
-          </ul>
-        </div>
-
+    <section class="flaeche case-lernen" style="--flaeche: var(--blau)">
+      <div class="container-wide">
+        <h2>What others can learn from this</h2>
+        <ul class="haken">
+          <li>Define what the AI system is not meant to do, and its limits, before asking providers</li>
+          <li>Assess the availability of data realistically – this is often the most critical factor</li>
+          <li>Settle questions of liability before they become a problem</li>
+          <li>Involve production staff early – they know the practical constraints</li>
+        </ul>
         <div class="btn-row case-nav">
           <a href="../examples-higher-education/" class="btn btn-outline">Previous example</a>
           <a href="../examples/" class="btn">All examples</a>
         </div>
-
       </div>
     </section>
 

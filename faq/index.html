@@ -133,19 +133,39 @@
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     main > section { background: var(--white); }
-    main > section.fragen { padding: 57px 0 66px; }
-    .fragen-box { background: var(--white); border: 3px solid var(--dark); border-radius: 10px; box-shadow: var(--shadow); padding: 21px 30px; }
-    .fragen summary { font-family: 'Aleo', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--black); padding: 30px 0; }
-    .fragen details > :not(summary) { line-height: 1.7; }
-    .fragen details > :last-child { margin-bottom: 30px; }
-    .fragen details[open] summary { padding-bottom: 12px; margin-bottom: 8px; }
+    main > section.fragen { padding: 80px 0; background: var(--gray); }
+    .kopf .motiv { width: 400px; justify-self: center; }
+    .kopf-text { align-self: center; }
 
+    /* Jede Frage eine Karte, der Pfeil in einer Kartenfarbe */
+    .fragen-box { display: grid; gap: 16px; padding-right: 5px; }
+    .fragen details { background: var(--white); border: 3px solid var(--black); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .fragen details:nth-child(4n+1) { --c: var(--yellow); }
+    .fragen details:nth-child(4n+2) { --c: var(--gruen); }
+    .fragen details:nth-child(4n+3) { --c: var(--rosa); }
+    .fragen details:nth-child(4n) { --c: var(--blau); }
+    .fragen summary { align-items: center; padding: 15px 16px 15px 24px; font-family: 'Aleo', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--black); }
+    .fragen summary svg { box-sizing: border-box; width: 40px; height: 40px; margin: 0; padding: 9px; background: var(--c); border: 3px solid var(--black); border-radius: 50%; stroke-width: 2.4; }
+    .fragen summary:hover { background: var(--gray); }
+    .fragen details[open] summary { background: var(--c); border-bottom: 3px solid var(--black); }
+    .fragen details[open] summary svg { background: var(--white); }
+    .fragen summary:focus-visible { outline-color: var(--black); outline-offset: -8px; border-radius: 12px; }
+    .fragen details > :not(summary) { margin-inline: 24px; line-height: 1.7; }
+    .fragen summary + * { margin-top: 20px; }
+    .fragen details > :last-child { margin-bottom: 24px; }
+
+    @media (max-width: 980px) {
+      .kopf .motiv { width: 320px; }
+    }
     @media (max-width: 767px) {
-      main > section.fragen { padding: 40px 0; }
-      .fragen-box { padding: 8px 18px; margin-right: 10px; }
-      .fragen summary { padding: 16px 0; }
-      .fragen details[open] summary { padding-bottom: 8px; }
-      .fragen details > :last-child { margin-bottom: 20px; }
+      main > section.fragen { padding: 48px 0; }
+      .kopf .motiv { width: 250px; }
+      .kopf-text { padding-bottom: 12px; }
+      .fragen-box { gap: 12px; }
+      .fragen summary { padding: 12px 12px 12px 16px; font-size: 18px; }
+      .fragen details > :not(summary) { margin-inline: 16px; }
+      .fragen summary + * { margin-top: 16px; }
+      .fragen details > :last-child { margin-bottom: 18px; }
     }
   </style>
 </head>
@@ -175,8 +195,11 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container-wide"><h1>FAQ</h1></div>
+    <section class="kopf hell-auf-dunkel" style="--kopf: var(--rot)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text"><h1>FAQ</h1></div>
+        <img class="motiv" src="../pics/Motiv-Meldung.png" alt="" width="927" height="796">
+      </div>
     </section>
 
     <section class="fragen">
@@ -241,7 +264,7 @@
       </div>
     </section>
 
-    <section class="try">
+    <section class="try gelb">
       <div class="container-wide">
         <h2>KI-Toolkit ausprobieren</h2>
         <div class="try-grid">
