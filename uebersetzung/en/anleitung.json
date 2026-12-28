@@ -73,5 +73,8 @@
   "Füllt das „Elevator Pitch“-Feld auf eurem Karten-Board aus. Nutzt die Vorlage. Stellt eure Idee dem Rest der Gruppe vor!": "Fill in the “Elevator Pitch” field on your Workshop Board. Use the template. Present your idea to the rest of the group!",
   "Vorlage": "Template",
   "Für <em>[Persona]</em> im Szenario <em>[Szenario]</em>, die <em>[Problem]</em> hat, schafft unsere Idee <em>[Mission]</em>, indem sie <em>[Datenquelle]</em> über ein <em>[Physischer Input]</em> aufnimmt.": "For <em>[Persona]</em> in the scenario <em>[Scenario]</em>, who has <em>[Problem]</em>, our idea creates <em>[Mission]</em> by capturing <em>[Data Source]</em> via <em>[Physical Input]</em>.",
-  "Die KI kann <em>[KI-Lernziel]</em> und gibt das Ergebnis als <em>[Digital/Physischer Output]</em> aus. Unser größtes ethisches Bedenken <em>[Reflexion]</em> lösen wir, indem wir <em>[Lösung]</em>.": "The AI can <em>[AI Capability]</em> and delivers the result as <em>[Digital/Physical Output]</em>. We address our biggest ethical concern <em>[Reflection]</em> by <em>[Solution]</em>."
+  "Die KI kann <em>[KI-Lernziel]</em> und gibt das Ergebnis als <em>[Digital/Physischer Output]</em> aus. Unser größtes ethisches Bedenken <em>[Reflexion]</em> lösen wir, indem wir <em>[Lösung]</em>.": "The AI can <em>[AI Capability]</em> and delivers the result as <em>[Digital/Physical Output]</em>. We address our biggest ethical concern <em>[Reflection]</em> by <em>[Solution]</em>.",
+  "10 Min.": "10 min",
+  "15 Min.": "15 min",
+  "20 Min.": "20 min"
 }
