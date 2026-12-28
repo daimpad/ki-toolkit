@@ -40,6 +40,13 @@
   --dark:      #262626;
   --gray:      #f0f0f0;
   --white:     #ffffff;
+  /* Farben der Kartentypen */
+  --violett:   #4b4697;
+  --rot:       #e52525;
+  --gruen:     #55b791;
+  --rosa:      #e49bc4;
+  --blau:      #63bae9;
+  --grau:      #818282;
   --max-w:     800px;
   --shadow:    10px 10px 0 0 #262626;
   --shadow-sm: 5px 5px 0 0 #262626;
@@ -164,7 +171,35 @@ main > section:nth-child(even) { background: var(--white); }
 .section-yellow .btn:not(.btn-outline):hover { background-color: var(--white); border-color: var(--white); color: var(--black) !important; }
 .section-yellow h2, .section-yellow h3, .section-yellow p { color: var(--black); }
 
+/* KOPF IN KARTENFARBE: Text links, Motiv rechts. Die Farbe reicht bis hinter die Menüleiste. */
+main > section.kopf { margin-top: -132px; padding: 192px 0 0; background: var(--kopf); overflow: hidden; }
+.kopf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 40px; align-items: end; }
+.kopf-text { padding-bottom: 72px; }
+.kopf-text > p { max-width: 460px; margin-top: 16px; font-size: 20px; color: var(--black); }
+.kopf.hell-auf-dunkel :is(h1, p, a) { color: var(--white); }
+.kopf-text > p { text-wrap: pretty; }
+:is(.kopf, .flaeche) a:not(.btn):focus-visible { outline-color: currentColor; }
+
+/* FARBFLÄCHEN */
+main > section.flaeche { background: var(--flaeche); }
+.kante { border-top: 0; overflow: hidden; }
+.kante::before { content: ''; display: block; height: 18px; margin: -30px -30px 26px; background: var(--c); border-top: 3px solid var(--black); border-bottom: 3px solid var(--black); }
+
+/* Porträt als Persona-Karte */
+.persona-karte {
+  width: 250px; padding: 26px 26px 20px; background: var(--yellow);
+  border: 3px solid var(--black); border-radius: 24px; box-shadow: var(--shadow); text-align: center;
+}
+.persona-karte img { width: 100%; border: 3px solid var(--black); border-radius: 50%; filter: saturate(0) brightness(114%) contrast(114%); }
+.persona-karte figcaption { margin-top: 16px; font: 700 21px/1.2 'Aleo', Georgia, serif; color: var(--black); }
+
 /* KI-TOOLKIT AUSPROBIEREN (Abschluss mehrerer Seiten) */
+main > section.try.gelb { background: var(--yellow); }
+.gelb .btn:not(.btn-black) { background: var(--white); border-color: var(--white); }
+.gelb .btn:not(.btn-black):hover { background: var(--black); border-color: var(--black); }
+.gelb .btn-black:hover { background: var(--white); border-color: var(--white); }
+.gelb .frame { background: var(--white); }
+.try.gelb h2 { text-align: left; }
 main > section.try { padding: 85px 0 115px; }
 .try h2 { text-align: center; margin-bottom: 36px; }
 .try-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 59px; align-items: start; }
@@ -242,6 +277,8 @@ main > section.try { padding: 85px 0 115px; }
   body { font-size: 17px; }
   h2 { font-size: 32px; }
   .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .kopf-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+  .kopf-text { padding-bottom: 48px; }
 }
 @media (max-width: 767px) {
   h1 { font-size: min(72px, 11vw); }
@@ -255,6 +292,11 @@ main > section.try { padding: 85px 0 115px; }
   .site-header { top: 0; padding: 8px 0; }
   .nav-wrap { min-height: 72px; padding: 0 6px 0 18px; margin-right: 6px; }
   .page-hero { padding: 40px 0 36px; }
+  main > section.kopf { margin-top: -88px; padding: 120px 0 0; }
+  .kopf-grid { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; }
+  .kopf-text { justify-self: stretch; padding-bottom: 28px; }
+  .kopf-text > p { font-size: 18px; }
+  .kante::before { margin: -20px -20px 20px; }
   .card, .box { padding: 20px; }
   .box { margin-right: 10px; }
   .box + .box { margin-top: 32px; }

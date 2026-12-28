@@ -21,21 +21,54 @@
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     main > section { background: var(--white); }
-    main > section.gray { background: var(--gray); padding-bottom: 91px; }
-    .gray .box:last-child { padding-bottom: 39px; }
-    .person-box { display: grid; grid-template-columns: 476px 218px; justify-content: space-between; align-items: start; padding-bottom: 40px; }
-    .person-box img { width: 100%; border-radius: 50%; filter: saturate(0) brightness(114%) contrast(114%); }
-    .box p + ul { margin-top: -1em; }
-    .box ul { padding-left: 1em; line-height: 1.25; }
+    main > section.gray { background: var(--gray); }
+    .kopf .kopf-grid { grid-template-columns: minmax(0, 1fr) 290px; gap: 80px; align-items: center; }
+    .kopf-text > p { max-width: 640px; font-size: 18px; }
+    .kopf-text h1 { font-size: min(72px, 6vw); margin-bottom: 24px; }
+    .kopf-text a { font-weight: 600; text-decoration: underline; }
+    .kopf .persona-karte { width: 280px; margin: 0 0 64px; transform: rotate(4deg); }
 
-    @media (max-width: 850px) {
-      .person-box { grid-template-columns: 2fr 1fr; gap: 28px; }
+    main .container-wide > h2 { margin-bottom: 36px; }
+    main .try h2 { margin-bottom: 36px; }
+    .grund { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .grund h3 { font-size: 34px; line-height: 1.2; margin-bottom: 18px; }
+    .grund p { font-size: 17px; }
+
+    /* Datenquelle + Fähigkeit der KI + Ausgabe = Idee */
+    .kombi { display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .kombi .playcard { flex: 0 1 130px; width: 130px; min-width: 0; border-radius: 15px; }
+    .kombi .playcard:first-child { transform: rotate(-4deg); }
+    .kombi .playcard:last-child { transform: rotate(4deg); }
+    .kombi i { flex: 0 0 26px; height: 26px; background: linear-gradient(var(--black) 0 0) center / 100% 5px no-repeat, linear-gradient(var(--black) 0 0) center / 5px 100% no-repeat; }
+
+    .vertrauen :is(h3, p, li) { color: var(--white); }
+    .vertrauen h3 { font-size: 40px; line-height: 1.2; margin-bottom: 20px; }
+    .vertrauen p { font-size: 18px; text-wrap: pretty; }
+    .vertrauen ul { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 5px 28px 0; list-style: none; }
+    .vertrauen li { position: relative; padding: 16px 18px 16px 54px; background: var(--white); color: var(--black); border: 3px solid var(--black); border-radius: 14px; box-shadow: var(--shadow-sm); font-weight: 600; }
+    .vertrauen li::before { content: ''; position: absolute; top: 17px; left: 24px; width: 9px; height: 17px; border: solid var(--gruen); border-width: 0 5px 5px 0; transform: rotate(42deg); }
+
+    @media (max-width: 980px) {
+      .kopf .kopf-grid { grid-template-columns: minmax(0, 1fr) 230px; gap: 36px; }
+      .kopf .persona-karte { width: 220px; }
+      .grund { gap: 36px; }
+      .grund h3 { font-size: 27px; }
+      .kombi { gap: 10px; }
+      .kombi .playcard { flex-basis: 92px; border-radius: 11px; }
+      .kombi i { flex-basis: 18px; height: 18px; }
+      .vertrauen h3 { font-size: 32px; }
     }
     @media (max-width: 767px) {
       main > section, main > section.gray { padding: 56px 0; }
-      .gray .box:last-child { padding-bottom: 20px; }
-      .person-box { grid-template-columns: 1fr; }
-      .person-box img { max-width: 256px; }
+      .kopf .kopf-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .kopf-text h1 { font-size: 9.4vw; margin-bottom: 16px; }
+      .kopf-text > p { font-size: 17px; }
+      .kopf .persona-karte { width: 220px; margin-bottom: 48px; }
+      .grund { grid-template-columns: 1fr; gap: 28px; }
+      .grund h3 { font-size: 24px; margin-bottom: 12px; }
+      .vertrauen h3 { font-size: 27px; }
+      .vertrauen p { font-size: 17px; }
+      .vertrauen ul { grid-template-columns: 1fr; gap: 14px; }
     }
   </style>
 </head>
@@ -64,54 +97,68 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container-wide"><h1>Über das KI-Toolkit</h1></div>
+    <section class="kopf" style="--kopf: var(--rosa)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text">
+          <h1>Über das KI-Toolkit</h1>
+          <p>Damian Paderta hat das KI-Toolkit entwickelt. Als <a href="https://nozilla.de/" target="_blank" rel="noopener">Digitalberater und Webgeograph</a> beschäftigt ihn, wie Technik, Gesellschaft und Organisationen zusammenspielen. Er hilft Organisationen, besser zusammenzuarbeiten und sich zu öffnen, und setzt auf <a href="https://openall.info/" target="_blank" rel="noopener">Offene Bildungsressourcen</a> (OER).</p>
+          <p>Sein Ziel ist eine Digitalisierung, die dem Gemeinwohl dient. Dazu gehört für ihn auch die Frage, wann KI sinnvoll und vertretbar ist und wann man besser auf sie verzichtet.</p>
+        </div>
+        <figure class="persona-karte">
+          <img src="../pics/Damian_Paderta.jpg" alt="Porträt von Damian Paderta" width="600" height="600">
+          <figcaption>Damian Paderta</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="person">
-      <div class="container">
-        <div class="box person-box">
+    <section>
+      <div class="container-wide">
+        <h2>Warum es das KI-Toolkit gibt</h2>
+
+        <div class="grund">
+          <img src="../pics/Gruppe_bunte_Karten.png" alt="" width="1000" height="780" loading="lazy">
           <div>
-            <p>Damian Paderta hat das KI-Toolkit entwickelt. Als <a href="https://nozilla.de/" target="_blank" rel="noopener">Digitalberater und Webgeograph</a> beschäftigt ihn, wie Technik, Gesellschaft und Organisationen zusammenspielen. Er hilft Organisationen, besser zusammenzuarbeiten und sich zu öffnen, und setzt auf <a href="https://openall.info/" target="_blank" rel="noopener">Offene Bildungsressourcen</a> (OER).</p>
-            <p>Sein Ziel ist eine Digitalisierung, die dem Gemeinwohl dient. Dazu gehört für ihn auch die Frage, wann KI sinnvoll und vertretbar ist und wann man besser auf sie verzichtet.</p>
+            <h3>Wer betroffen ist, soll mitgestalten</h3>
+            <p>KI zieht in Verwaltungen, Schulen und Unternehmen ein. Viele Strategien betonen, wie wichtig Beteiligung ist. Trotzdem bleiben Bürger:innen, Beschäftigte und Betroffene oft außen vor. Sie lernen höchstens, ein fertiges System zu bedienen.</p>
+            <p>Partizipatives Design heißt: Wer eine Technik später nutzt oder von ihr betroffen ist, gestaltet sie gleichberechtigt mit, und zwar von der ersten Idee an.</p>
+            <p>Dafür muss niemand wissen, wie maschinelles Lernen funktioniert. Gefragt ist etwas anderes: Wissen über den Alltag, in dem die Technik bestehen muss.</p>
           </div>
-          <img src="../pics/Damian_Paderta.jpg" alt="Porträt von Damian Paderta" width="600" height="600">
         </div>
       </div>
     </section>
 
     <section class="gray">
-      <div class="container">
-        <h2 class="page-title">Warum es das KI-Toolkit gibt</h2>
-
-        <div class="box">
-          <h3>Wer betroffen ist, soll mitgestalten</h3>
-          <p>KI zieht in Verwaltungen, Schulen und Unternehmen ein. Viele Strategien betonen, wie wichtig Beteiligung ist. Trotzdem bleiben Bürger:innen, Beschäftigte und Betroffene oft außen vor. Sie lernen höchstens, ein fertiges System zu bedienen.</p>
-          <p>Partizipatives Design heißt: Wer eine Technik später nutzt oder von ihr betroffen ist, gestaltet sie gleichberechtigt mit, und zwar von der ersten Idee an.</p>
-          <p>Dafür muss niemand wissen, wie maschinelles Lernen funktioniert. Gefragt ist etwas anderes: Wissen über den Alltag, in dem die Technik bestehen muss.</p>
-        </div>
-
-        <div class="box">
-          <h3>Vom Problem ausgehen, nicht von der Technik</h3>
-          <p>Viele Abläufe in Verwaltung, Bildung und Zivilgesellschaft lassen sich mit KI verbessern. Das gelingt nur, wenn am Anfang ein echtes Problem steht. Für diese frühe Phase gibt es bisher wenige Methoden, vor allem für Menschen ohne technischen Hintergrund.</p>
-          <p>Hier setzt das KI-Toolkit an. Mit Karten verbindet ein Team Datenquellen, Fähigkeiten der KI und Formen der Ausgabe zu einer Idee. Danach prüft es, ob sie fair und nachvollziehbar ist und die Daten schützt.</p>
-        </div>
-
-        <div class="box">
-          <h3>Vertrauen lässt sich nicht nachrüsten</h3>
-          <p>Ein gutes Modell allein macht noch kein gutes Projekt. Menschen vertrauen einem System, wenn es</p>
-          <ul>
-            <li>ihnen die Arbeit wirklich erleichtert,</li>
-            <li>zu ihrem Alltag passt,</li>
-            <li>nachvollziehbar entscheidet</li>
-            <li>und niemanden benachteiligt.</li>
-          </ul>
-          <p>Das KI-Toolkit bringt diese Fragen auf den Tisch, solange sich die Antworten noch umsetzen lassen. Ohne technische Details und ohne jedem Hype zu folgen.</p>
+      <div class="container-wide">
+        <div class="grund">
+          <div>
+            <h3>Vom Problem ausgehen, nicht von der Technik</h3>
+            <p>Viele Abläufe in Verwaltung, Bildung und Zivilgesellschaft lassen sich mit KI verbessern. Das gelingt nur, wenn am Anfang ein echtes Problem steht. Für diese frühe Phase gibt es bisher wenige Methoden, vor allem für Menschen ohne technischen Hintergrund.</p>
+            <p>Hier setzt das KI-Toolkit an. Mit Karten verbindet ein Team Datenquellen, Fähigkeiten der KI und Formen der Ausgabe zu einer Idee. Danach prüft es, ob sie fair und nachvollziehbar ist und die Daten schützt.</p>
+          </div>
+          <div class="kombi">
+            <img class="playcard" src="../svg/Zeichenflaeche-13.svg" alt="" width="560.5" height="748.44" loading="lazy"><i></i>
+            <img class="playcard" src="../svg/Zeichenflaeche-17.svg" alt="" width="560.07" height="749.43" loading="lazy"><i></i>
+            <img class="playcard" src="../svg/Zeichenflaeche-14.svg" alt="" width="560.16" height="752.3" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="try">
+    <section class="flaeche vertrauen" style="--flaeche: var(--violett)">
+      <div class="container">
+        <h3>Vertrauen lässt sich nicht nachrüsten</h3>
+        <p>Ein gutes Modell allein macht noch kein gutes Projekt. Menschen vertrauen einem System, wenn es</p>
+        <ul>
+          <li>ihnen die Arbeit wirklich erleichtert,</li>
+          <li>zu ihrem Alltag passt,</li>
+          <li>nachvollziehbar entscheidet</li>
+          <li>und niemanden benachteiligt.</li>
+        </ul>
+        <p>Das KI-Toolkit bringt diese Fragen auf den Tisch, solange sich die Antworten noch umsetzen lassen. Ohne technische Details und ohne jedem Hype zu folgen.</p>
+      </div>
+    </section>
+
+    <section class="try gelb">
       <div class="container-wide">
         <h2>KI-Toolkit ausprobieren</h2>
         <div class="try-grid">
