@@ -23,10 +23,9 @@
     main > section { background: var(--white); padding: 80px 0; }
     main > section.gray { background: var(--gray); }
     main > section.flaeche { background: var(--flaeche); }
-    main h2 { font-size: 36px; }
-    .mitte { text-align: center; }
-    .mitte + .dl-grid { margin-top: 48px; }
-    .mitte h2 { margin-bottom: 8px; }
+    .alles h2 { font-size: 36px; }
+    .vorspann + .dl-grid { margin-top: 48px; }
+    .vorspann h2 { margin-bottom: 12px; }
     .art { font-size: 16px; }
     .fest { white-space: nowrap; }
 
@@ -36,7 +35,7 @@
     .hinten { object-position: 100% 0; }
 
     /* Alles in einer Datei, im Kopf der Seite */
-    .kopf-text { padding-bottom: 64px; }
+    .kopf-text { padding-bottom: 60px; }
     .alles { margin-top: 32px; padding-top: 28px; border-top: 3px solid var(--black); }
     .alles h2 { margin-bottom: 8px; }
     .alles .lead { max-width: 420px; margin-bottom: 22px; font-size: 20px; }
@@ -69,8 +68,8 @@
     .dazu { margin-top: 40px; }
 
     /* Kartensets */
-    .sets .mitte { max-width: 760px; margin-inline: auto; }
-    .sets .mitte p { text-wrap: balance; }
+    .sets .vorspann { max-width: 760px; }
+    .sets .vorspann p { text-wrap: balance; }
     .sets .art { margin-top: 6px; }
     .set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; padding: 0; list-style: none; }
     .set-grid > li { padding: 24px 20px 22px; border: 3px solid var(--black); border-radius: 20px; background: var(--white); box-shadow: var(--shadow-sm); text-align: center; }
@@ -102,9 +101,8 @@
     .zwei .box { height: calc(100% - 10px); margin: 0 10px 0 0; }
     .zwei .btn { margin-top: 8px; }
 
-    .rechte .mitte { text-align: left; margin-left: calc(25% + 18px); }
-    .rights { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; margin-top: 32px; }
-    .rights img { width: 120px; margin: 0 auto; }
+    .rights { display: grid; grid-template-columns: 120px minmax(0, 640px); gap: 40px; align-items: center; margin-top: 32px; }
+    .rights img { width: 120px; }
     .rights h3 { font-size: 20px; margin-bottom: 6px; }
     .rights a { font-weight: 500; text-decoration: underline; }
     .rights p + p { margin-top: 10px; }
@@ -115,7 +113,7 @@
     @media (max-width: 980px) {
       .zwei { grid-template-columns: 1fr; }
       .stapel { height: 330px; transform: scale(.72); transform-origin: 0 50%; }
-      .dl-grid { grid-template-columns: 1fr; gap: 32px; max-width: 640px; margin-inline: auto; }
+      .dl-grid { grid-template-columns: 1fr; gap: 32px; max-width: 640px; }
       .dl-item { grid-template-columns: 200px 1fr; grid-template-rows: 1fr auto; grid-row: auto; gap: 0; justify-items: start; padding: 0; text-align: left; }
       .dl-item > .ablage { grid-row: 1 / 3; border: 0; border-right: 3px solid var(--black); }
       .dl-item > * { padding: 24px 24px 0; }
@@ -123,16 +121,14 @@
       .dl-item .sheet { width: 126px; }
       .paar { width: 150px; }
       .paar .hinten { left: 24px; }
-      .rechte .mitte { max-width: 600px; margin-inline: auto; }
-      .rights img { margin: 0; }
-      .rights { grid-template-columns: 1fr; max-width: 600px; margin: 32px auto 0; }
+      .rights { grid-template-columns: 1fr; max-width: 600px; }
     }
     @media (max-width: 767px) {
       main > section { padding: 56px 0; }
       .kopf-text { padding-bottom: 12px; }
       .alles { margin-top: 24px; padding-top: 24px; }
       .stapel { height: 330px; margin: -30px 0; transform-origin: 50% 50%; }
-      main h2, .zwei h2 { font-size: 28px; }
+      .alles h2, .zwei h2 { font-size: 28px; }
     }
     @media (max-width: 560px) {
       .dl-item { grid-template-columns: 1fr; grid-template-rows: none; }
@@ -199,7 +195,7 @@
 
     <section class="einzeln">
       <div class="container-wide">
-        <div class="mitte">
+        <div class="vorspann">
           <h2>Das braucht jedes Team</h2>
           <p>Drucken Sie diese drei Dateien einmal für jedes Team aus drei bis fünf Personen.</p>
         </div>
@@ -241,13 +237,13 @@
             </div>
           </div>
         </div>
-        <p class="mitte dazu">Außerdem brauchen Sie Stifte, <span class="fest">Post-its</span> und einen Timer.</p>
+        <p class="dazu">Außerdem brauchen Sie Stifte, <span class="fest">Post-its</span> und einen Timer.</p>
       </div>
     </section>
 
     <section class="sets gray" id="kartensets">
       <div class="container-wide">
-        <div class="mitte">
+        <div class="vorspann">
           <h2>Kartensets für sechs Bereiche</h2>
           <p>Statt der 109&nbsp;Karten: 45&nbsp;Karten aus Ihrem Bereich, dazu KI-Lernziel und Interaktion aus dem Grundset.</p>
           <p class="art">PDF, 23 Seiten A4, beidseitig. Sie haben das Grundset schon gedruckt? Dann reichen die Seiten 1 bis 10.</p>
@@ -356,7 +352,7 @@
 
     <section class="flaeche rechte" style="--flaeche: var(--yellow)">
       <div class="container">
-        <h2 class="mitte">Nutzungsrechte</h2>
+        <h2 class="vorspann">Nutzungsrechte</h2>
         <div class="rights">
           <img src="../pics/cc-by.png" alt="Creative Commons, Namensnennung" width="300" height="152" loading="lazy">
           <div>

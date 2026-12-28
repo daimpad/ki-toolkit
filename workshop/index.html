@@ -24,7 +24,7 @@
     main > section.gray { background: var(--gray); }
     .gruppe { width: 500px; margin-bottom: -46px; }
     .ws-start { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-    .ws-start h2 { font-size: 36px; margin-bottom: 20px; }
+    .ws-start h2 { margin-bottom: 20px; }
 
     /* ABLAUF als Zeitleiste */
     .schritte { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 44px; padding: 0 10px 0 0; list-style: none; counter-reset: schritt; }
@@ -52,9 +52,9 @@
     .passt-mehr a, .person a { font-weight: 600; text-decoration: underline; }
 
     /* MODERATION */
-    .person { display: grid; grid-template-columns: 1fr 260px; gap: 80px; align-items: center; max-width: 900px; margin: 0 auto; }
+    .person { display: grid; grid-template-columns: 1fr 260px; gap: 80px; align-items: center; }
     .person h2 { margin-bottom: 20px; }
-    .person p { font-size: 20px; }
+    .person p { max-width: 640px; font-size: 20px; }
     .person :is(h2, p, a) { color: var(--white); }
     .person .persona-karte { transform: rotate(3deg); }
 
@@ -66,7 +66,6 @@
     @media (max-width: 980px) {
       .gruppe { width: 360px; margin-bottom: -32px; }
       .ws-start { gap: 40px; }
-      .ws-start h2 { font-size: 32px; }
       .schritte { grid-template-columns: 1fr 1fr; }
       .schritte::before { display: none; }
       .person { gap: 40px; }
@@ -76,7 +75,7 @@
       main > section, main > section.book { padding: 56px 0; }
       .gruppe { width: 330px; margin-bottom: -28px; }
       .ws-start, .passt, .person { grid-template-columns: 1fr; }
-      .ws-start h2 { font-size: 28px; margin-bottom: 12px; }
+      .ws-start h2 { margin-bottom: 12px; }
       .schritte { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; padding: 0; }
       .schritte .box { margin: 0 6px 0 66px; padding: 18px; }
       .schritte li::before { top: 8px; left: -69px; z-index: 1; width: 48px; height: 48px; font-size: 21px; line-height: 42px; }

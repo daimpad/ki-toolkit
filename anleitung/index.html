@@ -38,7 +38,8 @@
 
     @media screen {
       main > section.kopf { padding-bottom: 44px; }
-      .kopf-text { align-self: center; padding-bottom: 0; }
+      .kopf-grid { min-height: 0; }
+      .kopf-text { padding-bottom: 0; }
 
       /* ZEITPLAN: Jede Phase ist so breit, wie sie dauert */
       .zeitplan { display: flex; margin-right: 10px; list-style: none; background: var(--black); border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
@@ -52,7 +53,6 @@
 
       /* VORBEREITUNG */
       .prep-box { grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 40px; background: none; border: 0; border-radius: 0; box-shadow: none; }
-      .prep .page-title, .steps .page-title { text-align: left; }
       .prep-box h3 { margin-bottom: 12px; }
       .prep-box p { font: 600 26px/1.35 'Aleo', Georgia, serif; color: var(--black); text-wrap: pretty; }
       .prep-box .box { margin-right: 10px; }
@@ -108,7 +108,7 @@
       html { scroll-padding: 0; }
       body { font-size: 9.5pt; line-height: 1.4; }
       body, main > section, main > section.kopf { background: none; margin: 0; padding: 0; }
-      .kopf-grid { display: block; }
+      .kopf-grid { display: block; min-height: 0; }
       .kopf-text { padding: 0; }
       .kopf h1, .page-title { text-align: center; }
       .container, .container-wide { max-width: none; width: auto; padding: 0; }

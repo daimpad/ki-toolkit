@@ -46,8 +46,8 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container">
+    <section class="kopf ruhig">
+      <div class="container-wide kopf-text">
         <h1>Card Generator</h1>
         <p>Design your own cards, print them or save them as a PDF. <a href="../card-generator.html">How it works</a></p>
       </div>
@@ -227,7 +227,7 @@
   const $ = id => document.getElementById(id);
 
   if (typeof kartenData === 'undefined' || !kartenData.length) {
-    document.querySelector('.page-hero p').textContent = 'The card data could not be loaded. Please reload the page.';
+    document.querySelector('.kopf p').textContent = 'The card data could not be loaded. Please reload the page.';
     return;
   }
 

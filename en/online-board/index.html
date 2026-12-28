@@ -26,15 +26,15 @@
 
     /* EINSTIEG UND KURZANLEITUNG */
     main > section.einstieg { padding: 74px 0 53px; }
-    .einstieg .container { max-width: 648px; }
+    .einstieg .container > * { max-width: 648px; }
     .einstieg .lead { margin-bottom: 10px; }
-    .kurz { border: 3px solid var(--black); margin-top: 37px; }
-    .kurz summary { align-items: center; padding: 16px 40px 16px 54px; }
-    .kurz summary h2 { flex: 1; font-size: 24px; font-weight: 600; line-height: 1.4; text-align: center; }
-    .kurz > :not(summary) { margin: 0 30px 20px; }
-    .kurz ol { padding-left: 1.4em; }
-    .kurz li + li { margin-top: 12px; }
-    .kurz p a { font-weight: 600; text-decoration: underline; }
+    details.kurz { border: 3px solid var(--black); margin-top: 37px; }
+    details.kurz summary { align-items: center; padding: 16px 40px 16px 54px; }
+    details.kurz summary h2 { flex: 1; font-size: 24px; font-weight: 600; line-height: 1.4; text-align: center; }
+    details.kurz > :not(summary) { margin: 0 30px 20px; }
+    details.kurz ol { padding-left: 1.4em; }
+    details.kurz li + li { margin-top: 12px; }
+    details.kurz p a { font-weight: 600; text-decoration: underline; }
 
     /* === WORKSHOP-PROTOKOLL === */
     .section-protokoll { background: var(--gray); }
@@ -172,7 +172,7 @@
     @page { margin: 12mm; }
     @media print {
       body { background: white; }
-      .site-header, .page-hero, .einstieg, .site-footer,
+      .site-header, .kopf, .einstieg, .site-footer,
       .proto-actions, .proto-holen, .proto-print-hint,
       .section-protokoll h2, .section-intro { display: none !important; }
       .section-protokoll { padding: 0 !important; background: white !important; }
@@ -239,8 +239,8 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container-wide"><h1>Online Board</h1></div>
+    <section class="kopf ruhig">
+      <div class="container-wide kopf-text"><h1>Online Board</h1></div>
     </section>
 
     <section class="einstieg">
