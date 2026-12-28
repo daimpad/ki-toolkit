@@ -17,58 +17,146 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    main > section { padding: 84px 0 80px; background: var(--white); }
+    main > section { padding: 84px 0; background: var(--white); }
     main > section.gray { background: var(--gray); }
-    main > section.wichtig { padding-top: 57px; background: #ffeeef; }
-    main > section.konzept { background: var(--white) url('../svg/Tisch-4.svg') no-repeat left -4% top 5% / contain; }
-    .sprung { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; }
-    .sprung a { padding: 4px 0; font-weight: 600; text-decoration: underline; }
+    main > section.wichtig { background: #ffeeef; }
     main h2[id] { scroll-margin-top: 110px; }
-    .wichtig h2 { text-wrap: balance; }
-    .konzept-lead { font-family: 'Aleo', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.3; color: var(--black); padding-bottom: 10px; }
-    .box + .box { margin-top: 60px; }
+    .container-wide > h2 { margin-bottom: 40px; }
 
-    .box ul { padding-left: 1em; line-height: 1.41; }
-    .box .absaetze { margin-top: 20px; }
-    .absaetze li + li { margin-top: 1em; }
-    .box li a { font-weight: 600; text-decoration: underline; }
-    .box ul + p { margin-top: 1em; }
+    /* KOPF */
+    .sprung { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; }
+    .sprung a { padding: 4px 0; font-weight: 600; text-decoration: underline; }
+    .faecher { --b: 142px; position: relative; justify-self: center; width: 500px; height: 316px; }
+    .faecher img {
+      position: absolute; top: 28px; left: calc(50% - var(--b) / 2); width: var(--b); max-width: none;
+      border: 2px solid var(--dark); border-radius: 17px; box-shadow: -3px 3px 0 0 var(--dark);
+      transform-origin: 50% 200%; transform: rotate(calc((var(--i) - 3.5) * 10.5deg));
+      animation: auffaechern .8s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+    @keyframes auffaechern { from { transform: rotate(-36deg); } }
+
+    /* KONZEPT */
+    .aussage { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: center; margin-bottom: 56px; }
+    .aussage h2 { margin-bottom: 20px; }
+    .aussage .frame { width: calc(100% - 10px); background: var(--white); }
+    .konzept-lead { font-family: 'Aleo', Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.3; color: var(--black); }
+    .drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-right: 10px; }
+    .vier { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-right: 10px; }
+    .drei .box, .vier .box { margin: 0; }
+
+    .box ul { padding-left: 1em; }
+    .vier li + li { margin-top: .7em; }
+    .box li a, .quellen a { font-weight: 600; text-decoration: underline; }
 
     /* KARTEN */
-    .karten .page-title { margin-bottom: 20px; }
-    .karten-intro { text-align: center; }
+    .karten .container-wide > h2 { margin-bottom: 16px; }
+    .karten-intro { max-width: 700px; font-size: 18px; }
     .karten-intro a { font-weight: 600; text-decoration: underline; }
-    .kartenliste { max-width: 600px; margin: 42px auto 93px; }
-    .kartenliste h3 { font-size: 30px; margin-bottom: 35px; }
-    .karte + h3 { margin-top: 66px; }
-    .karte { display: grid; grid-template-columns: 125px 1fr; gap: 33px; align-items: start; }
-    .karte + .karte { margin-top: 26px; }
-    .karte h4 { font-size: 19px; }
-    .karte p { font-size: 14px; }
-    .karte .playcard { border-radius: 14px; }
-    .karte blockquote { margin: 30px 0; border-left: 4px solid var(--black); padding-left: 20px; font-size: 18px; line-height: 1.1; }
-    .karte ul { padding-left: 1em; line-height: 1.3; }
+    .kartenliste { display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px; margin-top: 48px; padding-right: 10px; }
+    .kartenliste h3 { grid-column: 1 / -1; font-size: 30px; margin-bottom: -8px; }
+    .karte + h3 { margin-top: 32px; }
+    .karte {
+      grid-column: span 2; padding: 28px 28px 30px;
+      background: linear-gradient(var(--c) 118px, var(--black) 118px 121px, var(--white) 121px);
+      border: 3px solid var(--black); border-radius: 20px; box-shadow: var(--shadow);
+    }
+    .karte.halb { grid-column: span 3; }
+    .karte .playcard { width: 112px; margin-bottom: 20px; border-radius: 13px; transform: rotate(-4deg); }
+    .karte[style*='black'] .playcard { border-color: var(--grau); }
+    .karte:nth-of-type(even) .playcard { transform: rotate(3deg); }
+    .karte h4 { font-size: 24px; }
+    .karte blockquote { margin: 6px 0 16px; font: 600 18px/1.35 'Aleo', Georgia, serif; color: var(--black); }
+    .karte p, .karte li { font-size: 15px; }
+    .karte ul { padding-left: 1em; }
     .karte p:has(+ ul) { margin-bottom: 0; }
-    .board { width: 572px; margin: 30px auto; }
+    .karte.ganz {
+      grid-column: 1 / -1; display: grid; grid-template-columns: 150px 1fr; gap: 60px; align-items: center;
+      background: linear-gradient(90deg, var(--c) 206px, var(--black) 206px 209px, var(--white) 209px);
+    }
+    .karte.ganz .playcard { width: 150px; margin: 0; border-radius: 16px; }
 
-    @media (max-width: 1279px) {
-      main > section.konzept { background-image: none; }
+    /* KARTEN-BOARD */
+    .board-grid { display: grid; grid-template-columns: 1fr 470px; gap: 70px; align-items: center; }
+    .board-grid h2 { margin-bottom: 20px; }
+    .board-grid p { max-width: 460px; font-size: 18px; color: var(--black); }
+    .board-grid .lead { font-size: 23px; }
+    .board { width: calc(100% - 10px); transform: rotate(1.5deg); }
+
+    /* STÄRKEN */
+    .zeile { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; padding: 30px 0; border-top: 3px solid var(--black); }
+    .zeile:last-child { padding-bottom: 0; }
+    .zeile h3 { font-size: 32px; line-height: 1.2; }
+    .zeile p { font-size: 18px; }
+
+    /* GRENZEN */
+    .grenzen { display: grid; grid-template-columns: 260px 1fr; gap: 70px; align-items: start; }
+    .grenzen-kopf { position: sticky; top: 130px; }
+    .grenzen-kopf .playcard { width: 190px; margin-top: 36px; transform: rotate(-5deg); }
+    .grenzen .box { margin-right: 10px; }
+    .nicht { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .nicht > h2 { margin-bottom: 0 !important; text-wrap: balance; }
+    .nicht .box { margin-right: 10px; }
+    .kreuze { padding: 0 !important; list-style: none; }
+    .kreuze li { position: relative; padding-left: 44px; }
+    .kreuze li + li { margin-top: 18px; }
+    .kreuze li::before, .kreuze li::after {
+      content: ''; position: absolute; top: 11px; left: 0; width: 26px; height: 5px;
+      background: var(--rot); transform: rotate(45deg);
+    }
+    .kreuze li::after { transform: rotate(-45deg); }
+    .kreuze + p { margin-top: 24px; }
+
+    /* HINTERGRUND */
+    .quellen > p { font-size: 18px; margin-bottom: 32px; }
+    .quellen ul { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 60px; list-style: none; }
+    .quellen li { padding-top: 18px; border-top: 3px solid var(--black); }
+    .quellen strong { font: 600 21px/1.6 'Aleo', Georgia, serif; color: var(--black); }
+
+    @media (max-width: 980px) {
+      .faecher { --b: 90px; width: 360px; height: 196px; }
+      .faecher img { top: 20px; border-radius: 11px; }
+      .aussage { grid-template-columns: 1fr 280px; gap: 32px; }
+      .konzept-lead { font-size: 24px; }
+      .drei, .vier { grid-template-columns: 1fr; }
+      .karte, .karte.halb, .karte.ganz {
+        grid-column: 1 / -1; display: grid; grid-template-columns: 112px 1fr; gap: 56px; align-items: start;
+        background: linear-gradient(90deg, var(--c) 168px, var(--black) 168px 171px, var(--white) 171px);
+      }
+      .karte .playcard, .karte.ganz .playcard { width: 112px; margin: 0; border-radius: 13px; }
+      .board-grid { grid-template-columns: 1fr 340px; gap: 40px; }
+      .nicht { grid-template-columns: 1fr; gap: 28px; }
+      .grenzen { grid-template-columns: 170px 1fr; gap: 40px; }
+      .grenzen-kopf .playcard { width: 130px; border-radius: 15px; }
+      .zeile h3 { font-size: 26px; }
     }
     @media (max-width: 767px) {
-      main > section, main > section.wichtig { padding: 56px 0; }
-      .konzept-lead { font-size: 20px; }
-      .box + .box { margin-top: 32px; }
-      .karten .page-title { margin-bottom: 16px; }
-      .karten-intro { text-align: left; }
-      .kartenliste { margin: 32px auto 56px; }
-      .kartenliste h3 { font-size: 24px; margin-bottom: 20px; }
+      main > section { padding: 56px 0; }
+      .container-wide > h2 { margin-bottom: 24px; }
+      .faecher { --b: min(92px, 23vw); width: 100%; height: 190px; }
+      .aussage, .board-grid, .grenzen, .zeile, .quellen ul { grid-template-columns: 1fr; }
+      .nicht { gap: 24px; }
+      .aussage { gap: 28px; margin-bottom: 36px; }
+      .aussage h2, .board-grid h2 { margin-bottom: 12px; }
+      .konzept-lead { font-size: 21px; }
+      .drei .box, .vier .box { margin-right: 0; }
+      .karten-intro { font-size: 17px; }
+      .kartenliste { gap: 28px; margin-top: 32px; }
+      .kartenliste h3 { font-size: 24px; }
+      .karte, .karte.halb, .karte.ganz {
+        display: block; padding: 22px 20px 24px;
+        background: linear-gradient(var(--c) 104px, var(--black) 104px 107px, var(--white) 107px);
+      }
+      .karte .playcard, .karte.ganz .playcard { width: 100px; margin-bottom: 16px; }
       .karte p, .karte li { font-size: 16px; }
-      .karte + h3 { margin-top: 48px; }
-      .karte { grid-template-columns: 1fr; gap: 20px; }
-      .karte + .karte { margin-top: 40px; }
-      .karte .playcard { width: 125px; }
-      .karte blockquote { margin: 12px 0 16px; padding-left: 16px; }
-      .board { width: calc(100% - 10px); margin: 24px 0 32px; }
+      .board-grid { gap: 32px; }
+      .board-grid .lead { font-size: 20px; }
+      .zeile { gap: 10px; padding: 22px 0; }
+      .zeile h3 { font-size: 23px; }
+      .zeile p, .quellen > p { font-size: 17px; }
+      .grenzen { gap: 24px; }
+      .grenzen-kopf { position: static; }
+      .grenzen-kopf .playcard { display: none; }
+      .quellen ul { gap: 28px; }
     }
   </style>
 </head>
@@ -96,49 +184,70 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container">
-        <h1>Methode</h1>
-        <p>In 90 Minuten bis 4 Stunden von einem vagen Problem zu einem durchdachten KI-Konzept.</p>
-        <nav class="sprung" aria-label="Auf dieser Seite">
-          <a href="#konzept">Konzept</a>
-          <a href="#karten">Karten</a>
-          <a href="#karten-board">Karten-Board</a>
-          <a href="#staerken">Stärken</a>
-          <a href="#grenzen">Grenzen</a>
-          <a href="#tipps">Tipps</a>
-          <a href="#hintergrund">Hintergrund</a>
-        </nav>
+    <section class="kopf hell-auf-dunkel" style="--kopf: var(--violett)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text">
+          <h1>Methode</h1>
+          <p>In 90 Minuten bis 4 Stunden von einem vagen Problem zu einem durchdachten KI-Konzept.</p>
+          <nav class="sprung" aria-label="Auf dieser Seite">
+            <a href="#konzept">Konzept</a>
+            <a href="#karten">Karten</a>
+            <a href="#karten-board">Karten-Board</a>
+            <a href="#staerken">Stärken</a>
+            <a href="#grenzen">Grenzen</a>
+            <a href="#tipps">Tipps</a>
+            <a href="#hintergrund">Hintergrund</a>
+          </nav>
+        </div>
+        <div class="faecher">
+          <img src="../svg/Zeichenflaeche-15.svg" alt="" width="560" height="748" style="--i: 0">
+          <img src="../svg/Zeichenflaeche-17.svg" alt="" width="560" height="748" style="--i: 1">
+          <img src="../svg/Zeichenflaeche-12.svg" alt="" width="560" height="748" style="--i: 2">
+          <img src="../svg/Zeichenflaeche-11.svg" alt="" width="560" height="748" style="--i: 3">
+          <img src="../svg/Zeichenflaeche-13.svg" alt="" width="560" height="748" style="--i: 4">
+          <img src="../svg/Zeichenflaeche-14.svg" alt="" width="560" height="748" style="--i: 5">
+          <img src="../svg/Zeichenflaeche-18.svg" alt="" width="560" height="748" style="--i: 6">
+          <img src="../svg/Zeichenflaeche-10.svg" alt="" width="560" height="748" style="--i: 7">
+        </div>
       </div>
     </section>
 
     <section class="konzept">
-      <div class="container">
-        <h2 class="page-title" id="konzept">Konzept</h2>
-        <div class="box">
-          <p class="konzept-lead">KI entsteht meist in kleinen Kreisen von Fachleuten. Für alle anderen bleibt sie eine „Blackbox“: schwer zu verstehen und noch schwerer mitzugestalten.</p>
+      <div class="container-wide">
+        <div class="aussage">
+          <div>
+            <h2 id="konzept">Konzept</h2>
+            <p class="konzept-lead">KI entsteht meist in kleinen Kreisen von Fachleuten. Für alle anderen bleibt sie eine „Blackbox“: schwer zu verstehen und noch schwerer mitzugestalten.</p>
+          </div>
+          <img class="frame" src="../svg/Tisch-3.svg" alt="" width="600" height="430" loading="lazy">
         </div>
-        <div class="box">
-          <h3>Von der Nutzung zur Mitgestaltung</h3>
-          <p>Wenn Menschen eine Technik nur nutzen und nicht mitgestalten, geht sie leicht an ihrem Bedarf vorbei. Oder sie verletzt Werte, die ihnen wichtig sind. Mit dem KI-Toolkit entwickeln Fachleute und Laien die Idee gemeinsam, von Anfang an.</p>
-          <p>Das Werkzeug dafür ist ein Kartenset, auf Papier oder online. Eine kleine, gemischte Gruppe arbeitet damit Schritt für Schritt, am besten mit Moderation.</p>
-          <h3>Vom Abstrakten zum Konkreten</h3>
-          <p>Die Karten zerlegen die „Blackbox KI“ in verständliche Bausteine. Statt über Algorithmen spricht das Team darüber, was die KI können soll und was das für Menschen bedeutet. Aus der Frage „Was soll smart werden?“ wird: „Welche Entscheidung soll die KI unterstützen, und mit welchen Daten?“</p>
-          <h3>Vom Problem zum Konzept</h3>
-          <p>Am Ende hat jedes Team eine Idee, die es als Storyboard zeigen kann: welches Problem sie löst, welche Daten sie braucht, wie Mensch und KI zusammenarbeiten und welche ethischen Fragen sich stellen.</p>
-          <p>Programmiert wird nicht. Das Konzept ist die Grundlage für einen Pitch, einen Projektantrag oder die technische Planung.</p>
+        <div class="drei">
+          <div class="box kante" style="--c: var(--yellow)">
+            <h3>Von der Nutzung zur Mitgestaltung</h3>
+            <p>Wenn Menschen eine Technik nur nutzen und nicht mitgestalten, geht sie leicht an ihrem Bedarf vorbei. Oder sie verletzt Werte, die ihnen wichtig sind. Mit dem KI-Toolkit entwickeln Fachleute und Laien die Idee gemeinsam, von Anfang an.</p>
+            <p>Das Werkzeug dafür ist ein Kartenset, auf Papier oder online. Eine kleine, gemischte Gruppe arbeitet damit Schritt für Schritt, am besten mit Moderation.</p>
+          </div>
+          <div class="box kante" style="--c: var(--blau)">
+            <h3>Vom Abstrakten zum Konkreten</h3>
+            <p>Die Karten zerlegen die „Blackbox KI“ in verständliche Bausteine. Statt über Algorithmen spricht das Team darüber, was die KI können soll und was das für Menschen bedeutet. Aus der Frage „Was soll smart werden?“ wird: „Welche Entscheidung soll die KI unterstützen, und mit welchen Daten?“</p>
+          </div>
+          <div class="box kante" style="--c: var(--rot)">
+            <h3>Vom Problem zum Konzept</h3>
+            <p>Am Ende hat jedes Team eine Idee, die es als Storyboard zeigen kann: welches Problem sie löst, welche Daten sie braucht, wie Mensch und KI zusammenarbeiten und welche ethischen Fragen sich stellen.</p>
+            <p>Programmiert wird nicht. Das Konzept ist die Grundlage für einen Pitch, einen Projektantrag oder die technische Planung.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="karten gray">
-      <div class="container">
-        <h2 class="page-title" id="karten">Die Karten</h2>
+      <div class="container-wide">
+        <h2 id="karten">Die Karten</h2>
         <p class="karten-intro">109 Karten in acht Kategorien. Jede Kategorie steht für eine Entscheidung auf dem Weg zur Idee. Für sechs Bereiche, etwa Verwaltung oder Schule, gibt es <a href="../download/#kartensets">eigene Kartensets</a>.</p>
 
         <div class="kartenliste">
           <h3>Kontext</h3>
-          <article class="karte">
+          <article class="karte" style="--c: var(--yellow)">
             <img class="playcard" src="../svg/Zeichenflaeche-10.svg" alt="" width="560.46" height="747.17" loading="lazy">
             <div>
               <h4>Persona</h4>
@@ -146,7 +255,7 @@
               <p><strong>Beispiele:</strong> Pflegekraft, Patient:in, Lehrkraft, Studierende, Landwirt:in, Stadtplaner:in, Sachbearbeiter:in, Einsatzkraft, Journalist:in, ältere Person, Manager:in.</p>
             </div>
           </article>
-          <article class="karte">
+          <article class="karte" style="--c: var(--violett)">
             <img class="playcard" src="../svg/Zeichenflaeche-11.svg" alt="" width="558.27" height="748.19" loading="lazy">
             <div>
               <h4>Szenario</h4>
@@ -154,7 +263,7 @@
               <p><strong>Beispiele:</strong> Gesundheit &amp; Pflege, Stadt &amp; Verwaltung, Bildung &amp; Lernen, Mobilität &amp; Logistik, Umwelt &amp; Landwirtschaft, Produktion &amp; Industrie, Handel &amp; E-Commerce, Finanzen &amp; Versicherung, Medien &amp; Kultur, Wohnen &amp; Alltag.</p>
             </div>
           </article>
-          <article class="karte">
+          <article class="karte" style="--c: var(--rot)">
             <img class="playcard" src="../svg/Zeichenflaeche-12.svg" alt="" width="558.25" height="747.92" loading="lazy">
             <div>
               <h4>Mission</h4>
@@ -163,7 +272,7 @@
             </div>
           </article>
           <h3>Input, Motor, Output</h3>
-          <article class="karte">
+          <article class="karte halb" style="--c: var(--gruen)">
             <img class="playcard" src="../svg/Zeichenflaeche-13.svg" alt="" width="560.5" height="748.44" loading="lazy">
             <div>
               <h4>Datenquellen</h4>
@@ -171,7 +280,7 @@
               <p><strong>Beispiele:</strong> Bilder (Fotos, Satellitenbilder), Video (Kamera-Stream), Audio (Sprache, Geräusche), Text (Dokumente, E-Mails, Social Media), Tabellendaten (Statistiken, Excel), Sensordaten (Temperatur, Bewegung, GPS), Nutzer-Interaktionen (Klicks, Formulareingaben).</p>
             </div>
           </article>
-          <article class="karte">
+          <article class="karte halb" style="--c: var(--rosa)">
             <img class="playcard" src="../svg/Zeichenflaeche-14.svg" alt="" width="560.16" height="752.3" loading="lazy">
             <div>
               <h4>Interaktion (digital)</h4>
@@ -179,7 +288,7 @@
               <p><strong>Beispiele:</strong> Dashboard (Grafiken, Karten), App-Benachrichtigung (Push), Chatbot / Sprachassistent, Text-Zusammenfassung, E-Mail oder Bericht, API (Schnittstelle zu anderer Software), Visuelle Markierung (z.&nbsp;B. Rahmen um erkanntes Objekt).</p>
             </div>
           </article>
-          <article class="karte">
+          <article class="karte halb" style="--c: var(--blau)">
             <img class="playcard" src="../svg/Zeichenflaeche-18.svg" alt="" width="558.1" height="749.29" loading="lazy">
             <div>
               <h4>Interaktion II (physisch)</h4>
@@ -187,7 +296,7 @@
               <p><strong>Beispiele: Input:</strong> Kamera, Mikrofon, Taster, GPS-Modul, Umwelt-Sensor.<br><strong>Output:</strong> LED (Statuslicht), Display (Textanzeige), Lautsprecher (Audio-Warnung), Motor / Servo, Greifer (einfache Robotik), haptisches Feedback.</p>
             </div>
           </article>
-          <article class="karte">
+          <article class="karte halb" style="--c: var(--black)">
             <img class="playcard" src="../svg/Zeichenflaeche-17.svg" alt="" width="560.07" height="749.43" loading="lazy">
             <div>
               <h4>KI-Lernziel</h4>
@@ -204,7 +313,7 @@
             </div>
           </article>
           <h3>Reflexion</h3>
-          <article class="karte">
+          <article class="karte ganz" style="--c: var(--grau)">
             <img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="" width="558.42" height="752.37" loading="lazy">
             <div>
               <h4>Reflexion</h4>
@@ -221,31 +330,52 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <h2 class="page-title" id="karten-board">Das Karten-Board</h2>
-        <p class="karten-intro">Auf dem Karten-Board legt das Team seine Karten aus. Es führt Schritt für Schritt durch den Workshop.</p>
+    <section class="flaeche" style="--flaeche: var(--gruen)">
+      <div class="container-wide board-grid">
+        <div>
+          <h2 id="karten-board">Das Karten-Board</h2>
+          <p class="lead">Auf dem Karten-Board legt das Team seine Karten aus. Es führt Schritt für Schritt durch den Workshop.</p>
+          <p>Jede Karte hat ihren Platz. So sehen alle, wie die Idee wächst. Im Feld „Storyboard“ zeichnet das Team daraus eine Geschichte und bereitet den Pitch vor.</p>
+        </div>
         <img class="frame board" src="../pics/karten-board.png" alt="Das Karten-Board mit den Feldern Kontext, Input, Motor, Output, Storyboard, Reflexion, Redesign und Elevator Pitch" width="910" height="1289" loading="lazy">
-        <p class="karten-intro">Jede Karte hat ihren Platz. So sehen alle, wie die Idee wächst. Im Feld „Storyboard“ zeichnet das Team daraus eine Geschichte und bereitet den Pitch vor.</p>
       </div>
     </section>
 
     <section>
-      <div class="container">
-        <h2 class="page-title" id="staerken">Stärken</h2>
-        <div class="box">
-          <h3>KI wird begreifbar</h3>
-          <p>KI wirkt oft wie Magie. Die Karten teilen sie in kleine Einheiten mit verständlichen Namen. Die sieben Phasen bauen aufeinander auf, sodass niemand alles auf einmal verstehen muss. Das hilft besonders Menschen mit wenig Technikerfahrung.</p>
-          <h3>Alle können mitreden</h3>
-          <p>Alle arbeiten mit denselben Karten. Das verringert den Vorsprung der Fachleute. Wer etwas beitragen will, kann eine Karte legen oder zeichnen und muss weder besonders redegewandt sein noch Fachbegriffe kennen.</p>
-          <h3>Ethik gehört dazu</h3>
-          <p>Fragen nach Fairness, Datenschutz und Nachvollziehbarkeit haben eine eigene Phase. Das Team stellt sie, solange sich die Idee noch leicht ändern lässt.</p>
+      <div class="container-wide">
+        <h2 id="staerken">Stärken</h2>
+        <div class="zeilen">
+          <div class="zeile">
+            <h3>KI wird begreifbar</h3>
+            <div>
+              <p>KI wirkt oft wie Magie. Die Karten teilen sie in kleine Einheiten mit verständlichen Namen. Die sieben Phasen bauen aufeinander auf, sodass niemand alles auf einmal verstehen muss. Das hilft besonders Menschen mit wenig Technikerfahrung.</p>
+            </div>
+          </div>
+          <div class="zeile">
+            <h3>Alle können mitreden</h3>
+            <div>
+              <p>Alle arbeiten mit denselben Karten. Das verringert den Vorsprung der Fachleute. Wer etwas beitragen will, kann eine Karte legen oder zeichnen und muss weder besonders redegewandt sein noch Fachbegriffe kennen.</p>
+            </div>
+          </div>
+          <div class="zeile">
+            <h3>Ethik gehört dazu</h3>
+            <div>
+              <p>Fragen nach Fairness, Datenschutz und Nachvollziehbarkeit haben eine eigene Phase. Das Team stellt sie, solange sich die Idee noch leicht ändern lässt.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="gray">
-      <div class="container">
-        <h2 class="page-title" id="grenzen">Grenzen</h2>
+      <div class="container-wide grenzen">
+        <div class="grenzen-kopf">
+          <h2 id="grenzen">Grenzen</h2>
+          <img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="" width="558.42" height="752.37" loading="lazy">
+        </div>
         <div class="box">
           <h3>Aus einer Idee wird nicht immer ein Produkt</h3>
           <p>Ideen entstehen im Workshop schnell. Sie umzusetzen kostet Zeit, Geld und Fachwissen. Sagen Sie das von Anfang an. Sonst sind die Teilnehmenden enttäuscht und verlieren das Vertrauen in Beteiligung.</p>
@@ -262,10 +392,10 @@
     </section>
 
     <section class="wichtig">
-      <div class="container">
-        <h2 class="page-title">Wofür das KI-Toolkit nicht gedacht ist</h2>
+      <div class="container-wide nicht">
+        <h2>Wofür das KI-Toolkit nicht gedacht ist</h2>
         <div class="box">
-          <ul class="absaetze">
+          <ul class="kreuze">
             <li><strong>KI um jeden Preis:</strong> Manchmal ist die beste Lösung eine ohne KI.</li>
             <li><strong>Technik als Selbstzweck:</strong> Kameras, Sensoren und Roboter müssen ihren Aufwand wert sein.</li>
             <li><strong>Ideen ohne Grundlage:</strong> Klären Sie, ob es die nötigen Daten gibt und wer verantwortlich ist.</li>
@@ -277,39 +407,47 @@
     </section>
 
     <section>
-      <div class="container">
-        <h2 class="page-title" id="tipps">Tipps zur Durchführung</h2>
-        <div class="box">
-          <h3>Grundsätzliches</h3>
-          <ul>
-            <li>Passen Sie die Methode an die Teilnehmenden und ihren Kontext an, ob Verwaltung, Bildung, Zivilgesellschaft oder Wirtschaft. Keine Methode ist für alle gleich gut.</li>
-            <li>Geben Sie so viel Struktur wie nötig. Manche empfinden Vorgaben als störend, andere wünschen sich mehr davon. Schon das Durchsehen der Karten ohne strikte Anleitung kann genügen, um gemeinsam kritisch nachzudenken.</li>
-            <li>Achten Sie auf Stress und Zeitdruck. Manche Teilnehmende reagieren darauf empfindlicher als andere.</li>
-          </ul>
-          <h3>Format anpassen</h3>
-          <ul>
-            <li>Ermöglichen Sie auch einzelne, schriftliche oder zeitversetzte Beiträge. Nicht allen liegt die Arbeit in der Gruppe.</li>
-            <li>Nutzen Sie die 90-Minuten-Version als „Sprint“. Für mehr Tiefe planen Sie einen „Deep Dive“ über mehrere Sitzungen.</li>
-          </ul>
-          <h3>Einfluss klären</h3>
-          <ul>
-            <li>Halten Sie vor dem Workshop schriftlich fest, welche Entscheidungen die Teilnehmenden beeinflussen können und welche schon feststehen. So bleibt die Beteiligung nicht symbolisch.</li>
-            <li>Sprechen Sie offen über Budget und Zeitplan. Ernst gemeinte Beteiligung braucht Mittel, um die Ergebnisse umzusetzen.</li>
-          </ul>
-          <h3>Moderieren</h3>
-          <ul>
-            <li>Sorgen Sie dafür, dass alle gehört werden, zum Beispiel mit einem „stummen Brainstorming“ auf Post-its vor der Diskussion.</li>
-            <li>Überlegen Sie vorab, wie Sie mit Meinungsverschiedenheiten und dominanten Teilnehmenden umgehen.</li>
-            <li>Planen Sie alle 45 Minuten eine Pause ein. Beim Kaffee lernen sich die Teilnehmenden besser kennen.</li>
-          </ul>
+      <div class="container-wide">
+        <h2 id="tipps">Tipps zur Durchführung</h2>
+        <div class="vier">
+          <div class="box kante" style="--c: var(--yellow)">
+            <h3>Grundsätzliches</h3>
+            <ul>
+              <li>Passen Sie die Methode an die Teilnehmenden und ihren Kontext an, ob Verwaltung, Bildung, Zivilgesellschaft oder Wirtschaft. Keine Methode ist für alle gleich gut.</li>
+              <li>Geben Sie so viel Struktur wie nötig. Manche empfinden Vorgaben als störend, andere wünschen sich mehr davon. Schon das Durchsehen der Karten ohne strikte Anleitung kann genügen, um gemeinsam kritisch nachzudenken.</li>
+              <li>Achten Sie auf Stress und Zeitdruck. Manche Teilnehmende reagieren darauf empfindlicher als andere.</li>
+            </ul>
+          </div>
+          <div class="box kante" style="--c: var(--blau)">
+            <h3>Format anpassen</h3>
+            <ul>
+              <li>Ermöglichen Sie auch einzelne, schriftliche oder zeitversetzte Beiträge. Nicht allen liegt die Arbeit in der Gruppe.</li>
+              <li>Nutzen Sie die 90-Minuten-Version als „Sprint“. Für mehr Tiefe planen Sie einen „Deep Dive“ über mehrere Sitzungen.</li>
+            </ul>
+          </div>
+          <div class="box kante" style="--c: var(--rosa)">
+            <h3>Einfluss klären</h3>
+            <ul>
+              <li>Halten Sie vor dem Workshop schriftlich fest, welche Entscheidungen die Teilnehmenden beeinflussen können und welche schon feststehen. So bleibt die Beteiligung nicht symbolisch.</li>
+              <li>Sprechen Sie offen über Budget und Zeitplan. Ernst gemeinte Beteiligung braucht Mittel, um die Ergebnisse umzusetzen.</li>
+            </ul>
+          </div>
+          <div class="box kante" style="--c: var(--gruen)">
+            <h3>Moderieren</h3>
+            <ul>
+              <li>Sorgen Sie dafür, dass alle gehört werden, zum Beispiel mit einem „stummen Brainstorming“ auf Post-its vor der Diskussion.</li>
+              <li>Überlegen Sie vorab, wie Sie mit Meinungsverschiedenheiten und dominanten Teilnehmenden umgehen.</li>
+              <li>Planen Sie alle 45 Minuten eine Pause ein. Beim Kaffee lernen sich die Teilnehmenden besser kennen.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="gray">
-      <div class="container">
-        <h2 class="page-title" id="hintergrund">Hintergrund</h2>
-        <div class="box">
+      <div class="container-wide">
+        <h2 id="hintergrund">Hintergrund</h2>
+        <div class="quellen">
           <p>Für alle, die es genauer wissen wollen: Auf diesen Konzepten baut das KI-Toolkit auf.</p>
           <ul class="absaetze">
             <li><strong>Co-Design</strong><br>Betroffene und Fachleute entwickeln gemeinsam. Wer sonst allein entwirft oder forscht, moderiert hier. Beim „Denken mit den Händen“ (<em>Hands-on Activities</em>) werden die Karten zur gemeinsamen Sprache von Menschen mit unterschiedlichem Vorwissen.</li>
@@ -321,7 +459,7 @@
       </div>
     </section>
 
-    <section class="try">
+    <section class="try gelb">
       <div class="container-wide">
         <h2>KI-Toolkit ausprobieren</h2>
         <div class="try-grid">
