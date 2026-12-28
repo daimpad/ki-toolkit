@@ -73,6 +73,7 @@
       };
     });
     if (daten) kartenset = SETS.find(function (s) { return s.id === daten.set; }) || SETS[0];
+    zeigeSet();
     Object.keys(notizen).forEach(function (n) {
       notizen[n].value = daten && typeof daten[n] === 'string' ? daten[n] : '';
     });
@@ -402,20 +403,24 @@
     });
   }
 
-  SETS.forEach(function (s) { $('brett-set').append(new Option(s.name, s.id)); });
+  // Das Kartenset lässt sich über dem Board und im Dialog wählen.
+  const setWahl = [$('brett-set-oben'), $('brett-set')];
+  function zeigeSet() { setWahl.forEach(function (w) { w.value = kartenset.id; }); }
+  setWahl.forEach(function (w) {
+    SETS.forEach(function (s) { w.append(new Option(s.name, s.id)); });
+    w.addEventListener('change', function () {
+      kartenset = SETS[w.selectedIndex];
+      zeigeSet();
+      speichere();
+    });
+  });
 
   function zeigeWahl(typ, platz, karte) {
     amPlatz = platz || null;
     ersetzt = karte || null;
     if (!fertige(typ, platz).length) { zeigeForm(typ, platz, karte); return; }
-    const auswahlSet = $('brett-set');
     $('brett-set-zeile').hidden = !SETS.slice(1).some(function (s) { return ausSet(s, typ).length; });
-    auswahlSet.value = kartenset.id;
-    auswahlSet.onchange = function () {
-      kartenset = SETS[auswahlSet.selectedIndex];
-      speichere();
-      zeigeKarten(typ, platz, karte);
-    };
+    $('brett-set').onchange = function () { zeigeKarten(typ, platz, karte); };
     zeigeKarten(typ, platz, karte);
     zeige('wahl', 'Choose: ' + TYPEN[typ].name, FRAGE_AM_PLATZ[platz] || TYPEN[typ].frage);
   }
@@ -573,6 +578,7 @@
   // Die Download-Seite verweist mit ?set=… auf ein Kartenset.
   const gewuenscht = new URLSearchParams(location.search).get('set');
   kartenset = SETS.find(function (s) { return s.id === gewuenscht; }) || kartenset;
+  zeigeSet();
   // Vor dem ersten Zeichnen müssen die Schriften da sein, sonst verschätzt sich
   // die Schriftgröße der Kartentexte.
   zeichne();

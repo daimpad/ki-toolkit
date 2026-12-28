@@ -119,7 +119,7 @@
         <p>Wählen Sie eine Karte aus. Titel und Beschreibung können Sie danach ändern.</p>
         <p class="set-wahl"><label for="browse-set">Kartenset</label> <select id="browse-set"></select></p>
         <div class="filter" id="browse-filter" role="group" aria-label="Kartentyp der Vorlagen"></div>
-        <ul class="vorlagen-karten" id="browse-grid" role="list"></ul>
+        <div id="browse-grid"></div>
       </div>
     </section>
 
@@ -564,7 +564,6 @@
 
   // --- Vorlagen ---
   const ALLE = 'Alle';
-  let filter = typen[0];
 
   // Ein Kartenset ersetzt im Grundset die Kategorien, für die es eigene Karten hat.
   const GRUNDSET = { id: '', name: 'Grundset', karten: kartenData };
@@ -573,11 +572,16 @@
   )));
   const gewuenscht = new URLSearchParams(location.search).get('set');
   let vorlagen = (sets.find(s => s.id === gewuenscht) || GRUNDSET).karten;
+  // Ein Kartenset ist zum Durchlesen da und zeigt sofort alles, das lange
+  // Grundset beginnt mit der ersten Kategorie.
+  const anfang = () => vorlagen === kartenData ? typen[0] : ALLE;
+  let filter = anfang();
 
   $('browse-set').innerHTML = sets.map(s =>
     `<option value="${esc(s.id)}"${s.karten === vorlagen ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
   $('browse-set').addEventListener('change', e => {
     vorlagen = sets.find(s => s.id === e.target.value).karten;
+    filter = anfang();
     zeichneVorlagen();
   });
 
@@ -590,13 +594,15 @@
       b.setAttribute('aria-pressed', an);
       b.classList.toggle('btn-outline', !an);
     });
-    $('browse-grid').innerHTML = vorlagen.map((k, i) => {
-      if (filter !== ALLE && k.set !== filter) return '';
-      const c = SET_COLORS[k.set];
-      return `<li><button class="vorlage" type="button" data-i="${i}" style="--k:${c};--s:${titelFarbe(c)}">
+    const gezeigt = [...new Set(vorlagen.map(k => k.set))].filter(t => filter === ALLE || t === filter);
+    $('browse-grid').innerHTML = gezeigt.map(t => {
+      const c = SET_COLORS[t];
+      const karten = vorlagen.map((k, i) => k.set !== t ? '' : `<li><button class="vorlage" type="button" data-i="${i}" style="--k:${c};--s:${titelFarbe(c)}">
         <span class="vorlage-titel">${esc(k.titel)}</span>
         <span class="vorlage-text">${fest(k.beschreibung)}</span>
-      </button></li>`;
+      </button></li>`).filter(Boolean);
+      const kopf = filter === ALLE ? `<h3 class="vorlagen-typ">${esc(t)} <span>${karten.length} Karten</span></h3>` : '';
+      return `${kopf}<ul class="vorlagen-karten" role="list">${karten.join('')}</ul>`;
     }).join('');
   }
 
