@@ -67,12 +67,12 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Die Amtsleiterin",
-        "beschreibung": "Verantwortet Fristen, Budget und Team. Sucht nach Entlastung, die rechtlich hält und die der Personalrat mitträgt."
+        "beschreibung": "Verantwortet Fristen, Budget und Team. Sucht Entlastung, die rechtssicher ist und die der Personalrat mitträgt."
       },
       {
         "set": "Persona",
         "titel": "Die alleinerziehende Mutter",
-        "beschreibung": "Erledigt Behördensachen spät am Abend auf dem Handy. Braucht kurze Wege und möchte nichts zweimal angeben."
+        "beschreibung": "Erledigt Behördensachen spätabends auf dem Handy. Möchte wenig tippen und nichts zweimal angeben."
       },
       {
         "set": "Persona",
@@ -97,12 +97,12 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Der IT-Leiter der Kommune",
-        "beschreibung": "Hält viele Fachprogramme mit wenig Personal am Laufen. Achtet auf Datenschutz, Schnittstellen und Abhängigkeit von Anbietern."
+        "beschreibung": "Hält viele Fachprogramme mit wenig Personal am Laufen. Achtet auf Datenschutz und Schnittstellen und will von Anbietern unabhängig bleiben."
       },
       {
         "set": "Mission",
         "titel": "Schneller entscheiden",
-        "beschreibung": "Vollständige Anträge liegen nicht mehr wochenlang. Erreicht, wenn die Bearbeitungszeit sinkt und die Bescheide trotzdem stimmen."
+        "beschreibung": "Vollständige Anträge bleiben nicht mehr wochenlang liegen. Erreicht, wenn die Bearbeitungszeit sinkt und die Bescheide trotzdem stimmen."
       },
       {
         "set": "Mission",
@@ -167,7 +167,7 @@ const kartenSets = [
       {
         "set": "Datenquelle",
         "titel": "Anfragen & Meldungen",
-        "beschreibung": "Was Menschen der Verwaltung schreiben oder sagen. (z. B. Anrufe, E-Mails, Mängelmelder mit Foto)."
+        "beschreibung": "Was Menschen dem Amt schreiben oder sagen. (z. B. Anrufe, E-Mails, Mängelmelder mit Foto)."
       },
       {
         "set": "Datenquelle",
@@ -202,7 +202,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Zugang ohne Internet",
-        "beschreibung": "Diskussion: Wer kommt mit unserer Lösung nicht zurecht? Gibt es weiter einen Weg über Schalter, Telefon oder Brief?"
+        "beschreibung": "Diskussion: Wer kommt mit unserer Lösung nicht zurecht? Gibt es weiterhin einen Weg über Schalter, Telefon oder Brief?"
       },
       {
         "set": "Reflexion",
@@ -217,7 +217,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Abhängig vom Anbieter",
-        "beschreibung": "Diskussion: Wo laufen die Daten, und wer kontrolliert das System? Kommen wir in fünf Jahren noch davon los?"
+        "beschreibung": "Diskussion: Wo werden die Daten verarbeitet, und wer kontrolliert das System? Kommen wir in fünf Jahren noch davon los?"
       },
       {
         "set": "Reflexion",
@@ -232,7 +232,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Öffentlich nachvollziehbar",
-        "beschreibung": "Diskussion: Wissen Bürger:innen, wo wir KI einsetzen? Steht es an einer Stelle, die alle finden und verstehen?"
+        "beschreibung": "Diskussion: Wissen Bürger:innen, wo wir KI einsetzen? Können alle finden und verstehen, was wir dazu veröffentlichen?"
       }
     ]
   },
@@ -243,7 +243,7 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Beratung & Hilfe",
-        "beschreibung": "Beratungsstellen für Schulden, Sucht, Flucht oder Gewalt. Es geht um Vertrauen, Schweigepflicht und schnelle Hilfe."
+        "beschreibung": "Beratung bei Schulden, Sucht, Flucht oder Gewalt. Es geht um Vertrauen, Schweigepflicht und schnelle Hilfe."
       },
       {
         "set": "Szenario",
@@ -268,7 +268,7 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Ankommen nach der Flucht",
-        "beschreibung": "Die ersten Monate in einem neuen Land. Es geht um Sprache, Wohnung, Behördenwege und Patenschaften."
+        "beschreibung": "Die ersten Monate in einem neuen Land. Es geht um Sprache, Wohnung, Behördengänge und Patenschaften."
       },
       {
         "set": "Szenario",
@@ -278,22 +278,22 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Inklusion & Selbsthilfe",
-        "beschreibung": "Menschen vertreten ihre Interessen selbst. Es geht um Austausch, Zugang und Hilfsmittel, die im Alltag taugen."
+        "beschreibung": "Menschen vertreten ihre Interessen selbst. Es geht um Austausch, Zugang und Hilfsmittel, die sich im Alltag bewähren."
       },
       {
         "set": "Szenario",
         "titel": "Kultur im Stadtteil",
-        "beschreibung": "Stadtteilzentren, Chöre, Feste. Es geht um Programm für alle, kleine Budgets und ein Publikum, das mitgestaltet."
+        "beschreibung": "Stadtteilzentren, Chöre, Feste. Es geht um ein Programm für alle, kleine Budgets und ein Publikum, das mitgestaltet."
       },
       {
         "set": "Persona",
         "titel": "Die Freiwillige mit wenig Zeit",
-        "beschreibung": "Hilft gern, aber nur zwei Stunden in der Woche. Möchte sofort loslegen und keine langen Formulare ausfüllen."
+        "beschreibung": "Hilft gern, hat aber nur zwei Stunden in der Woche. Möchte sofort loslegen und keine langen Formulare ausfüllen."
       },
       {
         "set": "Persona",
         "titel": "Der Vorstand im Ehrenamt",
-        "beschreibung": "Macht Kasse, Einladungen und Protokolle nach Feierabend. Sucht seit Jahren eine Nachfolge."
+        "beschreibung": "Führt nach Feierabend Kasse, Listen und Protokoll. Sucht seit Jahren eine Nachfolge."
       },
       {
         "set": "Persona",
@@ -313,7 +313,7 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Der ehrenamtliche Dolmetscher",
-        "beschreibung": "Übersetzt beim Arzt und auf dem Amt. Hört viel Schweres und bräuchte selbst manchmal Entlastung."
+        "beschreibung": "Dolmetscht beim Arzt und auf dem Amt. Hört viel Schweres und bräuchte selbst manchmal Entlastung."
       },
       {
         "set": "Persona",
@@ -323,7 +323,7 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Der Aktivist",
-        "beschreibung": "Reagiert schnell auf Nachrichten und Gerüchte. Braucht geprüfte Fakten und Schutz vor Angriffen im Netz."
+        "beschreibung": "Plant Aktionen und muss schnell reagieren. Braucht geprüfte Fakten und Schutz vor Angriffen im Netz."
       },
       {
         "set": "Persona",
@@ -343,7 +343,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Förderanträge schaffen",
-        "beschreibung": "Auch kleine Vereine kommen an Mittel. Erreicht, wenn ein guter Antrag keinen ganzen Monat mehr kostet."
+        "beschreibung": "Auch kleine Vereine kommen an Fördermittel. Erreicht, wenn ein guter Antrag keinen ganzen Monat mehr kostet."
       },
       {
         "set": "Mission",
@@ -358,7 +358,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Alle reden mit",
-        "beschreibung": "Treffen gelingen mit mehreren Sprachen, mit und ohne Behinderung. Erreicht, wenn sich Menschen beteiligen, die bisher geschwiegen haben."
+        "beschreibung": "Treffen sind mehrsprachig und barrierefrei. Erreicht, wenn sich Menschen beteiligen, die bisher geschwiegen haben."
       },
       {
         "set": "Mission",
@@ -387,7 +387,7 @@ const kartenSets = [
       },
       {
         "set": "Datenquelle",
-        "titel": "Spenden & Förderung",
+        "titel": "Kasse & Nachweise",
         "beschreibung": "Zahlen und Texte rund ums Geld. (z. B. Spendenlisten, Förderrichtlinien, Verwendungsnachweise)."
       },
       {
@@ -438,7 +438,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Wo es Menschen braucht",
-        "beschreibung": "Diskussion: Wo hilft ein Automat, und wo braucht es einen Menschen? Was geht verloren, wenn das Gespräch wegfällt?"
+        "beschreibung": "Diskussion: Wo hilft eine Maschine, und wo braucht es einen Menschen? Was geht verloren, wenn das Gespräch wegfällt?"
       },
       {
         "set": "Reflexion",
@@ -453,7 +453,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Bilder von Not",
-        "beschreibung": "Diskussion: Zeigen wir echte Menschen, erfundene Bilder oder gar keine? Wahren Texte und Fotos ihre Würde?"
+        "beschreibung": "Diskussion: Zeigen wir echte Menschen, erfundene Bilder oder gar keine? Wahren wir die Würde der Menschen?"
       },
       {
         "set": "Reflexion",
@@ -504,7 +504,7 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Handwerk & Baustelle",
-        "beschreibung": "Aufmaß, Material, Termine, Wetter. Es geht um Planung, die auch draußen funktioniert, und um Dokumentation ohne Zettel."
+        "beschreibung": "Aufmaß, Material, Termine, Wetter. Es geht um Planung, die auch draußen funktioniert, und um Dokumentation ohne Zettelwirtschaft."
       },
       {
         "set": "Szenario",
@@ -579,7 +579,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Erfahrung weitergeben",
-        "beschreibung": "Wissen bleibt im Betrieb, auch wenn jemand geht. Erreicht, wenn Neue Antworten finden, für die sie früher jemanden anrufen mussten."
+        "beschreibung": "Wissen bleibt im Betrieb, auch wenn jemand geht. Erreicht, wenn neue Kolleg:innen Antworten finden, ohne jemanden anzurufen."
       },
       {
         "set": "Mission",
@@ -599,12 +599,12 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Energie & Material sparen",
-        "beschreibung": "Der Betrieb weiß, wo er verschwendet. Erreicht, wenn der Verbrauch je Stück sinkt und die Qualität bleibt."
+        "beschreibung": "Der Betrieb weiß, wo er zu viel verbraucht. Erreicht, wenn der Verbrauch je Stück sinkt und die Qualität bleibt."
       },
       {
         "set": "Mission",
         "titel": "Bedarf besser planen",
-        "beschreibung": "Personal und Material passen zur Auftragslage. Erreicht, wenn weniger liegen bleibt und weniger Überstunden anfallen."
+        "beschreibung": "Personal und Material passen zur Auftragslage. Erreicht, wenn keine Arbeit liegen bleibt und weniger Überstunden anfallen."
       },
       {
         "set": "Datenquelle",
@@ -629,7 +629,7 @@ const kartenSets = [
       {
         "set": "Datenquelle",
         "titel": "Technische Unterlagen",
-        "beschreibung": "Beschreibt, wie etwas gebaut ist und repariert wird. (z. B. Handbücher, Zeichnungen, Stücklisten, Wartungsberichte)."
+        "beschreibung": "Zeigen, wie etwas gebaut ist und repariert wird. (z. B. Handbücher, Zeichnungen, Stücklisten, Wartungsberichte)."
       },
       {
         "set": "Datenquelle",
@@ -720,12 +720,12 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Treffpunkt & Freizeit",
-        "beschreibung": "Seniorencafé, Chor, Sportgruppe. Es geht um Kontakte, Angebote in der Nähe und darum, wieder hinzugehen."
+        "beschreibung": "Seniorencafé, Chor, Sportgruppe. Es geht um Kontakte, Angebote in der Nähe und darum, gern wiederzukommen."
       },
       {
         "set": "Szenario",
         "titel": "Unterwegs sein",
-        "beschreibung": "Einkaufen, Bus fahren, Spazieren. Es geht um Bänke, Toiletten, Stufen und sichere Wege nach Hause."
+        "beschreibung": "Einkaufen, Bus fahren, spazieren gehen. Es geht um Bänke, Toiletten, Stufen und sichere Wege nach Hause."
       },
       {
         "set": "Szenario",
@@ -745,12 +745,12 @@ const kartenSets = [
       {
         "set": "Szenario",
         "titel": "Leben mit Demenz",
-        "beschreibung": "Vertrautes bleibt, Neues verschwindet. Es geht um Orientierung, Sicherheit und schöne Momente, auch für die Angehörigen."
+        "beschreibung": "Vertrautes bleibt länger als Neues. Es geht um Orientierung, Sicherheit und schöne Momente, auch für die Angehörigen."
       },
       {
         "set": "Persona",
         "titel": "Die 82-Jährige, die allein lebt",
-        "beschreibung": "Kommt gut zurecht und will das auch bleiben. Möchte Hilfe, wenn sie sie ruft, und sonst ihre Ruhe."
+        "beschreibung": "Kommt gut zurecht, und so soll es bleiben. Möchte Hilfe, wenn sie darum bittet, und sonst ihre Ruhe."
       },
       {
         "set": "Persona",
@@ -780,7 +780,7 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Der Mann, der kaum noch sieht",
-        "beschreibung": "Kennt seine Wohnung auswendig, draußen wird es schwierig. Verlässt sich auf Stimme, Tasten und Gewohnheit."
+        "beschreibung": "Kennt seine Wohnung auswendig, draußen wird es schwierig. Verlässt sich auf Gehör, Tastsinn und Gewohnheit."
       },
       {
         "set": "Persona",
@@ -820,7 +820,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Vor Betrug schützen",
-        "beschreibung": "Falsche Enkel und gefälschte Mails werden erkannt. Erreicht, wenn Menschen rechtzeitig stutzig werden und sich niemand schämt."
+        "beschreibung": "Falsche Enkel und gefälschte Nachrichten werden erkannt. Erreicht, wenn Menschen rechtzeitig stutzig werden und sich niemand schämt."
       },
       {
         "set": "Mission",
@@ -834,13 +834,13 @@ const kartenSets = [
       },
       {
         "set": "Mission",
-        "titel": "Technik ohne Hürde",
-        "beschreibung": "Geräte lassen sich ohne Anleitung bedienen, auch mit zittrigen Händen. Erreicht, wenn niemand die Enkel rufen muss."
+        "titel": "Technik ohne Hürden",
+        "beschreibung": "Geräte lassen sich ohne Anleitung bedienen, auch mit zittrigen Händen. Erreicht, wenn es ohne fremde Hilfe klappt."
       },
       {
         "set": "Datenquelle",
         "titel": "Gesundheitswerte",
-        "beschreibung": "Messungen des Körpers über die Zeit. (z. B. Blutdruck, Blutzucker, Gewicht, Puls, Schlaf)."
+        "beschreibung": "Messwerte des Körpers über die Zeit. (z. B. Blutdruck, Blutzucker, Gewicht, Puls, Schlaf)."
       },
       {
         "set": "Datenquelle",
@@ -860,7 +860,7 @@ const kartenSets = [
       {
         "set": "Datenquelle",
         "titel": "Stimme & Sprache",
-        "beschreibung": "Aufnahmen von Gesprächen und Anrufen. (z. B. Sprachbefehle, Hausnotruf, Sprachnachrichten, Dialekt)."
+        "beschreibung": "Aufnahmen von Gesprächen und Anrufen. (z. B. Sprachbefehle, Hausnotruf, Nachrichten im Dialekt)."
       },
       {
         "set": "Datenquelle",
@@ -875,7 +875,7 @@ const kartenSets = [
       {
         "set": "Datenquelle",
         "titel": "Briefe & Verträge",
-        "beschreibung": "Post, die niemand gern öffnet. (z. B. Rentenbescheid, Pflegekasse, Nebenkosten, Versicherungen)."
+        "beschreibung": "Post, die niemand gern öffnet. (z. B. Rentenbescheid, Brief der Pflegekasse, Nebenkostenabrechnung)."
       },
       {
         "set": "Datenquelle",
@@ -899,8 +899,8 @@ const kartenSets = [
       },
       {
         "set": "Reflexion",
-        "titel": "Ersetzt es den Besuch?",
-        "beschreibung": "Diskussion: Kommt die Familie seltener, weil die Technik ja aufpasst? Was fehlt, wenn niemand mehr klingelt?"
+        "titel": "Ersetzt Technik den Besuch?",
+        "beschreibung": "Diskussion: Kommt die Familie seltener, weil ja ein Gerät aufpasst? Was fehlt, wenn niemand mehr klingelt?"
       },
       {
         "set": "Reflexion",
@@ -915,7 +915,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Täuschend menschlich",
-        "beschreibung": "Diskussion: Weiß die Person, dass sie mit einer Maschine spricht? Ist es in Ordnung, wenn sie sie für einen Freund hält?"
+        "beschreibung": "Diskussion: Weiß die Person, dass sie mit einer Maschine spricht? Ist es in Ordnung, die KI für einen Freund zu halten?"
       },
       {
         "set": "Reflexion",
@@ -924,8 +924,8 @@ const kartenSets = [
       },
       {
         "set": "Reflexion",
-        "titel": "Gesundheitsdaten der Familie zeigen?",
-        "beschreibung": "Diskussion: Welche Werte gehen Kinder, Pflegedienst oder Kasse etwas an? Wer legt das fest, und lässt es sich ändern?"
+        "titel": "Wer darf Gesundheitsdaten sehen?",
+        "beschreibung": "Diskussion: Welche Werte gehen Familie, Pflegedienst oder Krankenkasse etwas an? Wer legt das fest, und lässt es sich ändern?"
       }
     ]
   },
@@ -985,13 +985,13 @@ const kartenSets = [
       },
       {
         "set": "Persona",
-        "titel": "Der Schüler, der immer zuerst fertig ist",
-        "beschreibung": "Langweilt sich und stört dann. Braucht Aufgaben, an denen er wirklich knobeln muss."
+        "titel": "Die Schülerin, die immer zuerst fertig ist",
+        "beschreibung": "Langweilt sich und stört dann. Braucht Aufgaben, die sie wirklich fordern."
       },
       {
         "set": "Persona",
-        "titel": "Die Schülerin, die sich nie meldet",
-        "beschreibung": "Weiß oft die Antwort und sagt nichts. Traut sich eher, wenn sie erst allein nachdenken darf."
+        "titel": "Der Schüler, der sich nie meldet",
+        "beschreibung": "Weiß oft die Antwort und sagt nichts. Traut sich eher, wenn er erst allein nachdenken darf."
       },
       {
         "set": "Persona",
@@ -1061,12 +1061,12 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "KI durchschauen",
-        "beschreibung": "Schüler:innen wissen, wie KI arbeitet und wo sie irrt. Erreicht, wenn sie begründen können, wann sie sie nutzen und wann nicht."
+        "beschreibung": "Schüler:innen wissen, wie KI arbeitet und wo sie irrt. Erreicht, wenn sie begründen können, wann sie KI nutzen und wann nicht."
       },
       {
         "set": "Mission",
         "titel": "Früh merken, wenn etwas nicht stimmt",
-        "beschreibung": "Rückzug, Fehlzeiten, Streit bleiben nicht unbemerkt. Erreicht, wenn ein Mensch das Gespräch sucht, bevor es zu spät ist."
+        "beschreibung": "Rückzug, Fehlzeiten und Streit bleiben nicht unbemerkt. Erreicht, wenn ein Mensch das Gespräch sucht, bevor es zu spät ist."
       },
       {
         "set": "Datenquelle",
@@ -1121,7 +1121,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Selbst gedacht?",
-        "beschreibung": "Diskussion: Was lernt man noch, wenn die KI die Aufgabe löst? Welche Mühe ist wichtig, und welche können wir sparen?"
+        "beschreibung": "Diskussion: Was lernt man noch, wenn die KI die Aufgabe löst? Welche Mühe ist wichtig, und welche sparen wir uns?"
       },
       {
         "set": "Reflexion",
@@ -1141,7 +1141,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Gefühle bleiben privat",
-        "beschreibung": "Diskussion: Soll eine KI Stimmung oder Aufmerksamkeit messen? Die EU verbietet das Erkennen von Gefühlen in Schulen bis auf wenige Ausnahmen."
+        "beschreibung": "Diskussion: Soll eine KI Stimmung oder Aufmerksamkeit messen? In der EU ist Gefühlserkennung durch KI an Schulen bis auf wenige Ausnahmen verboten."
       },
       {
         "set": "Reflexion",
@@ -1217,12 +1217,12 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "Die Wiedereinsteigerin",
-        "beschreibung": "War zehn Jahre bei den Kindern. Kann mehr, als sie sich zutraut, und sucht den richtigen Einstieg."
+        "beschreibung": "War zehn Jahre für die Kinder zu Hause. Kann mehr, als sie sich zutraut, und sucht den richtigen Einstieg."
       },
       {
         "set": "Persona",
         "titel": "Der Teilnehmer nach der Frühschicht",
-        "beschreibung": "Kommt müde in den Abendkurs. Braucht Pausen, klare Ziele und Übungen, die in den Bus passen."
+        "beschreibung": "Kommt müde in den Abendkurs. Braucht Pausen, klare Ziele und Übungen für die Busfahrt."
       },
       {
         "set": "Persona",
@@ -1257,7 +1257,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Den passenden Kurs finden",
-        "beschreibung": "Menschen finden, was zu Ziel, Niveau und Zeit passt. Erreicht, wenn weniger Kurse abgebrochen werden."
+        "beschreibung": "Menschen finden, was zu Ziel, Niveau und Zeit passt. Erreicht, wenn kaum noch jemand den Kurs wechseln muss."
       },
       {
         "set": "Mission",
@@ -1297,7 +1297,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "KI selbstbewusst nutzen",
-        "beschreibung": "Erwachsene probieren KI aus und kennen ihre Grenzen. Erreicht, wenn sie Ergebnisse prüfen und auch mal ablehnen."
+        "beschreibung": "Erwachsene probieren KI aus und wissen, was sie nicht kann. Erreicht, wenn sie Ergebnisse prüfen und auch mal verwerfen."
       },
       {
         "set": "Datenquelle",
@@ -1322,7 +1322,7 @@ const kartenSets = [
       {
         "set": "Datenquelle",
         "titel": "Rückmeldungen",
-        "beschreibung": "Was Teilnehmende nach dem Kurs sagen. (z. B. Feedbackbögen, Bewertungen, Gespräche in der Pause)."
+        "beschreibung": "Was Teilnehmende über den Kurs sagen. (z. B. Feedbackbögen, Bewertungen, Gespräche in der Pause)."
       },
       {
         "set": "Datenquelle",
@@ -1347,7 +1347,7 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Lernen bleibt freiwillig",
-        "beschreibung": "Diskussion: Schubst die KI Menschen in eine Richtung? Können sie ihre Empfehlungen ablehnen und eigene Umwege gehen?"
+        "beschreibung": "Diskussion: Schubst die KI Menschen in eine Richtung? Können sie Empfehlungen ablehnen und eigene Umwege gehen?"
       },
       {
         "set": "Reflexion",
@@ -1357,12 +1357,12 @@ const kartenSets = [
       {
         "set": "Reflexion",
         "titel": "Folgen für Kursleitungen",
-        "beschreibung": "Diskussion: Nutzt die KI ihr Material, und werden sie dafür bezahlt? Fallen Honorare weg, oder wird die Arbeit besser?"
+        "beschreibung": "Diskussion: Nutzt die KI Material der Kursleitungen, und wer zahlt dafür? Sinken Honorare, oder wird die Arbeit besser?"
       },
       {
         "set": "Reflexion",
         "titel": "Wem gehört das Material?",
-        "beschreibung": "Diskussion: Woher stammen Texte und Bilder, die die KI erzeugt? Dürfen wir sie im Kurs verwenden und weitergeben?"
+        "beschreibung": "Diskussion: Womit wurde die KI trainiert? Dürfen wir ihre Texte und Bilder im Kurs verwenden und weitergeben?"
       },
       {
         "set": "Reflexion",

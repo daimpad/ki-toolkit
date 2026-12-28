@@ -17,12 +17,12 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Social & Youth Services",
-        "beschreibung": "Basic income support, housing benefit, youth welfare. It is about entitlements, deadlines and people in difficult situations."
+        "beschreibung": "Income support, housing benefit, youth welfare. It is about entitlements, deadlines and people in difficult situations."
       },
       {
         "set": "Scenario",
         "titel": "Public Order Office",
-        "beschreibung": "Illegal parking, noise, businesses, events. It is about tips from the public, inspections and proportionate responses."
+        "beschreibung": "Illegal parking, noise, businesses, events. It is about reports from residents, inspections and proportionate action."
       },
       {
         "set": "Scenario",
@@ -47,7 +47,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Internal Services",
-        "beschreibung": "Staff, procurement, files and mail. It is about processes nobody sees from outside and on which everything inside depends."
+        "beschreibung": "Staff, procurement, files and mail. It is about processes that nobody outside sees but everything inside depends on."
       },
       {
         "set": "Persona",
@@ -62,16 +62,16 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Head of Department",
-        "beschreibung": "Is responsible for deadlines, budget and team. Looks for relief that is legally sound and that the staff council supports."
+        "beschreibung": "Is responsible for deadlines, budget and team. Looks for help that is legally sound and that the staff council supports."
       },
       {
         "set": "Persona",
         "titel": "The Single Mother",
-        "beschreibung": "Deals with official matters on her phone late in the evening. Needs short routes and does not want to enter anything twice."
+        "beschreibung": "Deals with official matters on her phone late in the evening. Does not want to type much or enter anything twice."
       },
       {
         "set": "Persona",
-        "titel": "The Newcomer",
+        "titel": "The Recent Immigrant",
         "beschreibung": "Knows neither the offices nor their language. Needs information he understands and someone he can ask."
       },
       {
@@ -86,13 +86,13 @@ const kartenSets = [
       },
       {
         "set": "Persona",
-        "titel": "The Volunteer Councillor",
+        "titel": "The Part-Time Councillor",
         "beschreibung": "Reads hundreds of pages of council papers in the evenings. Wants to know what matters most and what is still open."
       },
       {
         "set": "Persona",
         "titel": "The Municipal IT Manager",
-        "beschreibung": "Keeps many specialist systems running with few staff. Watches over data protection, interfaces and dependence on suppliers."
+        "beschreibung": "Keeps many specialist systems running with few staff. Cares about data protection, interfaces and staying independent of suppliers."
       },
       {
         "set": "Mission",
@@ -117,7 +117,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Repair Damage Early",
-        "beschreibung": "Potholes, diseased trees and broken lamps are noticed before anything happens. Achieved when reports turn into repairs."
+        "beschreibung": "Potholes, diseased trees and faulty street lights are spotted in time. Achieved when reports lead to repairs."
       },
       {
         "set": "Mission",
@@ -132,7 +132,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Warn Everyone in an Emergency",
-        "beschreibung": "Warnings arrive in time, also for people without a smartphone. Achieved when everyone affected knows what to do."
+        "beschreibung": "Warnings arrive in time, even for people without a smartphone. Achieved when everyone affected knows what to do."
       },
       {
         "set": "Mission",
@@ -162,12 +162,12 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Enquiries & Reports",
-        "beschreibung": "What people write or say to the administration. (e.g. emails, phone calls, defect reports with photos)."
+        "beschreibung": "What people write or say to the authorities. (e.g. phone calls, emails, defect reports with photos)."
       },
       {
         "set": "Data Source",
         "titel": "Maps & Aerial Images",
-        "beschreibung": "Data linked to a place. (e.g. land register maps, utility plans, tree inventory, drone images)."
+        "beschreibung": "Data linked to a place. (e.g. cadastral maps, utility plans, tree inventory, drone images)."
       },
       {
         "set": "Data Source",
@@ -226,8 +226,8 @@ const kartenSets = [
       },
       {
         "set": "Reflection",
-        "titel": "Open to the Public",
-        "beschreibung": "Discuss: Do citizens know where we use AI? Is it written somewhere that everyone can find and understand?"
+        "titel": "Transparent to Everyone",
+        "beschreibung": "Discuss: Do citizens know where we use AI? Can everyone find and understand what we publish about it?"
       }
     ]
   },
@@ -238,7 +238,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Advice & Support",
-        "beschreibung": "Advice centres for debt, addiction, displacement or violence. It is about trust, confidentiality and quick help."
+        "beschreibung": "Help with debt, addiction, displacement or violence. It is about trust, confidentiality and quick support."
       },
       {
         "set": "Scenario",
@@ -247,7 +247,7 @@ const kartenSets = [
       },
       {
         "set": "Scenario",
-        "titel": "Club Life",
+        "titel": "Clubs & Societies",
         "beschreibung": "Sport, music, traditions. It is about members, dates and committee work after hours."
       },
       {
@@ -262,18 +262,18 @@ const kartenSets = [
       },
       {
         "set": "Scenario",
-        "titel": "Arriving After Displacement",
+        "titel": "Settling in as a Refugee",
         "beschreibung": "The first months in a new country. It is about language, housing, dealing with authorities and mentoring."
       },
       {
         "set": "Scenario",
         "titel": "Donations & Grants",
-        "beschreibung": "Applications, evidence, thank-you letters. It is about money that arrives in time and reports that are honest."
+        "beschreibung": "Applications, spending reports, thank-you letters. It is about money that arrives in time and honest reporting."
       },
       {
         "set": "Scenario",
-        "titel": "Inclusion & Self-Help",
-        "beschreibung": "People speak up for themselves. It is about exchange, access and aids that work in everyday life."
+        "titel": "Inclusion & Peer Support",
+        "beschreibung": "People speak up for themselves. It is about sharing experience, access and aids that work in everyday life."
       },
       {
         "set": "Scenario",
@@ -283,12 +283,12 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Volunteer with Little Time",
-        "beschreibung": "Is happy to help, but only two hours a week. Wants to get started right away without filling in long forms."
+        "beschreibung": "Likes to help but has only two hours a week. Wants to get started right away without filling in long forms."
       },
       {
         "set": "Persona",
         "titel": "The Volunteer Chair",
-        "beschreibung": "Does the accounts, invitations and minutes after work. Has been looking for a successor for years."
+        "beschreibung": "Keeps the accounts, lists and minutes after work. Has been looking for a successor for years."
       },
       {
         "set": "Persona",
@@ -313,12 +313,12 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Grants Officer at a Foundation",
-        "beschreibung": "Reads many applications and wants to see impact. Needs comparable information without overwhelming small associations."
+        "beschreibung": "Reads many applications and wants to see impact. Needs comparable information without overwhelming small groups."
       },
       {
         "set": "Persona",
         "titel": "The Activist",
-        "beschreibung": "Reacts quickly to news and rumours. Needs verified facts and protection from attacks online."
+        "beschreibung": "Runs campaigns and has to react fast. Needs verified facts and protection from attacks online."
       },
       {
         "set": "Persona",
@@ -328,17 +328,17 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Less Paperwork, More Time",
-        "beschreibung": "Reports and documentation take less effort. Achieved when the time saved benefits people."
+        "beschreibung": "Reports and records take less time. Achieved when that time goes into helping people."
       },
       {
         "set": "Mission",
-        "titel": "Win New Volunteers",
-        "beschreibung": "People find a commitment that suits them. Achieved when they are still there after three months."
+        "titel": "Recruit New Volunteers",
+        "beschreibung": "People find a role that suits them. Achieved when they are still there after three months."
       },
       {
         "set": "Mission",
         "titel": "Get Grant Applications Done",
-        "beschreibung": "Small associations get funding too. Achieved when a good application no longer takes a whole month."
+        "beschreibung": "Small groups get funding too. Achieved when a good application no longer takes a whole month."
       },
       {
         "set": "Mission",
@@ -347,18 +347,18 @@ const kartenSets = [
       },
       {
         "set": "Mission",
-        "titel": "Counter False Reports",
+        "titel": "Counter Misinformation",
         "beschreibung": "Rumours are spotted and answered factually. Achieved when the correct information arrives in time."
       },
       {
         "set": "Mission",
         "titel": "Everyone Has a Say",
-        "beschreibung": "Meetings work with several languages, with and without disabilities. Achieved when people take part who used to stay silent."
+        "beschreibung": "Meetings are multilingual and accessible. Achieved when people who used to stay silent take part."
       },
       {
         "set": "Mission",
         "titel": "Show Impact",
-        "beschreibung": "The association knows what its work changes. Achieved when figures and stories match and are honest."
+        "beschreibung": "The group knows what its work changes. Achieved when figures and stories match and are honest."
       },
       {
         "set": "Mission",
@@ -382,7 +382,7 @@ const kartenSets = [
       },
       {
         "set": "Data Source",
-        "titel": "Donations & Funding",
+        "titel": "Accounts & Records",
         "beschreibung": "Figures and texts about money. (e.g. donation lists, funding guidelines, proof of how funds were used)."
       },
       {
@@ -403,7 +403,7 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Minutes & Annual Reports",
-        "beschreibung": "The association’s memory. (e.g. resolutions, invitations, statutes, old project applications)."
+        "beschreibung": "The group’s memory. (e.g. resolutions, invitations, constitution, old project applications)."
       },
       {
         "set": "Data Source",
@@ -423,12 +423,12 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Not without Those Affected",
-        "beschreibung": "Discuss: Did the people it is meant for help to develop it? What do they say about it, and who is listening?"
+        "beschreibung": "Discuss: Were the people it is meant for involved early on? What do they say about it, and who is listening?"
       },
       {
         "set": "Reflection",
         "titel": "Confidential Conversations",
-        "beschreibung": "Discuss: May an AI listen in or analyse? Do people seeking advice know, and can they say no without losing support?"
+        "beschreibung": "Discuss: May an AI listen in or analyse what is said? Do people know, and can they say no without losing support?"
       },
       {
         "set": "Reflection",
@@ -448,7 +448,7 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Images of Hardship",
-        "beschreibung": "Discuss: Do we show real people, invented images or none at all? Do texts and photos preserve people’s dignity?"
+        "beschreibung": "Discuss: Do we show real people, invented images or none at all? Do we respect people’s dignity?"
       },
       {
         "set": "Reflection",
@@ -493,8 +493,8 @@ const kartenSets = [
       },
       {
         "set": "Scenario",
-        "titel": "Accounting & Controlling",
-        "beschreibung": "Invoices, receipts, month-end closing. It is about correct figures, fixed deadlines and irregularities that someone checks."
+        "titel": "Accounting & Financial Control",
+        "beschreibung": "Invoices, receipts, month-end close. It is about correct figures, fixed deadlines and irregularities that someone checks."
       },
       {
         "set": "Scenario",
@@ -504,7 +504,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Product Development",
-        "beschreibung": "Ideas, drafts, tests. It is about the knowledge of customers and technology that goes into new products."
+        "beschreibung": "Ideas, designs, tests. It is about the knowledge of customers and technology that goes into new products."
       },
       {
         "set": "Scenario",
@@ -513,8 +513,8 @@ const kartenSets = [
       },
       {
         "set": "Persona",
-        "titel": "The Hotline Agent",
-        "beschreibung": "Handles sixty conversations a day. Needs the right answer immediately and backing when someone gets loud."
+        "titel": "The Call Centre Agent",
+        "beschreibung": "Handles sixty calls a day. Needs the right answer immediately and support when a caller turns abusive."
       },
       {
         "set": "Persona",
@@ -539,7 +539,7 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Works Council Member",
-        "beschreibung": "Makes sure new technology does not monitor or push out anyone. Wants to be asked early on."
+        "beschreibung": "Makes sure new technology does not monitor anyone or push them out. Wants to be asked early on."
       },
       {
         "set": "Persona",
@@ -574,12 +574,12 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Pass on Experience",
-        "beschreibung": "Knowledge stays in the company even when someone leaves. Achieved when new staff find answers they used to have to phone someone for."
+        "beschreibung": "Knowledge stays in the company even when someone leaves. Achieved when new staff find answers without having to phone anyone."
       },
       {
         "set": "Mission",
         "titel": "Invoices without Retyping",
-        "beschreibung": "Receipts are read, matched and checked. Achieved when only special cases end up on someone’s desk."
+        "beschreibung": "Invoices are read, matched and checked. Achieved when only special cases end up on someone’s desk."
       },
       {
         "set": "Mission",
@@ -594,12 +594,12 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Save Energy & Materials",
-        "beschreibung": "The company knows where it is wasteful. Achieved when consumption per unit falls and quality stays the same."
+        "beschreibung": "The company knows where it uses too much. Achieved when consumption per unit falls and quality stays the same."
       },
       {
         "set": "Mission",
-        "titel": "Plan Demand Better",
-        "beschreibung": "Staff and materials match the order situation. Achieved when less is left over and there is less overtime."
+        "titel": "Plan Ahead Better",
+        "beschreibung": "Staff and materials match the orders. Achieved when no work is left undone and there is less overtime."
       },
       {
         "set": "Data Source",
@@ -624,7 +624,7 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Technical Documents",
-        "beschreibung": "Describe how something is built and repaired. (e.g. manuals, drawings, parts lists, maintenance reports)."
+        "beschreibung": "Show how something is built and repaired. (e.g. manuals, drawings, parts lists, maintenance reports)."
       },
       {
         "set": "Data Source",
@@ -653,7 +653,7 @@ const kartenSets = [
       },
       {
         "set": "Reflection",
-        "titel": "Works Council & Co-Determination",
+        "titel": "Works Council & Staff Voice",
         "beschreibung": "Discuss: When do we involve the works council and the staff? What would they ask first?"
       },
       {
@@ -700,7 +700,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Growing Old at Home",
-        "beschreibung": "One’s own home, familiar routes, small obstacles. It is about safety, housekeeping and as much independence as possible."
+        "beschreibung": "One’s own home, familiar routes, small obstacles. It is about safety, housework and as much independence as possible."
       },
       {
         "set": "Scenario",
@@ -715,7 +715,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Meeting Places & Leisure",
-        "beschreibung": "Seniors’ café, choir, exercise group. It is about contacts, activities nearby and going back again."
+        "beschreibung": "Seniors’ café, choir, exercise group. It is about company, activities nearby and wanting to come back."
       },
       {
         "set": "Scenario",
@@ -740,12 +740,12 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Living with Dementia",
-        "beschreibung": "The familiar stays, the new slips away. It is about orientation, safety and good moments, for relatives too."
+        "beschreibung": "The familiar lasts longer than the new. It is about orientation, safety and good moments, for relatives too."
       },
       {
         "set": "Persona",
         "titel": "The 82-Year-Old Living Alone",
-        "beschreibung": "Manages well and wants to keep it that way. Wants help when she calls for it and otherwise to be left in peace."
+        "beschreibung": "Manages well and wants to keep it that way. Wants help when she asks for it and otherwise to be left in peace."
       },
       {
         "set": "Persona",
@@ -755,7 +755,7 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Daughter in Another City",
-        "beschreibung": "Organises a lot by phone and worries. Wants to know how things are without controlling."
+        "beschreibung": "Organises a lot by phone and worries. Wants to know how things are without checking up all the time."
       },
       {
         "set": "Persona",
@@ -775,11 +775,11 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Man Who Can Hardly See",
-        "beschreibung": "Knows his home by heart, but outside it gets difficult. Relies on voice, touch and habit."
+        "beschreibung": "Knows his home by heart, but outside it gets difficult. Relies on hearing, touch and habit."
       },
       {
         "set": "Persona",
-        "titel": "The Pensioner with Two Homes",
+        "titel": "The Pensioner with Two Homelands",
         "beschreibung": "Came here to work when she was young and stayed. In old age she prefers to speak her first language again."
       },
       {
@@ -804,7 +804,7 @@ const kartenSets = [
       },
       {
         "set": "Mission",
-        "titel": "Relieve Relatives",
+        "titel": "Support Family Carers",
         "beschreibung": "Care is spread over more shoulders. Achieved when carers can sleep, work and see friends again."
       },
       {
@@ -815,7 +815,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Protect Against Fraud",
-        "beschreibung": "Fake grandchildren and forged emails are recognised. Achieved when people become suspicious in time and nobody feels ashamed."
+        "beschreibung": "Fake “relatives” and forged messages are spotted. Achieved when people become suspicious in time and nobody feels ashamed."
       },
       {
         "set": "Mission",
@@ -830,16 +830,16 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Technology without Hurdles",
-        "beschreibung": "Devices can be used without instructions, even with shaky hands. Achieved when nobody has to call the grandchildren."
+        "beschreibung": "Devices can be used without instructions, even with shaky hands. Achieved when nobody needs to ask for help."
       },
       {
         "set": "Data Source",
         "titel": "Health Readings",
-        "beschreibung": "Measurements of the body over time. (e.g. blood pressure, blood sugar, weight, pulse, sleep)."
+        "beschreibung": "Readings from the body over time. (e.g. blood pressure, blood sugar, weight, pulse, sleep)."
       },
       {
         "set": "Data Source",
-        "titel": "Medication Plan & Findings",
+        "titel": "Medication & Test Results",
         "beschreibung": "Documents from doctors and hospitals. (e.g. medication plan, doctors’ letters, lab results, vaccination record)."
       },
       {
@@ -855,7 +855,7 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Voice & Speech",
-        "beschreibung": "Recordings of conversations and calls. (e.g. voice commands, home emergency calls, voice messages, dialect)."
+        "beschreibung": "Recordings of conversations and calls. (e.g. voice commands, personal alarm calls, messages in dialect)."
       },
       {
         "set": "Data Source",
@@ -870,7 +870,7 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Letters & Contracts",
-        "beschreibung": "Mail that nobody likes to open. (e.g. pension notice, care insurance, service charges, insurance policies)."
+        "beschreibung": "Mail that nobody likes to open. (e.g. pension notice, letter from the care insurer, service charge statement)."
       },
       {
         "set": "Data Source",
@@ -889,13 +889,13 @@ const kartenSets = [
       },
       {
         "set": "Reflection",
-        "titel": "The Right to Be Unreasonable",
-        "beschreibung": "Discuss: May someone eat cake although the app warns against it? Where does care end and patronising begin?"
+        "titel": "The Right to Unwise Choices",
+        "beschreibung": "Discuss: May someone eat cake even if the app warns against it? Where does care end and interference begin?"
       },
       {
         "set": "Reflection",
-        "titel": "Does It Replace the Visit?",
-        "beschreibung": "Discuss: Does the family come less often because the technology is keeping watch? What is missing when nobody rings the bell?"
+        "titel": "Does Technology Replace Visits?",
+        "beschreibung": "Discuss: Does the family come less often because a device is keeping watch? What is missing when nobody rings the bell?"
       },
       {
         "set": "Reflection",
@@ -910,7 +910,7 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Deceptively Human",
-        "beschreibung": "Discuss: Does the person know they are talking to a machine? Is it all right if they think of it as a friend?"
+        "beschreibung": "Discuss: Does the person know they are talking to a machine? Is it all right to think of the AI as a friend?"
       },
       {
         "set": "Reflection",
@@ -919,8 +919,8 @@ const kartenSets = [
       },
       {
         "set": "Reflection",
-        "titel": "Sharing Health Data with Family?",
-        "beschreibung": "Discuss: Which readings concern children, care services or insurers? Who decides that, and can it be changed?"
+        "titel": "Who May See Health Data?",
+        "beschreibung": "Discuss: Which readings should family, care services or insurers see? Who decides, and can it be changed?"
       }
     ]
   },
@@ -981,17 +981,17 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Pupil Who Always Finishes First",
-        "beschreibung": "Gets bored and then disrupts the class. Needs tasks that make him really think."
+        "beschreibung": "Gets bored and then disrupts the class. Needs tasks that make her really think."
       },
       {
         "set": "Persona",
-        "titel": "The Pupil Who Never Raises Her Hand",
-        "beschreibung": "Often knows the answer and says nothing. Is more confident when she can think it over alone first."
+        "titel": "The Pupil Who Never Raises His Hand",
+        "beschreibung": "Often knows the answer and says nothing. Is more confident when he can think it over alone first."
       },
       {
         "set": "Persona",
         "titel": "The Boy with Reading Difficulties",
-        "beschreibung": "Is good at maths and fails at the word problem. Wants to show what he can do without standing out."
+        "beschreibung": "Is good at maths but gets stuck on word problems. Wants to show what he can do without standing out."
       },
       {
         "set": "Persona",
@@ -1055,7 +1055,7 @@ const kartenSets = [
       },
       {
         "set": "Mission",
-        "titel": "See Through AI",
+        "titel": "Understand AI",
         "beschreibung": "Pupils know how AI works and where it goes wrong. Achieved when they can explain when to use it and when not to."
       },
       {
@@ -1070,8 +1070,8 @@ const kartenSets = [
       },
       {
         "set": "Data Source",
-        "titel": "Learning Levels & Grades",
-        "beschreibung": "Results over the school year. (e.g. tests, comparative assessments, support plans, reports)."
+        "titel": "Progress & Grades",
+        "beschreibung": "Results over the school year. (e.g. tests, standardised tests, support plans, reports)."
       },
       {
         "set": "Data Source",
@@ -1100,13 +1100,13 @@ const kartenSets = [
       },
       {
         "set": "Data Source",
-        "titel": "Readings from Science Lessons",
-        "beschreibung": "Data collected by pupils themselves. (e.g. temperature, plant growth, sound level, times in sport)."
+        "titel": "Measurements from Lessons",
+        "beschreibung": "Data collected by pupils themselves. (e.g. temperature, plant growth, sound level, sprint times)."
       },
       {
         "set": "Data Source",
         "titel": "School Surveys",
-        "beschreibung": "What pupils, parents and staff think. (e.g. school climate, canteen, wishes for the all-day programme)."
+        "beschreibung": "What pupils, parents and staff think. (e.g. school climate, canteen, ideas for after-school clubs)."
       },
       {
         "set": "Reflection",
@@ -1115,8 +1115,8 @@ const kartenSets = [
       },
       {
         "set": "Reflection",
-        "titel": "Did You Think of It Yourself?",
-        "beschreibung": "Discuss: What do pupils still learn when the AI solves the task? Which effort matters, and which can we save?"
+        "titel": "Whose Thinking Is It?",
+        "beschreibung": "Discuss: What do pupils still learn when the AI solves the task? Which effort matters, and which can we skip?"
       },
       {
         "set": "Reflection",
@@ -1136,7 +1136,7 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Feelings Stay Private",
-        "beschreibung": "Discuss: Should an AI measure mood or attention? The EU bans emotion recognition in schools with few exceptions."
+        "beschreibung": "Discuss: Should an AI measure mood or attention? The EU bans AI that reads emotions in schools, with few exceptions."
       },
       {
         "set": "Reflection",
@@ -1182,7 +1182,7 @@ const kartenSets = [
       {
         "set": "Scenario",
         "titel": "Online Course",
-        "beschreibung": "Learning at the kitchen table whenever it suits. It is about motivation, questions with nobody opposite and technology that does not get in the way."
+        "beschreibung": "Learning at the kitchen table whenever it suits. It is about motivation, having nobody to ask and technology that does not get in the way."
       },
       {
         "set": "Scenario",
@@ -1191,7 +1191,7 @@ const kartenSets = [
       },
       {
         "set": "Scenario",
-        "titel": "Catching Up on Qualifications",
+        "titel": "Going Back for a Qualification",
         "beschreibung": "Evening school alongside work and family. It is about perseverance, gaps in knowledge and the exam at the end."
       },
       {
@@ -1207,17 +1207,17 @@ const kartenSets = [
       {
         "set": "Persona",
         "titel": "The Freelance Course Tutor",
-        "beschreibung": "Teaches in three places and prepares unpaid. Needs good materials and reliability."
+        "beschreibung": "Teaches in three places and is not paid for preparation. Needs good materials and reliability."
       },
       {
         "set": "Persona",
         "titel": "The Woman Returning to Work",
-        "beschreibung": "Spent ten years with her children. Can do more than she thinks and is looking for the right way back in."
+        "beschreibung": "Spent ten years at home with her children. Can do more than she thinks and is looking for the right way back in."
       },
       {
         "set": "Persona",
         "titel": "The Participant After the Early Shift",
-        "beschreibung": "Comes to the evening course tired. Needs breaks, clear goals and exercises that fit into a bus ride."
+        "beschreibung": "Comes to the evening course tired. Needs breaks, clear goals and exercises for the bus ride."
       },
       {
         "set": "Persona",
@@ -1231,7 +1231,7 @@ const kartenSets = [
       },
       {
         "set": "Persona",
-        "titel": "The Man Retraining",
+        "titel": "The Career Changer",
         "beschreibung": "Has to change careers at fifty. Has a lot of experience and little practice in studying."
       },
       {
@@ -1252,7 +1252,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Find the Right Course",
-        "beschreibung": "People find what suits their goal, level and schedule. Achieved when fewer courses are abandoned."
+        "beschreibung": "People find what suits their goal, level and schedule. Achieved when hardly anyone needs to switch courses."
       },
       {
         "set": "Mission",
@@ -1292,7 +1292,7 @@ const kartenSets = [
       {
         "set": "Mission",
         "titel": "Use AI with Confidence",
-        "beschreibung": "Adults try out AI and know its limits. Achieved when they check results and sometimes reject them."
+        "beschreibung": "Adults try out AI and know what it cannot do. Achieved when they check results and sometimes discard them."
       },
       {
         "set": "Data Source",
@@ -1317,7 +1317,7 @@ const kartenSets = [
       {
         "set": "Data Source",
         "titel": "Feedback",
-        "beschreibung": "What participants say after the course. (e.g. feedback forms, ratings, conversations during breaks)."
+        "beschreibung": "What participants say about the course. (e.g. feedback forms, ratings, conversations during breaks)."
       },
       {
         "set": "Data Source",
@@ -1342,7 +1342,7 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Learning Stays Voluntary",
-        "beschreibung": "Discuss: Does the AI nudge people in one direction? Can they reject its recommendations and take their own detours?"
+        "beschreibung": "Discuss: Does the AI nudge people in one direction? Can they reject its recommendations and go their own way?"
       },
       {
         "set": "Reflection",
@@ -1352,12 +1352,12 @@ const kartenSets = [
       {
         "set": "Reflection",
         "titel": "Consequences for Tutors",
-        "beschreibung": "Discuss: Does the AI use their materials, and are they paid for it? Do fees disappear, or does the work get better?"
+        "beschreibung": "Discuss: Does the AI use tutors’ materials, and who pays for them? Do fees fall, or does the work get better?"
       },
       {
         "set": "Reflection",
         "titel": "Who Owns the Material?",
-        "beschreibung": "Discuss: Where do the texts and images generated by the AI come from? May we use them in the course and pass them on?"
+        "beschreibung": "Discuss: What was the AI trained on? May we use its texts and images in the course and pass them on?"
       },
       {
         "set": "Reflection",
