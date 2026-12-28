@@ -56,42 +56,41 @@
 
   <main id="main-content" class="case">
 
-    <section class="page-hero case-hero">
-      <div class="container-wide">
-        <p class="case-path"><a href="../praxisbeispiele/">Praxisbeispiele</a> · Unternehmen</p>
-        <h1>Qualitätskontrolle per KI bei der Metalltechnik GmbH</h1>
-        <p>Ein mittelständischer Fertigungsbetrieb wollte KI einsetzen – wusste aber nicht, wie er Anbieter briefen soll. Nach drei Stunden mit dem KI-Toolkit hatte er ein Lastenheft-Gerüst, das den ersten Anbieter-Pitch direkt veränderte.</p>
+    <section class="kopf" style="--kopf: var(--blau)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text">
+          <p class="case-path"><a href="../praxisbeispiele/">Praxisbeispiele</a> · Unternehmen</p>
+          <h1>Qualitätskontrolle per KI bei der Metalltechnik GmbH</h1>
+          <p>Ein mittelständischer Fertigungsbetrieb wollte KI einsetzen – wusste aber nicht, wie er Anbieter briefen soll. Nach drei Stunden mit dem KI-Toolkit hatte er ein Lastenheft-Gerüst, das den ersten Anbieter-Pitch direkt veränderte.</p>
+        </div>
+        <img class="motiv" src="../pics/Motiv-Ruecken.png" alt="" width="886" height="481">
       </div>
     </section>
 
     <section>
       <div class="container-wide">
-        <div class="case-start">
-          <img class="frame" src="../pics/karten.jpg" alt="KI-Toolkit-Karten auf dem Tisch" width="921" height="564">
-          <dl class="case-facts">
-            <div><dt>Teilnehmende</dt><dd>5</dd></div>
-            <div><dt>Workshop-Dauer</dt><dd>3 Std.</dd></div>
-            <div><dt>Szenarien bewertet</dt><dd>2</dd></div>
-            <div><dt>Lastenheft-Entwurf</dt><dd>1</dd></div>
-          </dl>
+        <dl class="case-facts fakten">
+          <div><dt>Teilnehmende</dt><dd>5</dd></div>
+          <div><dt>Workshop-Dauer</dt><dd>3 Std.</dd></div>
+          <div><dt>Szenarien bewertet</dt><dd>2</dd></div>
+          <div><dt>Lastenheft-Entwurf</dt><dd>1</dd></div>
+        </dl>
+        <div class="case-zeile">
+          <h2>Ausgangssituation</h2>
+          <div>
+            <p>Die Metalltechnik GmbH (fiktiv, ca. 80 Mitarbeitende, Präzisionsfertigung) produziert Bauteile für die Automobilindustrie. Die Qualitätskontrolle am Bandende erfolgte bisher manuell – ein zeitaufwändiger Prozess mit einer Fehlerrate, die regelmäßig zu Reklamationen führte.</p>
+            <p>Drei KI-Anbieter hatten bereits Demos präsentiert. Das Problem: <strong>Die Geschäftsführung konnte die Angebote nicht vergleichen</strong>, weil unklar war, welche Anforderungen eigentlich gelten sollten. Was soll die KI erkennen? Welche Fehlerrate ist akzeptabel? Wer trägt Verantwortung bei Fehlklassifikationen?</p>
+            <p>Der Workshop sollte diese Fragen strukturiert beantworten – in drei Stunden, mit fünf Personen aus Produktion, IT, Qualitätssicherung, Einkauf und Geschäftsführung.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="case-text">
-      <div class="container">
-
-        <div class="box">
-          <h2>Ausgangssituation</h2>
-          <p>Die Metalltechnik GmbH (fiktiv, ca. 80 Mitarbeitende, Präzisionsfertigung) produziert Bauteile für die Automobilindustrie. Die Qualitätskontrolle am Bandende erfolgte bisher manuell – ein zeitaufwändiger Prozess mit einer Fehlerrate, die regelmäßig zu Reklamationen führte.</p>
-          <p>Drei KI-Anbieter hatten bereits Demos präsentiert. Das Problem: <strong>Die Geschäftsführung konnte die Angebote nicht vergleichen</strong>, weil unklar war, welche Anforderungen eigentlich gelten sollten. Was soll die KI erkennen? Welche Fehlerrate ist akzeptabel? Wer trägt Verantwortung bei Fehlklassifikationen?</p>
-          <p>Der Workshop sollte diese Fragen strukturiert beantworten – in drei Stunden, mit fünf Personen aus Produktion, IT, Qualitätssicherung, Einkauf und Geschäftsführung.</p>
-        </div>
-
-        <div class="box">
-          <h2>Vorgehen</h2>
-          <p>Da alle Teilnehmenden aus demselben Betrieb kamen, war die Ausgangssituation schnell klar. Die Gruppe startete direkt mit dem Szenario-Aufbau: Welche Fehlertypen soll die KI erkennen? Was ist ein vertretbares Restrisiko?</p>
-
+    <section class="case-vorgehen">
+      <div class="container-wide case-zeile">
+        <h2>Vorgehen</h2>
+        <p>Da alle Teilnehmenden aus demselben Betrieb kamen, war die Ausgangssituation schnell klar. Die Gruppe startete direkt mit dem Szenario-Aufbau: Welche Fehlertypen soll die KI erkennen? Was ist ein vertretbares Restrisiko?</p>
+        <div class="case-karten">
           <h3>Eingesetzte Kartentypen</h3>
           <ul class="case-cards" role="list">
             <li><img class="playcard" src="../svg/Zeichenflaeche-11.svg" alt="" width="558" height="748" loading="lazy">Szenario</li>
@@ -99,7 +98,8 @@
             <li><img class="playcard" src="../svg/Zeichenflaeche-18.svg" alt="" width="558" height="749" loading="lazy">Interaktion II (physisch)</li>
             <li><img class="playcard" src="../svg/Zeichenflaeche-15.svg" alt="" width="558" height="752" loading="lazy">Reflexion</li>
           </ul>
-
+        </div>
+        <div>
           <p>Die <em>Datenquelle</em>-Karten brachten eine wichtige Erkenntnis: Das Unternehmen hatte kaum strukturierte Fehler-Bilddaten – zufällige Fotos aus der Produktion, aber keine systematisch gelabelten Datensätze. Damit war klar: Jedes KI-System würde zunächst mehrere Monate Trainingsdaten benötigen, bevor es produktiv geht.</p>
 
           <figure class="case-quote">
@@ -111,11 +111,15 @@
 
           <p>Die Reflexion fokussierte sich auf Haftung: Falls ein fehlerhaftes Bauteil die KI-Prüfung passiert und zu einem Schaden führt – wer ist verantwortlich? Diese Frage war für den Einkauf entscheidend bei der späteren Anbieterauswahl.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>Ergebnis</h2>
+    <section>
+      <div class="container-wide case-zeile">
+        <h2>Ergebnis</h2>
+        <div class="box kante" style="--c: var(--gruen)">
           <p>Das Storyboard am Ende des Workshops enthielt nicht nur eine Beschreibung des KI-Systems, sondern explizit auch eine Liste von Bedingungen und Grenzen. Daraus entstand ein <strong>Lastenheft-Gerüst</strong>, das direkt an die drei Anbieter weitergeleitet wurde:</p>
-          <ul>
+          <ul class="haken">
             <li>Erkennung definierter Fehlerklassen (5 Kategorien, Liste im Lastenheft)</li>
             <li>Höchstens 0,3 % übersehene Fehler – darüber muss manuell geprüft werden</li>
             <li>KI trifft keine autonome Stopp-Entscheidung – sie löst nur einen Alarm aus</li>
@@ -124,22 +128,22 @@
           </ul>
           <p>Ergebnis: Zwei der drei Anbieter konnten die Anforderungen nicht erfüllen. Das Unternehmen entschied sich für den dritten – mit einem deutlich schlankeren Angebot, das genau auf die definierten Kriterien zugeschnitten war.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>Was andere daraus lernen können</h2>
-          <ul>
-            <li>Nicht-Ziele und Grenzen des KI-Systems definieren, bevor Anbieter befragt werden</li>
-            <li>Datenverfügbarkeit realistisch einschätzen – das ist oft der kritischste Faktor</li>
-            <li>Haftungsfragen klären, bevor sie zum Problem werden</li>
-            <li>Mitarbeitende in der Produktion früh einbinden – sie kennen die Randbedingungen</li>
-          </ul>
-        </div>
-
+    <section class="flaeche case-lernen" style="--flaeche: var(--blau)">
+      <div class="container-wide">
+        <h2>Was andere daraus lernen können</h2>
+        <ul class="haken">
+          <li>Nicht-Ziele und Grenzen des KI-Systems definieren, bevor Anbieter befragt werden</li>
+          <li>Datenverfügbarkeit realistisch einschätzen – das ist oft der kritischste Faktor</li>
+          <li>Haftungsfragen klären, bevor sie zum Problem werden</li>
+          <li>Mitarbeitende in der Produktion früh einbinden – sie kennen die Randbedingungen</li>
+        </ul>
         <div class="btn-row case-nav">
           <a href="../praxisbeispiele-hochschule/" class="btn btn-outline">Vorheriges Beispiel</a>
           <a href="../praxisbeispiele/" class="btn">Alle Beispiele</a>
         </div>
-
       </div>
     </section>
 

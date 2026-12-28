@@ -17,27 +17,43 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="preload" href="../fonts/Albert-Sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
-    .cases .box { display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; }
-    .cases img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--black); }
+    main > section { background: var(--white); }
+    .kopf .motiv { width: 460px; justify-self: end; margin-bottom: -40px; }
+    .kopf-text { align-self: center; }
+    .hinweis { padding: 20px 26px; background: var(--gray); border-left: 8px solid var(--yellow); border-radius: 0 14px 14px 0; }
+    .hinweis a { font-weight: 600; text-decoration: underline; }
+
+    /* Jedes Beispiel in der Farbe seiner Seite */
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; padding-right: 10px; }
+    .cases .box { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; transition: transform .2s; }
+    .cases .box:hover { transform: translateY(-6px); }
+    .cases .bild { display: flex; align-items: flex-end; justify-content: center; height: 230px; padding: 18px 16px 0; background: var(--c); border-bottom: 3px solid var(--black); overflow: hidden; }
+    .cases .bild img { width: 100%; max-height: 100%; object-fit: contain; object-position: 50% 100%; }
     .cases .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 24px 26px 28px; }
-    .cases .sector { margin-bottom: 8px; font-size: 14px; }
+    .cases .sector { margin-bottom: 8px; font-size: 16px; }
     .cases h2 { font-size: 23px; font-weight: 600; margin-bottom: 10px; }
-    .cases .facts { font-size: 14px; font-weight: 700; color: var(--black); }
+    .cases .facts { font-weight: 700; color: var(--black); }
     .cases .facts span { white-space: nowrap; }
     .cases .btn { margin-top: auto; }
+    .cases .btn::after { content: ''; position: absolute; inset: 0; }
 
     @media (max-width: 980px) {
       .cases { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
       .cases .box { flex-direction: row; }
-      .cases img { width: 42%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--black); }
-      .cases .sector, .cases .facts { font-size: 16px; }
+      .cases .bild { flex: 0 0 42%; height: auto; border-bottom: 0; border-right: 3px solid var(--black); }
+      .kopf .motiv { width: 340px; margin-bottom: -28px; }
+      .kopf h1 { font-size: 5.9vw; }
     }
     @media (max-width: 767px) {
+      main > section { padding: 56px 0; }
+      .kopf h1 { font-size: min(72px, 11vw); }
+      .kopf .motiv { justify-self: center; }
+      .cases { padding-right: 0; }
       .cases .box { flex-direction: column; margin-right: 10px; }
-      .cases img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 3px solid var(--black); }
+      .cases .bild { flex: none; height: 200px; border-right: 0; border-bottom: 3px solid var(--black); }
       .cases .text { padding: 20px; }
       .cases h2 { font-size: 21px; }
+      .hinweis { padding: 16px 18px; }
     }
   </style>
 </head>
@@ -66,23 +82,26 @@
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container">
-        <h1>Praxisbeispiele</h1>
-        <p>So kann ein Workshop ablaufen: drei erfundene Beispiele aus Verwaltung, Bildung und Unternehmen.</p>
+    <section class="kopf hell-auf-dunkel" style="--kopf: var(--black)">
+      <div class="container-wide kopf-grid">
+        <div class="kopf-text">
+          <h1>Praxisbeispiele</h1>
+          <p>So kann ein Workshop ablaufen: drei erfundene Beispiele aus Verwaltung, Bildung und Unternehmen.</p>
+        </div>
+        <img class="motiv" src="../pics/Motiv-Gruppe.png" alt="" width="970" height="668">
       </div>
     </section>
 
     <section>
       <div class="container">
-        <div class="box">
+        <div class="hinweis">
           <p><strong>Hinweis:</strong> Diese Beispiele sind erfunden, auch Namen, Zahlen und Zitate. Sie haben das KI-Toolkit selbst eingesetzt? <a href="../kontakt/">Schreiben Sie uns</a>, dann stellen wir Ihren Fall gern hier vor.</p>
         </div>
       </div>
       <div class="container-wide">
         <div class="cases">
-          <article class="box">
-            <img src="../pics/KI-Toolkit_Gruppe.png" alt="Workshop-Gruppe mit KI-Toolkit-Karten" width="1152" height="896">
+          <article class="box" style="--c: var(--violett)">
+            <div class="bild"><img src="../pics/Motiv-Besprechung.png" alt="" width="978" height="578"></div>
             <div class="text">
               <p class="sector">Öffentliche Verwaltung</p>
               <h2>Vom Chatbot zur Wissenssuche in der Kreisstadt Nordtal</h2>
@@ -91,8 +110,8 @@
               <a href="../praxisbeispiele-verwaltung/" class="btn" aria-label="Beispiel lesen: Vom Chatbot zur Wissenssuche in der Kreisstadt Nordtal">Beispiel lesen</a>
             </div>
           </article>
-          <article class="box">
-            <img src="../pics/Gruppe_bunte_Karten.png" alt="Gruppe arbeitet mit bunten Karten" width="1400" height="1041">
+          <article class="box" style="--c: var(--gruen)">
+            <div class="bild"><img src="../pics/Gruppe_bunte_Karten.png" alt="" width="1400" height="1041"></div>
             <div class="text">
               <p class="sector">Hochschule &amp; Bildung</p>
               <h2>KI-Lernassistent an der FH Rheinhöhe</h2>
@@ -101,8 +120,8 @@
               <a href="../praxisbeispiele-hochschule/" class="btn" aria-label="Beispiel lesen: KI-Lernassistent an der FH Rheinhöhe">Beispiel lesen</a>
             </div>
           </article>
-          <article class="box">
-            <img src="../pics/karten.jpg" alt="KI-Toolkit Karten auf dem Tisch" width="921" height="564">
+          <article class="box" style="--c: var(--blau)">
+            <div class="bild"><img src="../pics/Motiv-Ruecken.png" alt="" width="886" height="481"></div>
             <div class="text">
               <p class="sector">Unternehmen</p>
               <h2>Qualitätskontrolle per KI bei der Metalltechnik GmbH</h2>
